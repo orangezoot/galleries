@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Computational Jewelry · Exhibition Photos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="gallery.css">
+  <style>
+    .top-bar-link--active { color: var(--purple) !important; font-weight: 600; }
+
+    .photo-zone {
+      background: #faf7ff;
+      padding: 40px 24px 80px;
+    }
+
+    .photo-featured {
+      max-width: 1600px;
+      margin: 0 auto 12px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .photo-featured img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: opacity 0.2s;
+    }
+
+    .photo-featured:hover img { opacity: 0.93; }
+
+    .photo-grid {
+      columns: 4;
+      column-gap: 6px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .photo-item {
+      break-inside: avoid;
+      margin-bottom: 6px;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .photo-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: opacity 0.2s;
+    }
+
+    .photo-item:hover img { opacity: 0.88; }
+
+    /* ── Lightbox ── */
+    #photo-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 0, 15, 0.96);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    #photo-lightbox.active { display: flex; }
+
+    #lb-img {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    #lb-close {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      font-size: 30px;
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.6);
+      cursor: pointer;
+      z-index: 1001;
+      line-height: 1;
+    }
+    #lb-close:hover { color: #fff; }
+
+    .lb-arrow {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.5);
+      font-size: 30px;
+      cursor: pointer;
+      z-index: 1001;
+      padding: 12px;
+      transition: color 0.15s;
+    }
+    .lb-arrow:hover { color: #fff; }
+    #lb-prev { left: 12px; }
+    #lb-next { right: 12px; }
+
+    #lb-counter {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.1em;
+    }
+
+    @media (max-width: 900px) { .photo-grid { columns: 3; } }
+    @media (max-width: 600px) { .photo-grid { columns: 2; column-gap: 4px; } .photo-item { margin-bottom: 4px; } }
+  </style>
+</head>
+<body>
+
+  <!-- ── Top bar ── -->
+  <div class="top-bar">
+    <span class="top-bar-brand">#ComputationalJewelry</span>
+    <div class="top-bar-right">
+      <a class="top-bar-link" href="index.html">Gallery</a>
+      <a class="top-bar-link top-bar-link--active" href="photos.html">Photos</a>
+      <a class="top-bar-link" href="https://teia.art" target="_blank" rel="noopener">teia.art ↗</a>
+    </div>
+  </div>
+
+  <!-- ── Header ── -->
+  <section class="hero">
+    <p class="hero-eyebrow">Exhibition · July 2026</p>
+    <h1 class="hero-chinese">算力之慈与美</h1>
+    <p class="hero-title">Ting's Computing Power Jewelry</p>
+    <p class="hero-collab">Exhibition Photos</p>
+  </section>
+
+  <!-- ── Photo grid ── -->
+  <div class="photo-zone">
+    <div class="photo-featured" id="photo-featured">
+      <img src="photos/photo-21.webp" alt="Exhibition · featured">
+    </div>
+
+    <div class="photo-grid" id="photo-grid">
+      <div class="photo-item"><img src="photos/photo-01.webp" loading="lazy" alt="Exhibition photo 1"></div>
+      <div class="photo-item"><img src="photos/photo-02.webp" loading="lazy" alt="Exhibition photo 2"></div>
+      <div class="photo-item"><img src="photos/photo-03.webp" loading="lazy" alt="Exhibition photo 3"></div>
+      <div class="photo-item"><img src="photos/photo-04.webp" loading="lazy" alt="Exhibition photo 4"></div>
+      <div class="photo-item"><img src="photos/photo-05.webp" loading="lazy" alt="Exhibition photo 5"></div>
+      <div class="photo-item"><img src="photos/photo-06.webp" loading="lazy" alt="Exhibition photo 6"></div>
+      <div class="photo-item"><img src="photos/photo-07.webp" loading="lazy" alt="Exhibition photo 7"></div>
+      <div class="photo-item"><img src="photos/photo-08.webp" loading="lazy" alt="Exhibition photo 8"></div>
+      <div class="photo-item"><img src="photos/photo-09.webp" loading="lazy" alt="Exhibition photo 9"></div>
+      <div class="photo-item"><img src="photos/photo-10.webp" loading="lazy" alt="Exhibition photo 10"></div>
+      <div class="photo-item"><img src="photos/photo-11.webp" loading="lazy" alt="Exhibition photo 11"></div>
+      <div class="photo-item"><img src="photos/photo-12.webp" loading="lazy" alt="Exhibition photo 12"></div>
+      <div class="photo-item"><img src="photos/photo-13.webp" loading="lazy" alt="Exhibition photo 13"></div>
+      <div class="photo-item"><img src="photos/photo-14.webp" loading="lazy" alt="Exhibition photo 14"></div>
+      <div class="photo-item"><img src="photos/photo-15.webp" loading="lazy" alt="Exhibition photo 15"></div>
+      <div class="photo-item"><img src="photos/photo-16.webp" loading="lazy" alt="Exhibition photo 16"></div>
+      <div class="photo-item"><img src="photos/photo-17.webp" loading="lazy" alt="Exhibition photo 17"></div>
+      <div class="photo-item"><img src="photos/photo-18.webp" loading="lazy" alt="Exhibition photo 18"></div>
+      <div class="photo-item"><img src="photos/photo-19.webp" loading="lazy" alt="Exhibition photo 19"></div>
+      <div class="photo-item"><img src="photos/photo-20.webp" loading="lazy" alt="Exhibition photo 20"></div>
+    </div>
+  </div>
+
+  <!-- ── Lightbox ── -->
+  <div id="photo-lightbox">
+    <button id="lb-close">&times;</button>
+    <button class="lb-arrow" id="lb-prev">&#10094;</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lb-arrow" id="lb-next">&#10095;</button>
+    <span id="lb-counter"></span>
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <span>#ComputationalJewelry</span>
+    <span class="footer-sep">&middot;</span>
+    <span>Ting Song × <a href="https://teia.art" target="_blank" rel="noopener">Teia Community</a></span>
+  </footer>
+
+  <script>
+    const featured  = document.getElementById('photo-featured');
+    const gridItems = Array.from(document.querySelectorAll('.photo-item'));
+    // Build ordered list: featured first, then grid photos 1–20
+    const allSrcs = [
+      featured.querySelector('img').src,
+      ...gridItems.map(el => el.querySelector('img').src),
+    ];
+    const lb    = document.getElementById('photo-lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbCtr = document.getElementById('lb-counter');
+    let current = 0;
+
+    function open(idx) {
+      current = idx;
+      lbImg.src = allSrcs[idx];
+      lbCtr.textContent = `${idx + 1} / ${allSrcs.length}`;
+      lb.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function close() {
+      lb.classList.remove('active');
+      document.body.style.overflow = '';
+      lbImg.src = '';
+    }
+
+    function navigate(dir) {
+      current = (current + dir + allSrcs.length) % allSrcs.length;
+      lbImg.src = allSrcs[current];
+      lbCtr.textContent = `${current + 1} / ${allSrcs.length}`;
+    }
+
+    featured.addEventListener('click', () => open(0));
+    gridItems.forEach((el, i) => el.addEventListener('click', () => open(i + 1)));
+
+    document.getElementById('lb-close').addEventListener('click', close);
+    document.getElementById('lb-prev').addEventListener('click', e => { e.stopPropagation(); navigate(-1); });
+    document.getElementById('lb-next').addEventListener('click', e => { e.stopPropagation(); navigate(1); });
+    lb.addEventListener('click', e => { if (e.target === lb) close(); });
+
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('active')) return;
+      if (e.key === 'ArrowLeft')  navigate(-1);
+      if (e.key === 'ArrowRight') navigate(1);
+      if (e.key === 'Escape')     close();
+    });
+
+    let touchStartX = 0;
+    lb.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend',   e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 50) navigate(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  </script>
+</body>
+</html>

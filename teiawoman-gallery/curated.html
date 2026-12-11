@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teia Woman · Exhibition Selection</title>
+  <meta name="description" content="Teia Woman — 27 artists selected for the physical and digital exhibition at Pavilion Cvijeta Zuzorić, Belgrade. August 20–31, 2026.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,600;0,700;1,600;1,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body data-gallery-mode="curated">
+
+  <!-- ── Nav ── -->
+  <nav>
+    <a href="index.html" class="nav-brand"><em>Teia</em> Woman</a>
+    <div class="nav-links">
+      <a href="index.html">Open Call</a>
+      <a href="curated.html" class="active">Exhibition</a>
+      <a href="https://teia.art" target="_blank" rel="noopener" class="nav-cta">Collect on teia.art ↗</a>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Exhibition · August 20–31, 2026</p>
+      <h1 class="hero-title">
+        <em class="hero-title-teia">Teia</em>
+        <span class="hero-title-woman">Woman</span>
+      </h1>
+      <p class="hero-desc">
+        27 artists selected for the physical and digital exhibition at Pavilion Cvijeta Zuzorić —
+        the most significant art space in Serbia, a side event of
+        <a href="https://luma.com/nxetidrn" target="_blank" rel="noopener">Belgrade Blockchain Week</a>.
+      </p>
+      <div class="curated-stat-row">
+        <div class="curated-stat">
+          <span class="curated-stat-n">8</span>
+          <span class="curated-stat-label">Invited</span>
+        </div>
+        <div class="curated-stat-divider"></div>
+        <div class="curated-stat">
+          <span class="curated-stat-n">19</span>
+          <span class="curated-stat-label">Selected</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="poster.webp" alt="Teia Woman · Exhibition">
+    </div>
+  </section>
+
+  <!-- ── Details band ── -->
+  <div class="details-band">
+    <div class="detail-item">
+      <span class="detail-label">Venue</span>
+      <span class="detail-val">Pavilion Cvijeta Zuzorić · Belgrade</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Dates</span>
+      <span class="detail-val">August 20–31, 2026</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Artists</span>
+      <span class="detail-val">27 Selected</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Curatorial Team</span>
+      <span class="detail-val">Ivana · Natasha · Ljudmila · Scott · malicioussheep</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Platform</span>
+      <span class="detail-val"><a href="https://teia.art" target="_blank" rel="noopener">teia.art</a> · Tezos</span>
+    </div>
+  </div>
+
+  <!-- ── Exhibition statement ── -->
+  <section class="about-section">
+    <div class="about-block about-block--full">
+      <h2 class="about-block-title">Exhibition Statement</h2>
+      <p>For a hundred years, the Art Pavilion "Cvijeta Zuzorić" has shown traditional art. This exhibition brings something this space has not held before — art that is mostly digital-native, minted and owned on-chain, with verifiable, immutable provenance.</p>
+      <p>Teia Woman aims to elevate woman, however known or unknown she may be, while resisting any single account of what womanhood is or should be. In a region where tradition has too often decided, on her behalf, who she is and what she is for, this topic carries particular weight — though it is far from a regional one alone, and it is one that has lately gone unattended. Teia DAO has long supported artists and causes too often left unheard, and this exhibition aims to continue that commitment.</p>
+      <p>Twenty-seven artists' reflections are gathered here, local, regional, and international, selected by the curatorial team together with community votes.</p>
+      <p>Each work is presented in two ways: in its native form, projected or screened, and printed for anyone who wants the physical reference. Each print has a QR code — scan it, you'll hit the on-chain record directly, and, in many cases, the artist's own account of the work. This is not supplementary material. It is there on purpose. Attend to it as you would attend to the work itself.</p>
+      <p>The exhibition is dedicated to woman in her many facets, roles, and destinies, living out her full potential — with a special tribute to the youngest and the oldest among us, whose voices are heard the least, and symbolically celebrates Cvijeta Zuzorić, the Renaissance woman poet after whom this pavilion is named.</p>
+      <p><strong>Teia Woman</strong> is the first Tezos exhibition inside Belgrade Blockchain Week, funded by a Teia DAO grant from the Tezos Foundation.</p>
+    </div>
+  </section>
+
+  <!-- ── Gallery zone ── -->
+  <div class="gallery-zone">
+    <div class="gallery-zone-header">
+      <span class="gallery-zone-title">Exhibition Selection</span>
+      <span class="gallery-zone-sub">27 Artists · #TeiaWoman</span>
+    </div>
+
+    <div class="gallery-controls">
+      <div id="info-bar">Loading&hellip;</div>
+    </div>
+
+    <div id="gallery" class="gallery"></div>
+
+    <div class="load-more-wrapper">
+      <button id="load-more" style="display:none">Load more</button>
+    </div>
+  </div>
+
+  <!-- ── Lightbox ── -->
+  <div class="lightbox" id="lightbox">
+    <button class="close-btn" id="close-btn">&times;</button>
+    <button class="nav-arrow nav-prev" id="prev-btn">&#10094;</button>
+    <button class="nav-arrow nav-next" id="next-btn">&#10095;</button>
+    <div class="lightbox-inner">
+      <div id="lightbox-media"></div>
+      <div id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <span style="font-family:var(--font-serif);font-style:italic;font-weight:700">#TeiaWoman</span>
+    <span class="footer-sep">&middot;</span>
+    <a href="https://teia.art" target="_blank" rel="noopener">Teia Community</a>
+    <span class="footer-sep">&middot;</span>
+    <a href="https://luma.com/nxetidrn" target="_blank" rel="noopener">Belgrade Blockchain Week</a>
+    <span class="footer-sep">&middot;</span>
+    Powered by <a href="https://teztok.com" target="_blank" rel="noopener">TezTok</a>
+  </footer>
+
+  <script src="gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VIB3OLOGY Open Call</title>
+  <meta name="description" content="VIB3OLOGY: open call for NFT artworks from Clubgewandte x Teia. Any medium, any format, any kind. Live Twitter Space Wed 9 Dec, 19:00 CET. Selected works considered for an exhibition in Vienna, March 2027.">
+  <meta property="og:title" content="VIB3OLOGY: Open call for NFT artworks">
+  <meta property="og:description" content="What's your vibe? Any medium. Any format. Any kind. Tag your NFT with #clubUM.">
+  <meta property="og:image" content="assets/poster.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&family=Special+Elite&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="top-bar">
+    <span class="top-bar-name">VIB3OLOGY</span>
+    <nav class="top-bar-nav" aria-label="Quick links">
+      <a class="top-bar-link" href="https://docs.google.com/forms/d/e/1FAIpQLSegqgaTB7FjsxE7kOi2glp6QU-JYzU4xz76KTwS9OZSVl0EnA/viewform" target="_blank" rel="noopener">Open call<span class="visually-hidden"> form (opens in a new tab)</span></a>
+      <a class="top-bar-link top-bar-link--tag" href="https://x.com/search?q=%23clubUM" target="_blank" rel="noopener">#clubUM</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <h1 id="title" class="visually-hidden">VIB3OLOGY: open call for NFT artworks</h1>
+
+      <!-- A CAPTCHA you can actually play: the word is redrawn on every
+           load (and on ⟳), and typing it in passes the human check. -->
+      <form class="captcha" id="captcha" autocomplete="off" novalidate>
+        <p class="captcha-prompt">Enter the following:</p>
+        <canvas class="captcha-art" id="captcha-art" width="880" height="420" role="img" aria-label="The word VIB3OLOGY in distorted, speckled CAPTCHA letters over scribbled lines"></canvas>
+        <div class="captcha-row">
+          <label class="captcha-label" for="captcha-answer">Your Answer</label>
+          <p class="captcha-brand" aria-hidden="true"><b>HUMAN</b> check</p>
+        </div>
+        <div class="captcha-row">
+          <input class="captcha-input" id="captcha-answer" name="answer" type="text" spellcheck="false" autocapitalize="off" placeholder="vib3ology" aria-describedby="captcha-status">
+          <div class="captcha-tools">
+            <button type="button" class="captcha-tool" id="captcha-new" aria-label="Draw a new one">&#x27F3;</button>
+            <button type="button" class="captcha-tool" id="captcha-say" aria-label="Hear it">&#x1F508;&#xFE0E;</button>
+            <button type="button" class="captcha-tool" id="captcha-help" aria-label="What is this?" aria-expanded="false" aria-controls="captcha-help-text">?</button>
+          </div>
+        </div>
+        <p class="captcha-help" id="captcha-help-text" hidden>Not a real test. It's the open call's name: type <b>vib3ology</b>, then hit enter.</p>
+        <p class="captcha-status" id="captcha-status" role="status" aria-live="polite"></p>
+        <a class="pixel captcha-next" id="captcha-next" href="#open-call" hidden>Vibe More <span aria-hidden="true">↓</span></a>
+      </form>
+    </section>
+
+    <section class="section open-call" id="open-call" aria-labelledby="open-call-title">
+      <h2 class="pixel open-call-title" id="open-call-title">Open call for NFT artworks</h2>
+      <p class="pixel vibe">What's your vibe ? <span class="vibe-blue">Any Medium.</span> <span class="vibe-green">Any Format.</span> <span class="vibe-red">Any kind.</span></p>
+
+      <div class="space-row">
+        <img class="teia-mark" src="assets/teia-logo.png" width="192" height="140" alt="">
+        <div class="space-pill">
+          <p class="pixel space-when"><time datetime="2026-12-09T19:00+01:00">Wed 9 Dec, 19:00 CET</time></p>
+          <p class="pixel space-what">Live Twitter Space</p>
+        </div>
+        <img class="teia-mark" src="assets/teia-logo.png" width="192" height="140" alt="">
+      </div>
+      <p class="space-local" id="space-local"></p>
+
+      <div class="credits">
+        <div class="credit">
+          <p class="credit-who"><b>Clubgewandte x <a href="https://x.com/TeiaCommunity" target="_blank" rel="noopener">@TeiaCommunity</a></b></p>
+          <p>Selected works considered for an exhibition in Vienna + March 2027</p>
+        </div>
+        <div class="credit credit--tag">
+          <p>Tag your NFT on Twitter using</p>
+          <p class="credit-tag"><a href="https://x.com/search?q=%23clubUM" target="_blank" rel="noopener">#clubUM<span class="visually-hidden"> (search on X, opens in a new tab)</span></a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The works, as a CAPTCHA image challenge. Filled by gallery.js. -->
+    <section class="section works" aria-labelledby="works-title">
+      <div class="works-box" id="works">
+        <h2 class="works-head" id="works-title">
+          <span class="works-select">Select all images with</span>
+          <span class="works-tags">#clubUM <span class="works-or">or</span> #Vibeology</span>
+        </h2>
+        <p class="works-note">Minted on Teia. Tagged with the # or without it, all here.</p>
+        <p class="pixel works-status" id="works-status" role="status" aria-live="polite"></p>
+        <ul class="works-grid" id="works-grid"></ul>
+        <div class="works-foot">
+          <p class="captcha-brand" aria-hidden="true"><b>HUMAN</b> check</p>
+          <button type="button" class="pixel works-more" id="works-more" hidden>More images</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>VIB3OLOGY. An open call by Clubgewandte with <a href="https://teia.art" target="_blank" rel="noopener">Teia</a>.</p>
+  </footer>
+
+  <script src="captcha.js"></script>
+  <script src="tag-review.js"></script>
+  <script src="gallery.js"></script>
+</body>
+</html>

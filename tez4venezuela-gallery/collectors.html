@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tez4Venezuela · Collector Snapshot</title>
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0f0f0f;
+      color: #d0d0d0;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      padding: 40px 32px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 15px;
+      font-weight: bold;
+      color: #fff;
+      margin-bottom: 4px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      color: #555;
+      margin-bottom: 28px;
+    }
+    .subtitle span { color: #888; }
+
+    #status {
+      color: #555;
+      margin-bottom: 24px;
+      min-height: 18px;
+    }
+    .err { color: #c55; }
+
+    /* ── Stats row ── */
+    .stats {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      padding: 16px 20px;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #555;
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    /* ── Address list ── */
+    .list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 16px;
+    }
+
+    #count {
+      color: #fff;
+      font-weight: bold;
+    }
+
+    #copy-btn {
+      background: none;
+      border: 1px solid #333;
+      color: #777;
+      padding: 5px 14px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    #copy-btn:hover { border-color: #999; color: #fff; }
+
+    #addresses {
+      width: 100%;
+      height: 460px;
+      background: #141414;
+      border: 1px solid #2a2a2a;
+      color: #aaa;
+      font-family: inherit;
+      font-size: 12px;
+      padding: 14px;
+      resize: vertical;
+      outline: none;
+      line-height: 1.8;
+    }
+
+    .hidden { display: none; }
+
+    /* ── Restricted wallets ── */
+    .badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 0 6px;
+      border: 1px solid #5a2626;
+      color: #c55;
+      font-size: 10px;
+      line-height: 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      vertical-align: middle;
+    }
+    tr.restricted td a { color: #c77; }
+    #restricted-block { margin-top: 20px; }
+    #restricted-count { color: #c55; margin-bottom: 8px; }
+    #restricted-list { list-style: none; }
+    #restricted-list li { padding: 2px 0; }
+    #restricted-list a { color: #c77; text-decoration: none; }
+    #restricted-list a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <h1>Tez4Venezuela · Collector Snapshot</h1>
+  <p class="subtitle">
+    Wallets holding at least 1 <span>#Tez4Venezuela</span> token
+  </p>
+
+  <div id="status">Loading…</div>
+
+  <div class="stats hidden" id="stats-block">
+    <div class="stat-item">
+      <span class="stat-label">Works</span>
+      <span class="stat-val" id="stat-works">—</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Artists</span>
+      <span class="stat-val" id="stat-artists">—</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Collectors</span>
+      <span class="stat-val" id="stat-collectors">—</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Volume</span>
+      <span class="stat-val" id="stat-volume">—</span>
+    </div>
+  </div>
+
+  <div id="list-block" class="hidden">
+    <div class="list-header">
+      <span id="count"></span>
+      <button id="copy-btn">Copy all</button>
+    </div>
+    <textarea id="addresses" readonly></textarea>
+    <div id="restricted-block" class="hidden">
+      <p id="restricted-count"></p>
+      <ul id="restricted-list"></ul>
+    </div>
+  </div>
+
+  <script>
+    // ── Shared: tokens and sales from TezTok ────────────────────────────────────
+    const FA2_TEIA = 'KT1RJ6PbjHpwc3M5rw5s2Nbmefwbuwbdxton';
+    const LISTS    = 'https://lists.teia.art';
+    const PAGE     = 500;
+
+    async function gql(endpoint, query, variables) {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query, variables }),
+      });
+      const json = await res.json();
+      if (json.errors && json.errors.length) throw new Error(json.errors[0].message);
+      return json.data;
+    }
+
+    async function fetchAll(endpoint, query, variables, key) {
+      const rows = [];
+      for (let offset = 0; ; offset += PAGE) {
+        const data = await gql(endpoint, query, { ...variables, limit: PAGE, offset });
+        rows.push(...data[key]);
+        if (data[key].length < PAGE) return rows;
+      }
+    }
+
+    // Tokens matching a TezTok filter, with who holds them now.
+    function fetchTokens(endpoint, where, extraFields = '') {
+      return fetchAll(endpoint, `
+        query Tokens($where: tokens_bool_exp!, $limit: Int!, $offset: Int!) {
+          tokens(where: $where, order_by: [{ fa2_address: asc }, { token_id: asc }], limit: $limit, offset: $offset) {
+            fa2_address
+            token_id
+            artist_address
+            holdings(where: { amount: { _gt: "0" } }) { holder_address amount }
+            ${extraFields}
+          }
+        }`, { where }, 'tokens');
+    }
+
+    // A filter matching exactly these tokens, grouped by contract.
+    function byTokens(tokens) {
+      const ids = new Map();
+      for (const t of tokens) {
+        if (!ids.has(t.fa2_address)) ids.set(t.fa2_address, []);
+        ids.get(t.fa2_address).push(String(t.token_id));
+      }
+      return { _or: [...ids].map(([fa2, list]) => ({ fa2_address: { _eq: fa2 }, token_id: { _in: list } })) };
+    }
+
+    // Tokens with one of these tags. Looks the tags up first: filtering tokens by tag
+    // directly is too slow on the full index.
+    async function fetchTaggedTokens(endpoint, tags, where = {}) {
+      const tagged = await fetchAll(endpoint, `
+        query Tagged($tags: [String!]!, $limit: Int!, $offset: Int!) {
+          tags(where: { tag: { _in: $tags } }, order_by: [{ fa2_address: asc }, { token_id: asc }, { tag: asc }], limit: $limit, offset: $offset) {
+            fa2_address
+            token_id
+          }
+        }`, { tags }, 'tags');
+      return tagged.length ? fetchTokens(endpoint, { ...byTokens(tagged), ...where }) : [];
+    }
+
+    // Every event TezTok counts as a sale of these tokens (the set behind a token's sales_volume).
+    function fetchSales(endpoint, tokens) {
+      if (!tokens.length) return [];
+      return fetchAll(endpoint, `
+        query Sales($where: events_bool_exp!, $limit: Int!, $offset: Int!) {
+          events(where: $where, order_by: [{ fa2_address: asc }, { token_id: asc }, { id: asc }], limit: $limit, offset: $offset) {
+            fa2_address
+            token_id
+            buyer_address
+            seller_address
+            price
+            currency
+          }
+        }`, { where: { implements: { _eq: 'SALE' }, ...byTokens(tokens) } }, 'events');
+    }
+
+    async function fetchList(name) {
+      const res = await fetch(`${LISTS}/${name}.json`);
+      if (!res.ok) throw new Error(`could not load the ${name} list`);
+      return res.json();
+    }
+
+    async function loadModeration() {
+      const [restricted, underReview, nsfw, photosensitive] = await Promise.all(
+        ['restricted', 'under_review', 'nsfw', 'photosensitive'].map(fetchList)
+      );
+      return {
+        wallets: new Set([...restricted, ...underReview]),
+        nsfw: new Set(nsfw),
+        photosensitive: new Set(photosensitive),
+      };
+    }
+
+    // Wallets on Teia's restricted list, shown with a marker.
+    async function loadRestricted() {
+      return new Set(await fetchList('restricted'));
+    }
+
+    // TezTok counts a sale without a currency, or in tez, as XTZ volume
+    const isTez = (currency) => !currency || currency === 'tez' || currency === 'otez';
+    const tokenKey = (t) => `${t.fa2_address}:${t.token_id}`;
+
+    // The gallery's tokens, each with the wallets that made it (never counted as collectors).
+    async function loadGallery() {
+      const tokens = await loadTokens();
+      for (const t of tokens) {
+        t.creators = new Set([...(t.creators || []), t.artist_address, ...EXCLUDE].filter(Boolean));
+      }
+      return tokens;
+    }
+
+    // a wallet, and not one of the artists who made this work
+    const isCollector = (addr, token) => addr && addr.startsWith('tz') && !token.creators.has(addr);
+
+    function formatXtz(mutez) {
+      const xtz = mutez / 1_000_000;
+      return xtz % 1 === 0 ? `${xtz}` : xtz.toFixed(2);
+    }
+
+    function setStatus(msg, isErr) {
+      const el = document.getElementById('status');
+      el.textContent = msg;
+      el.className = isErr ? 'err' : '';
+    }
+    // ── This gallery ────────────────────────────────────────────────────────────
+    const SLUG = 'tez4venezuela';
+
+    const TEZTOK  = 'https://teztok-full.teia.art/v1/graphql';
+    const EXCLUDE = [];
+    const TAGS   = ['Tez4Venezuela', '#Tez4Venezuela', 'tez4venezuela', '#tez4venezuela'];
+    function loadTokens() {
+      return fetchTaggedTokens(TEZTOK, TAGS, { display_uri: { _is_null: false } });
+    }
+
+    // ── Collector snapshot ──────────────────────────────────────────────────────
+    async function load() {
+      try {
+        const [tokens, restricted] = await Promise.all([loadGallery(), loadRestricted()]);
+
+        const artists    = new Set(tokens.map((t) => t.artist_address).filter(Boolean));
+        const collectors = new Set();
+        for (const token of tokens) {
+          for (const { holder_address: addr } of token.holdings) {
+            if (isCollector(addr, token)) collectors.add(addr);
+          }
+        }
+
+        setStatus('Loading sales…');
+        const sales  = await fetchSales(TEZTOK, tokens);
+        const volume = sales.filter((s) => isTez(s.currency)).reduce((sum, s) => sum + Number(s.price || 0), 0);
+
+        document.getElementById('stat-works').textContent      = tokens.length;
+        document.getElementById('stat-artists').textContent    = artists.size;
+        document.getElementById('stat-collectors').textContent = collectors.size;
+        document.getElementById('stat-volume').textContent     = `${formatXtz(volume)} XTZ`;
+        document.getElementById('stats-block').classList.remove('hidden');
+
+        const sorted = [...collectors].sort();
+        document.getElementById('addresses').value = sorted.join('\n');
+        const flagged = sorted.filter((addr) => restricted.has(addr));
+        document.getElementById('count').textContent =
+          `${sorted.length} unique wallet${sorted.length !== 1 ? 's' : ''}` +
+          (flagged.length ? ` · ${flagged.length} restricted` : '');
+        if (flagged.length) {
+          document.getElementById('restricted-count').textContent =
+            `${flagged.length} of these wallet${flagged.length !== 1 ? 's are' : ' is'} on the Teia restricted list`;
+          document.getElementById('restricted-list').innerHTML = flagged.map((addr) =>
+            `<li><a href="https://teia.art/tz/${addr}" target="_blank" rel="noopener">${addr}</a><span class="badge">restricted</span></li>`).join('');
+          document.getElementById('restricted-block').classList.remove('hidden');
+        }
+        document.getElementById('list-block').classList.remove('hidden');
+        setStatus('Done');
+
+      } catch (err) {
+        setStatus(`Error: ${err.message}`, true);
+      }
+    }
+
+    document.getElementById('copy-btn').addEventListener('click', () => {
+      const ta = document.getElementById('addresses');
+      ta.select();
+      document.execCommand('copy');
+      const btn = document.getElementById('copy-btn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy all'; }, 1500);
+    });
+
+    load();
+  </script>
+</body>
+</html>

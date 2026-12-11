@@ -1,0 +1,1092 @@
+/* style.css — Teia Africa: Sip & Paint, Ibadan */
+
+:root {
+  --canvas: #f4f3ef;
+  --white: #ffffff;
+  --ink: #0d0d12;
+  --muted: #45454f;
+  --blue: #2b3fe6;
+  --blue-deep: #1a2a9e;
+  --lime: #8ed34a;
+  --lilac: #8a7cf0;
+  --max: 1160px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --display: 'Archivo Black', 'Arial Black', system-ui, sans-serif;
+  --mono: 'Space Mono', ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--mono);
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--blue);
+  text-underline-offset: 3px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 20;
+  padding: 8px 14px;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Top bar */
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px var(--gutter);
+  background: var(--ink);
+  color: var(--white);
+}
+
+.top-bar-name {
+  font-family: var(--display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.top-bar-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.top-bar-link {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.top-bar-link--register {
+  background: var(--lime);
+}
+
+/* Generated brush strokes (paint.js) */
+
+[data-strokes] {
+  position: relative;
+  isolation: isolate;
+}
+
+.strokes {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+
+/* Hero */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 64px);
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: clamp(40px, 8vw, 96px) var(--gutter);
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 8px;
+  font-size: clamp(18px, 2.4vw, 24px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.kicker::after {
+  content: '';
+  flex: 0 1 120px;
+  height: 2px;
+  background: var(--blue);
+}
+
+h1 {
+  margin: 0;
+  font: 400 clamp(44px, 7.4vw, 88px)/0.95 var(--display);
+  text-transform: uppercase;
+}
+
+h1 em {
+  position: relative;
+  color: var(--blue);
+  font-style: italic;
+}
+
+.slashes {
+  margin: 22px 0 6px;
+  letter-spacing: 0.12em;
+}
+
+.slashes span {
+  margin-inline: 8px;
+  color: var(--blue);
+}
+
+.lead {
+  max-width: 44ch;
+  margin: 0 0 26px;
+  color: var(--muted);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  margin: 0 0 28px;
+}
+
+.fact {
+  padding-left: 14px;
+  border-left: 4px solid var(--blue);
+}
+
+.fact + .fact {
+  border-left-color: var(--lime);
+}
+
+.fact dt {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.fact dd {
+  margin: 0;
+  font: 400 20px/1.2 var(--display);
+}
+
+.fact dd span {
+  display: block;
+  margin-top: 4px;
+  font: 400 13px/1.4 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font: 700 15px/1 var(--mono);
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn--primary {
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* Sections */
+
+.section {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: clamp(44px, 7vw, 84px) var(--gutter);
+}
+
+.section-title {
+  margin: 0 0 14px;
+  font: 400 clamp(28px, 4.4vw, 46px)/1.05 var(--display);
+  text-transform: uppercase;
+}
+
+.section-title a {
+  color: var(--blue);
+}
+
+.section-lead {
+  max-width: 62ch;
+  margin: 0 0 32px;
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pillar {
+  padding: 28px 24px 24px;
+  background: var(--white);
+  border: 2px solid var(--ink);
+}
+
+.pillar h3 {
+  margin: 0 0 8px;
+  font: 400 26px/1 var(--display);
+  text-transform: uppercase;
+}
+
+.pillar p {
+  margin: 0;
+}
+
+.section--details {
+  position: relative;
+  isolation: isolate;
+  max-width: none;
+  padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2));
+  background: var(--ink);
+  color: var(--white);
+  overflow: hidden;
+}
+
+.details-flowers {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.details-flowers > span {
+  position: absolute;
+  width: clamp(64px, 9vw, 128px);
+  aspect-ratio: 1;
+}
+
+.details-flowers > :nth-child(1) { top: -18px; left: 48%; }
+.details-flowers > :nth-child(2) { top: 14px; right: 3%; }
+.details-flowers > :nth-child(3) { top: 38%; left: -28px; }
+.details-flowers > :nth-child(4) { bottom: -18px; left: 16%; }
+.details-flowers > :nth-child(5) { bottom: -8px; right: 8%; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.card {
+  padding: 24px;
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 6px;
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.card-flower {
+  width: 64px;
+  height: 58px;
+  flex: none;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.card p {
+  margin: 0 0 6px;
+}
+
+.card-big {
+  font: 400 22px/1.15 var(--display);
+}
+
+.card-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-weight: 700;
+}
+
+.section--tag {
+  text-align: center;
+}
+
+.section--tag .section-lead {
+  margin-inline: auto;
+}
+
+.footer {
+  padding: 28px var(--gutter);
+  border-top: 2px solid var(--ink);
+  text-align: center;
+  font-size: 14px;
+}
+
+.footer p {
+  margin: 0;
+}
+
+/* Small screens */
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .pillars,
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn {
+    transition: none;
+  }
+}
+
+/* About + open call */
+
+.tagline {
+  margin: 28px 0 0;
+  font: 400 clamp(20px, 2.6vw, 28px)/1.2 var(--display);
+  color: var(--blue);
+}
+
+/* Tagline on a small canvas covered in flowers (paint.js, data-strokes="bouquet"). */
+.tagline-canvas {
+  display: grid;
+  place-items: center;
+  min-height: clamp(180px, 22vw, 240px);
+  margin: 28px 0 0;
+  padding: 24px 16px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--canvas);
+  box-shadow:
+    4px 6px 0 #b9b8b2,
+    0 14px 26px rgb(13 13 18 / 0.25);
+}
+
+.tagline-canvas .strokes {
+  overflow: hidden;
+}
+
+.tagline-canvas .tagline {
+  margin: 0;
+  padding: 12px 22px;
+  text-align: center;
+  background: rgb(255 255 255 / 0.82);
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgb(13 13 18 / 0.18);
+}
+
+.section--open-call {
+  text-align: center;
+}
+
+.section--open-call .section-lead {
+  margin-inline: auto;
+}
+
+/* Card paper sits on its own layer so the swatch tucks behind it. */
+.pillar {
+  position: relative;
+  isolation: isolate;
+  background: none;
+}
+
+.pillar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 5px;
+  /* The page canvas (shared rule below), lightened by a white wash, with a
+     soft drop shadow instead of an outline. */
+  box-shadow:
+    inset 0 0 0 100vmax rgb(255 255 255 / 0.5),
+    0 10px 26px rgb(13 13 18 / 0.16),
+    0 2px 6px rgb(13 13 18 / 0.1);
+}
+
+.pillar {
+  border: none;
+}
+
+.pillar .strokes {
+  z-index: -2;
+}
+
+/* Text stays in front of every stroke layer, including hero strokes
+   that bleed down into the next section. */
+.section-title,
+.section-lead,
+.tagline,
+.pillar > :not(.strokes) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Venue map */
+.map {
+  position: relative;
+  z-index: 1;
+  margin: 22px 0 0;
+  border: 8px solid var(--white);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--white);
+}
+
+.map iframe {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 40vw, 420px);
+  border: 0;
+}
+
+/* Canvas painting: a stretched canvas holding a generated one-stroke
+   painting (paint.js, data-strokes="canvas"). Use it anywhere. */
+.canvas-painting {
+  aspect-ratio: 4 / 3;
+  margin: 0 0 18px;
+  overflow: hidden;
+  border-radius: 3px;
+  background:
+    radial-gradient(circle at 30% 20%, rgb(255 255 255 / 0.06), transparent 60%),
+    #24242b;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.06),
+    inset 0 0 24px rgb(0 0 0 / 0.45),
+    4px 6px 0 #b9b8b2,
+    0 14px 26px rgb(13 13 18 / 0.25);
+}
+
+/* Canvas weave over the paint. */
+.canvas-painting::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.08) 0 1px, transparent 1px 3px);
+}
+
+.canvas-painting .strokes {
+  overflow: hidden;
+}
+
+/* Page garden: one-stroke flowers down both sides, behind every section. */
+main > .strokes {
+  opacity: 1;
+}
+
+@media (max-width: 860px) {
+  main > .strokes {
+    opacity: 0.8;
+  }
+}
+
+/* Whole page on primed canvas: uneven tone and threads (seamless, via
+   stitchTiles) over a generated basket weave (--weave, from paint.js).
+   The pillar cards use the same canvas. */
+body,
+.pillar::before {
+  background-color: var(--canvas);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.28  0 0 0 0 0.24  0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.01 0.22' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.32  0 0 0 0 0.27  0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.22 0.01' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.32  0 0 0 0 0.27  0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E"),
+    var(--weave, none);
+  background-size: 320px, 320px, 320px, 240px;
+}
+
+/* Glass panels: frosted, so the painted garden softens behind them. The
+   garden keeps its flowers out from behind these (data-garden-avoid). */
+.glass {
+  position: relative;
+  z-index: 1;
+  background: rgb(255 255 255 / 0.42);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid rgb(255 255 255 / 0.65);
+  border-radius: 20px;
+  box-shadow:
+    0 12px 32px rgb(13 13 18 / 0.12),
+    inset 0 1px 0 rgb(255 255 255 / 0.75);
+}
+
+.hero-text.glass {
+  padding: clamp(22px, 3vw, 36px);
+}
+
+.section--open-call.glass {
+  max-width: 820px;
+  margin-block: clamp(32px, 6vw, 64px);
+  margin-inline: max(var(--gutter), calc((100% - 820px) / 2));
+  padding: clamp(28px, 4vw, 44px) clamp(20px, 4vw, 40px);
+}
+
+.about-intro.glass {
+  max-width: 820px;
+  margin-inline: auto;
+  margin-bottom: 32px;
+  padding: clamp(22px, 3vw, 36px);
+}
+
+.about-intro .section-lead {
+  margin-bottom: 0;
+}
+
+/* The hero glass has Nigeria's states etched into it (assets/
+   nigeria-states.svg): white highlight lines over faint shadow lines, Oyo
+   frosted. Part of the glass background, behind the text. */
+.hero-text.glass {
+  background:
+    /* Zoomed in so the borders run edge to edge, centred on the south west. */
+    url('assets/nigeria-states.svg') 38% 62% / auto 175% no-repeat,
+    rgb(255 255 255 / 0.42);
+}
+
+/* #TeiaAfrica gallery (gallery.js): works hung on a glass wall, each in
+   the same white frame as the hero poster and the map. */
+.tag-gallery.glass {
+  margin-top: 8px;
+  padding: clamp(22px, 3vw, 36px) clamp(16px, 3vw, 32px);
+}
+
+.tag-gallery-heading {
+  margin: 0 0 4px;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tag-gallery-status {
+  margin: 0;
+  font: 400 clamp(18px, 2.2vw, 22px)/1.2 var(--display);
+}
+
+.tag-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: clamp(20px, 3vw, 32px);
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.tag-gallery-link {
+  display: block;
+  height: 100%;
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+
+/* A slight hang, alternating, like the tilted poster. */
+.tag-gallery-item:nth-child(odd) .tag-gallery-link { rotate: -1deg; }
+.tag-gallery-item:nth-child(even) .tag-gallery-link { rotate: 1deg; }
+
+.tag-gallery-link:hover {
+  transform: translateY(-3px);
+}
+
+.tag-gallery-frame {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 8px solid var(--white);
+  border-radius: 6px;
+  background: #24242b;
+  box-shadow: 0 14px 30px rgb(13 13 18 / 0.2);
+}
+
+.tag-gallery-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Every image source failed: show the dark canvas with a hint. */
+.tag-gallery-frame.no-image {
+  display: grid;
+  place-items: center;
+}
+
+.tag-gallery-frame.no-image::after {
+  content: 'View on Teia';
+  color: var(--white);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tag-gallery-caption {
+  display: block;
+  padding: 12px 4px 0;
+}
+
+.tag-gallery-title {
+  display: block;
+  overflow: hidden;
+  font: 400 17px/1.2 var(--display);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tag-gallery-artist {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--blue);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag-gallery-link {
+    transition: none;
+  }
+
+  .tag-gallery-link:hover {
+    transform: none;
+  }
+}
+
+/* Videos. The event video (9:16) stands in the hero; the tutorial (16:9)
+   has its own panel below. The white frame is a box-shadow ring, so the
+   players keep their exact ratios. videos.js scales the players to fit. */
+.photos.glass {
+  padding: clamp(22px, 3vw, 36px) clamp(16px, 3vw, 32px);
+}
+
+/* Guide panel: a flower canvas (paint.js, data-strokes="bouquet") with the
+   heading on a white label and the tutorial framed on top. */
+.guide.tagline-canvas {
+  display: block;
+  /* The banner centres its one child; here the video must fill the width. */
+  place-items: normal;
+  border-radius: 20px;
+  margin: 0;
+  padding: clamp(24px, 4vw, 48px);
+  text-align: center;
+}
+
+.guide-label {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  margin-bottom: clamp(24px, 3vw, 36px);
+  padding: 18px 26px;
+  background: rgb(255 255 255 / 0.88);
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgb(13 13 18 / 0.18);
+}
+
+.guide-label .section-title {
+  margin-bottom: 8px;
+  font-size: clamp(24px, 3.6vw, 40px);
+}
+
+.guide-label .section-lead {
+  margin: 0 auto;
+}
+
+.guide .video {
+  position: relative;
+  z-index: 1;
+  padding: 8px;
+}
+
+/* On desktop the video and its sign together are exactly as tall as the
+   hero text panel: the column stretches and the sign takes up the slack. */
+.hero {
+  grid-template-columns: minmax(0, 1fr) 316px;
+  align-items: stretch;
+}
+
+.hero-video {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  /* Room for the frame's 8px white ring. */
+  padding: 8px 8px 0;
+}
+
+/* Title card under the event video: a small flower canvas, like the
+   tagline banner (paint.js, data-strokes="bouquet"). */
+.hero-video-card {
+  flex: 1 0 auto;
+  min-height: 96px;
+  margin: 0 -8px;
+  padding: 16px;
+  border-radius: 20px;
+}
+
+.hero-video-card .tagline {
+  padding: 10px 18px;
+  font-size: 18px;
+}
+
+.video {
+  margin: 0;
+}
+
+.video-frame {
+  overflow: hidden;
+  border-radius: 2px;
+  background: #24242b;
+  box-shadow:
+    0 0 0 8px var(--white),
+    0 14px 30px rgb(13 13 18 / 0.2);
+}
+
+.video-frame--wide { aspect-ratio: 16 / 9; }
+.video-frame--tall { aspect-ratio: 9 / 16; }
+
+.video-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  transform-origin: 0 0;
+}
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-video {
+    width: min(100% - 16px, 340px);
+    margin-inline: auto;
+  }
+}
+
+/* Details: the event poster beside the venue map. */
+.details-media {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 22px;
+}
+
+.details-poster {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+
+.details-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 8px solid var(--white);
+  border-radius: 6px;
+}
+
+.details-media .map {
+  margin: 0;
+}
+
+.details-media .map iframe {
+  height: 100%;
+  min-height: 260px;
+}
+
+@media (max-width: 860px) {
+  .details-media {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Photos (photos.js): one big slide at a time in the same white frame,
+   swiped or stepped with the arrows. Every slide is 3:2, so portrait shots
+   stand letterboxed on the dark mat. The lightbox shows the whole picture. */
+.carousel {
+  position: relative;
+  border: 8px solid var(--white);
+  border-radius: 6px;
+  background: #24242b;
+  box-shadow: 0 14px 30px rgb(13 13 18 / 0.2);
+}
+
+.carousel-track {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-track:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 2px;
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  aspect-ratio: 3 / 2;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.carousel-open {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.carousel-open img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.carousel-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.carousel-prev { top: 50%; left: 12px; translate: 0 -50%; }
+.carousel-next { top: 50%; right: 12px; translate: 0 -50%; }
+
+.carousel-count {
+  margin: 14px 0 0;
+  text-align: center;
+  font: 700 13px/1 var(--mono);
+  letter-spacing: 0.12em;
+}
+
+/* Thumbnail strip: five at a time (four on small screens), the current one
+   ringed in lime. position: relative so photos.js can centre the current
+   thumbnail from its offsetLeft. */
+.carousel-thumbs {
+  --per-view: 5;
+  --gap: clamp(8px, 1.2vw, 14px);
+  position: relative;
+  display: flex;
+  gap: var(--gap);
+  margin: 14px 0 0;
+  padding: 6px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.carousel-thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-thumbs li {
+  flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+  scroll-snap-align: center;
+}
+
+.carousel-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  padding: 0;
+  overflow: hidden;
+  border: 4px solid var(--white);
+  border-radius: 4px;
+  background: #24242b;
+  box-shadow: 0 6px 14px rgb(13 13 18 / 0.18);
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.carousel-thumb:hover {
+  opacity: 0.9;
+}
+
+.carousel-thumb[aria-current] {
+  opacity: 1;
+  border-color: var(--lime);
+  transform: translateY(-2px);
+}
+
+.carousel-thumb:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.carousel-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 860px) {
+  .carousel-thumbs {
+    --per-view: 4;
+  }
+}
+
+.lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 56px 16px;
+  border: 0;
+  background: rgb(13 13 18 / 0.92);
+  color: var(--white);
+}
+
+.lightbox[open] {
+  display: grid;
+  place-items: center;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: calc(100dvh - 112px);
+  border: 8px solid var(--white);
+  border-radius: 6px;
+}
+
+.lightbox-count {
+  position: absolute;
+  bottom: 14px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+
+.lightbox-btn,
+.carousel-btn {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font: 700 20px/1 var(--mono);
+  cursor: pointer;
+}
+
+.lightbox-btn:focus-visible,
+.carousel-btn:focus-visible {
+  outline-color: var(--lime);
+}
+
+.lightbox-close { top: 8px; right: 12px; }
+.lightbox-prev { top: 50%; left: 12px; translate: 0 -50%; }
+.lightbox-next { top: 50%; right: 12px; translate: 0 -50%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track {
+    scroll-behavior: auto;
+  }
+
+  .carousel-thumb {
+    transition: none;
+  }
+
+  .carousel-thumb[aria-current] {
+    transform: none;
+  }
+}

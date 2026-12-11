@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#dbbef5"/>
+  <!-- diamond gem shape -->
+  <polygon points="32,10 50,26 32,54 14,26" fill="none" stroke="#6d28d9" stroke-width="3"/>
+  <!-- circuit node dots -->
+  <circle cx="32" cy="10" r="3" fill="#6d28d9"/>
+  <circle cx="50" cy="26" r="3" fill="#6d28d9"/>
+  <circle cx="32" cy="54" r="3" fill="#6d28d9"/>
+  <circle cx="14" cy="26" r="3" fill="#6d28d9"/>
+  <!-- center fill -->
+  <polygon points="32,18 44,28 32,46 20,28" fill="#6d28d9" opacity="0.35"/>
+</svg>

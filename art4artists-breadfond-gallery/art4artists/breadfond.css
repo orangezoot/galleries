@@ -1,0 +1,180 @@
+/* "Breadfond 101" dialog, opened from the header button. Colors match the app's theme. */
+.bf {
+  width: calc(100% - 32px);
+  max-width: 860px;
+  max-height: 85vh;
+  padding: 0;
+  background: #121212;
+  border: 1px solid #1f2937;
+  border-radius: 4px;
+  color: #d1d5db;
+  font-family: Poppins, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.bf::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.bf-head {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: #121212;
+  border-bottom: 1px solid #1f2937;
+}
+
+.bf-head h2 {
+  margin: 0;
+  color: #939ef5;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.bf-head form {
+  margin: 0;
+}
+
+.bf-close {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.bf-close:hover {
+  color: #e5e7eb;
+}
+
+.bf-body {
+  padding: 0 24px 24px;
+}
+
+.bf h3 {
+  color: #f88dff;
+  font-size: 16px;
+  margin: 24px 0 8px;
+}
+
+.bf p,
+.bf ol,
+.bf ul {
+  margin: 0 0 12px;
+}
+
+.bf li {
+  margin-bottom: 4px;
+}
+
+.bf a {
+  color: #939ef5;
+}
+
+.bf code {
+  font-family: Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  background: #1f2937;
+  padding: 1px 6px;
+  border-radius: 3px;
+  overflow-wrap: anywhere;
+}
+
+/* Money-flow diagram */
+.bf-diagram {
+  margin: 8px 0 16px;
+}
+
+.bf-diagram svg {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  font-family: Poppins, sans-serif;
+}
+
+.bf-diagram text {
+  text-anchor: middle;
+}
+
+.bf-diagram figcaption {
+  font-size: 13px;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+
+.bf-collab {
+  fill: #2a1a33;
+  stroke: #f88dff;
+  stroke-width: 1.5;
+}
+
+.bf-wallet {
+  fill: #161b2e;
+  stroke: #939ef5;
+  stroke-width: 1.5;
+}
+
+.bf-nft {
+  fill: #1f2937;
+  stroke: #d1d5db;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.bf-line path,
+.bf-brace {
+  fill: none;
+  stroke: #9ca3af;
+  stroke-width: 1.5;
+}
+
+.bf-money path {
+  fill: none;
+  stroke: #f88dff;
+  stroke-width: 2;
+  stroke-dasharray: 7 5;
+}
+
+.bf-t {
+  fill: #e5e7eb;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.bf-s,
+.bf-l {
+  fill: #9ca3af;
+  font-size: 12px;
+}
+
+.bf-m {
+  fill: #f88dff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.bf-dots {
+  fill: #939ef5;
+  font-size: 22px;
+}
+
+.bf-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 12px 0;
+  border-radius: 4px;
+}
+
+.bf-source {
+  margin-top: 24px;
+  font-size: 13px;
+  color: #9ca3af;
+}

@@ -1,0 +1,479 @@
+/* gallery.css — #CrossPollination. Palette sampled from the event poster. */
+
+:root {
+  --night: #151515;
+  --panel: #222222;
+  --line: #333333;
+  --mute: #9c9c9c;
+  --white: #f2f2f2;
+  --amber: #f2b33d;
+  --green: #7cc85a;
+  --pink: #ef6f8e;
+  --violet: #b76de0;
+  --spectrum: linear-gradient(90deg, var(--amber), var(--green) 35%, var(--pink) 70%, var(--violet));
+  --gutter: clamp(20px, 4vw, 48px);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+[hidden] { display: none !important; }
+
+body {
+  overflow-x: clip;
+  background: var(--night);
+  color: var(--white);
+  font-family: 'Quicksand', system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { color: var(--pink); }
+
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+
+/* Hero: a starfield, the flight path, and the title. */
+
+.hero {
+  align-items: center;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff8, transparent),
+    radial-gradient(1px 1px at 28% 72%, #fff6, transparent),
+    radial-gradient(1.5px 1.5px at 44% 12%, #fff5, transparent),
+    radial-gradient(1px 1px at 61% 84%, #fff7, transparent),
+    radial-gradient(1.5px 1.5px at 78% 26%, #fff6, transparent),
+    radial-gradient(1px 1px at 88% 64%, #fff8, transparent),
+    radial-gradient(1px 1px at 6% 52%, #fff5, transparent),
+    radial-gradient(1.5px 1.5px at 94% 8%, #fff6, transparent);
+  display: flex;
+  justify-content: center;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: 64px var(--gutter);
+  position: relative;
+  text-align: center;
+}
+
+.flight {
+  fill: none;
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.flight-path {
+  stroke: url(#spectrum);
+  stroke-dasharray: 6 8;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.7;
+}
+
+.flight--tall { display: none; }
+.flight--tall .flight-path { stroke: url(#spectrum-tall); }
+
+.flight-glow { fill: #fff; filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px var(--pink)); }
+
+/* Constellation butterflies: a large one in the corner as on the poster,
+   two small ones lower down. */
+.butterfly {
+  animation: breathe 7s ease-in-out infinite;
+  fill: #fff;
+  position: absolute;
+  stroke: #fff;
+}
+
+.butterfly--corner {
+  right: 1%;
+  top: -4%;
+  transform-origin: top right;
+  width: clamp(190px, 20vw, 320px);
+}
+
+.butterfly--left {
+  left: 4%;
+  opacity: 0.7;
+  rotate: -18deg;
+  top: 64%;
+  width: clamp(80px, 9vw, 140px);
+}
+
+.butterfly--low {
+  bottom: 6%;
+  opacity: 0.55;
+  right: 12%;
+  rotate: -8deg;
+  width: clamp(64px, 6vw, 100px);
+}
+
+.butterfly--high {
+  left: 9%;
+  opacity: 0.5;
+  rotate: -12deg;
+  top: 12%;
+  width: clamp(60px, 6vw, 96px);
+}
+
+/* The drawings (each copy is a <use> of one). */
+.bf path { fill: none; opacity: 0.75; stroke-width: 1; }
+.bf circle { animation: blink 4s ease-in-out infinite; }
+.bf .star { filter: drop-shadow(0 0 4px #fff); }
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flight-glow { display: none; }
+  .butterfly, .bf circle { animation: none; }
+}
+
+.hero-inner { max-width: 960px; min-width: 0; position: relative; }
+
+/* The one loud element: the pixel title in the poster's spectrum. */
+.hero-title {
+  color: var(--white);
+  font-family: 'Pixelify Sans', monospace;
+  /* The title is 8.5em wide: fill the page, up to 112px. */
+  font-size: min(112px, calc((100vw - 2 * var(--gutter)) / 8.6));
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 32px;
+  white-space: nowrap;
+}
+
+/* White hash, then the word in the poster's spectrum. */
+.hero-word {
+  background: var(--spectrum);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-tagline {
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.hero-lead { color: var(--mute); margin: 0 auto 32px; max-width: 30em; }
+
+.hero-date {
+  font-size: clamp(20px, 2.4vw, 28px);
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+
+.hero-date time {
+  background: var(--spectrum);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.live-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+.live-stats[hidden] { display: none; }
+.live-stat {
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-decoration: none;
+}
+.live-stat strong { font-size: clamp(22px, 2.4vw, 28px); font-weight: 700; }
+.live-stat span {
+  color: var(--mute);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+a.live-stat:hover span { color: var(--pink); }
+
+.hero-link {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  display: inline-block;
+  font-weight: 700;
+  padding: 10px 22px;
+  text-decoration: none;
+}
+
+.hero-link:hover { border-color: var(--pink); }
+
+/* About */
+
+.about {
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 16px 48px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  overflow: hidden;
+  padding: 56px var(--gutter);
+  position: relative;
+}
+
+.about-title { font-size: 26px; font-weight: 700; line-height: 1.2; }
+.about-body { max-width: 40em; position: relative; }
+.about-lead { font-size: 20px; line-height: 1.45; }
+.about-rule { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
+
+.pillars { counter-reset: pillar; list-style: none; margin-top: 24px; }
+
+.pillars li {
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  counter-increment: pillar;
+  padding: 16px 0 16px 48px;
+  position: relative;
+}
+
+/* The thread numbers its two pillars; the numbers take the title's face. */
+.pillars li::before {
+  background: var(--spectrum);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  content: counter(pillar);
+  font-family: 'Pixelify Sans', monospace;
+  font-size: 28px;
+  font-weight: 700;
+  left: 0;
+  line-height: 1;
+  position: absolute;
+  top: 14px;
+}
+
+.pillars strong { color: var(--white); }
+
+.about-subtitle { font-size: 18px; font-weight: 700; margin-top: 32px; }
+
+.next-steps { list-style: none; margin-top: 12px; }
+.next-steps li { color: var(--mute); padding: 6px 0 6px 24px; position: relative; }
+.next-steps a { color: var(--white); font-weight: 700; }
+
+/* A constellation node for a bullet. */
+.next-steps li::before {
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #fff;
+  content: '';
+  height: 5px;
+  left: 4px;
+  position: absolute;
+  top: 0.95em;
+  width: 5px;
+}
+
+.butterfly--about {
+  bottom: 10%;
+  left: var(--gutter);
+  opacity: 0.6;
+  rotate: 10deg;
+  width: clamp(110px, 14vw, 200px);
+}
+
+/* Works */
+
+.works {
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+  padding: 48px var(--gutter) 64px;
+  position: relative;
+}
+
+/* Butterflies behind the gallery: around the header, in the side margins,
+   and by the button. The works sit above them. */
+.works-header, .gallery, .empty-state, .load-more-wrapper { position: relative; }
+
+.butterfly--w1 { left: 38%; opacity: 0.5; rotate: 14deg; top: 12px; width: clamp(70px, 7vw, 110px); }
+.butterfly--w2 { left: -40px; opacity: 0.45; rotate: -20deg; top: 34%; width: clamp(90px, 9vw, 140px); }
+.butterfly--w3 { opacity: 0.45; right: -36px; rotate: 18deg; top: 62%; width: clamp(80px, 8vw, 130px); }
+.butterfly--w4 { bottom: 8px; left: 22%; opacity: 0.5; rotate: -10deg; width: clamp(60px, 6vw, 90px); }
+.butterfly--w5 { bottom: 20px; opacity: 0.4; right: 26%; rotate: 24deg; width: clamp(56px, 5vw, 80px); }
+
+.works-header {
+  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.works-title { font-size: 26px; font-weight: 700; line-height: 1.2; }
+
+#info-bar { color: var(--mute); font-size: 15px; margin-top: 4px; }
+
+.works-link { font-weight: 700; }
+
+.gallery {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 45%), 1fr));
+}
+
+.gallery-item {
+  aspect-ratio: 1;
+  background: var(--panel);
+  border: 0;
+  color: var(--night);
+  cursor: pointer;
+  display: block;
+  font: inherit;
+  overflow: hidden;
+  position: relative;
+  text-align: left;
+  width: 100%;
+}
+
+.gallery-item img { display: block; height: 100%; object-fit: cover; width: 100%; }
+
+/* The work playing over its still while hovered. */
+.hover-live { height: 100%; inset: 0; object-fit: cover; position: absolute; width: 100%; }
+
+.overlay {
+  background: var(--spectrum);
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  left: 0;
+  line-height: 1.3;
+  opacity: 0;
+  padding: 10px 12px;
+  position: absolute;
+  right: 0;
+}
+
+.gallery-item:hover .overlay,
+.gallery-item:focus-visible .overlay,
+.gallery-item.no-image .overlay { opacity: 1; }
+
+.overlay-title { font-weight: 700; }
+
+.empty-state { color: var(--mute); padding: 48px 0; }
+
+.load-more-wrapper { margin-top: 24px; text-align: center; }
+
+#load-more {
+  background: var(--white);
+  border: 0;
+  border-radius: 999px;
+  color: var(--night);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  padding: 12px 24px;
+}
+
+#load-more:hover { background: var(--green); }
+
+/* Lightbox */
+
+.lightbox {
+  align-items: center;
+  background: rgba(21, 21, 21, 0.96);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 24px 72px;
+  position: fixed;
+  z-index: 10;
+}
+
+.lightbox-inner { max-width: 1000px; width: 100%; }
+
+#lightbox-media img,
+#lightbox-media video {
+  display: block;
+  margin: 0 auto;
+  max-height: 76vh;
+  max-width: 100%;
+}
+
+.lightbox-caption {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+#lb-artist { color: var(--mute); }
+
+.close-btn, .nav-arrow {
+  background: none;
+  border: 0;
+  color: var(--white);
+  cursor: pointer;
+  font-size: 28px;
+  padding: 12px 16px;
+  position: fixed;
+}
+
+.close-btn { right: 8px; top: 8px; }
+.nav-arrow { top: 50%; transform: translateY(-50%); }
+.nav-prev { left: 8px; }
+.nav-next { right: 8px; }
+.close-btn:hover, .nav-arrow:hover { color: var(--pink); }
+
+/* Footer */
+
+.footer {
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 15px;
+  gap: 8px 24px;
+  padding: 24px var(--gutter);
+  position: relative;
+}
+
+/* A thin spectrum rule, echoing the title. */
+.butterfly--footer {
+  bottom: 100%;
+  opacity: 0.8;
+  right: 8%;
+  rotate: -6deg;
+  width: clamp(60px, 6vw, 90px);
+}
+
+.footer::before {
+  background: var(--spectrum);
+  content: '';
+  height: 3px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: -1px;
+}
+
+@media (max-width: 800px) {
+  .about { grid-template-columns: minmax(0, 1fr); padding-bottom: 160px; }
+  .butterfly--about { bottom: 24px; left: auto; right: var(--gutter); }
+  .flight--wide { display: none; }
+  .flight--tall { display: block; }
+  .butterfly--left { top: 82%; }
+  .lightbox { padding: 64px 12px 24px; }
+  .nav-arrow { bottom: 8px; top: auto; transform: none; }
+}

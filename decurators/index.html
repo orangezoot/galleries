@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decurators Presents: Proscrypta - Launching May 23rd</title>
+    <style>
+        :root {
+            --bg-color: #1a1a1a;
+            --text-color: #e0e0e0;
+            --heading-color: #ffffff;
+            --subtle-text-color: #aaaaaa;
+            --border-color: #333;
+            --link-color: #bbbbbb;
+            --link-hover-color: #ffffff;
+            --logo-bg: #ffffff; /* White background for the logo circle */
+            --logo-fg: #111111; /* Dark color for the grid squares */
+            --nft-item-bg: #222222; /* Background for NFT items */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            font-size: 16px; /* Base font size */
+        }
+
+        .container {
+            max-width: 1100px; /* Wider container for layout */
+            margin: 40px auto;
+            padding: 20px 40px;
+        }
+
+        /* Header Section */
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo-container {
+            width: 70px; /* Size of the logo */
+            height: 70px;
+            margin-right: 25px;
+            flex-shrink: 0; /* Prevent logo from shrinking */
+        }
+
+        .logo-svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        /* SVG Colors set via CSS variables */
+        .logo-svg .circle-bg { fill: var(--logo-bg); }
+        .logo-svg .square-fg { fill: var(--logo-fg); }
+
+
+        .header-text h1 {
+            margin: 0 0 5px 0;
+            font-size: 2em;
+            color: var(--heading-color);
+            font-weight: 600;
+        }
+
+        .header-text span {
+            font-size: 1em;
+            color: var(--subtle-text-color);
+        }
+
+        /* Main Content Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Two equal columns */
+            gap: 50px; /* Gap between columns */
+            margin-top: 30px;
+        }
+
+        /* Adjust grid for smaller screens */
+        @media (max-width: 800px) {
+            .main-grid {
+                grid-template-columns: 1fr; /* Stack columns */
+                gap: 40px;
+            }
+            .container {
+                 padding: 15px 25px;
+            }
+             .header {
+                flex-direction: column;
+                align-items: flex-start;
+                text-align: left;
+            }
+            .logo-container {
+                margin-bottom: 15px;
+            }
+        }
+
+
+        /* Section Styling */
+        .section h2 {
+            color: var(--heading-color);
+            margin-top: 0; /* Remove top margin for sections in grid */
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            font-size: 1.6em;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section p, .section ul {
+            margin-bottom: 18px;
+            font-size: 1em; /* Relative font size */
+        }
+
+        .section ul {
+            padding-left: 25px;
+            list-style: disc;
+        }
+
+        .section li {
+            margin-bottom: 10px;
+        }
+
+        strong, b {
+            color: var(--heading-color);
+            font-weight: 600;
+        }
+
+        a {
+            color: var(--link-color);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--link-hover-color);
+            text-decoration: underline;
+        }
+
+        /* Specific Sections */
+        .event-details dt {
+            font-weight: 600;
+            color: var(--heading-color);
+            margin-top: 15px;
+            font-size: 1.05em;
+        }
+        .event-details dd {
+            margin-left: 0;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .highlight { /* Style for key info like date/platforms */
+           color: var(--heading-color);
+           font-weight: bold;
+        }
+
+        /* Links Section */
+        .connect-links ul {
+            list-style: none;
+            padding: 0;
+        }
+        .connect-links li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+        .connect-links strong {
+            display: inline-block;
+            width: 90px; /* Align labels */
+            color: var(--subtle-text-color);
+            font-weight: normal;
+            flex-shrink: 0;
+        }
+
+        /* NFT Gallery Styles */
+        .nft-gallery-section {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .nft-gallery-section h2 {
+            color: var(--heading-color);
+            font-size: 1.8em; /* Slightly larger for this section title */
+            font-weight: 600;
+            margin-bottom: 30px;
+            text-align: left; /* Align with other content */
+             border-bottom: 1px solid var(--border-color); /* Consistent heading style */
+             padding-bottom: 10px;
+        }
+
+        .nft-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* Responsive columns */
+            gap: 25px; /* Gap between items */
+        }
+
+        .nft-item {
+            background-color: var(--nft-item-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden; /* Ensure content fits within rounded borders */
+            text-decoration: none;
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .nft-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+            border-color: #444;
+        }
+
+        .nft-image-container {
+            width: 100%;
+            padding-top: 100%; /* Aspect ratio 1:1, adjust as needed */
+            position: relative;
+            background-color: #333; /* Placeholder bg for image area */
+        }
+
+        .nft-item img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Cover the area, cropping if necessary */
+            display: block;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .nft-item .placeholder-text-overlay { /* Style for text when image is missing or for additional info */
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--subtle-text-color);
+            font-size: 0.9em;
+            text-align: center;
+            padding: 5px;
+            background-color: rgba(0,0,0,0.5); /* Optional: slight background for readability */
+            border-radius: 3px;
+            pointer-events: none; /* So it doesn't interfere with clicks on the image if image is present */
+        }
+
+
+        .nft-info {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .artist-name {
+            font-weight: 600;
+            font-size: 1em;
+            color: var(--heading-color);
+            margin: 0 0 5px 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .nft-link-prompt {
+            font-size: 0.85em;
+            color: var(--subtle-text-color);
+        }
+
+
+        /* Footer */
+        footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.9em;
+            color: #777777;
+            border-top: 1px solid var(--border-color);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo-container">
+                <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle class="circle-bg" cx="50" cy="50" r="48"/>
+                    <g class="square-group">
+                        <rect class="square-fg" x="20" y="20" width="18" height="18"/>
+                        <rect class="square-fg" x="41" y="20" width="18" height="18"/>
+                        <rect class="square-fg" x="62" y="20" width="18" height="18"/>
+                        <rect class="square-fg" x="20" y="41" width="18" height="18"/>
+                        <rect class="square-fg" x="41" y="41" width="18" height="18"/>
+                        <rect class="square-fg" x="62" y="41" width="18" height="18"/>
+                        <rect class="square-fg" x="20" y="62" width="18" height="18"/>
+                        <rect class="square-fg" x="41" y="62" width="18" height="18"/>
+                        <rect class="square-fg" x="62" y="62" width="18" height="18"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="header-text">
+                <h1>Decurators</h1>
+                <span>Experimental Curatorial Initiative - Brasília, Brazil</span>
+            </div>
+        </header>
+
+        <div class="main-grid">
+
+            <div class="section section-announcement">
+                <h2>About</h2>
+                <p>
+proscrypta :: genesis marks the birth of a new front of curatorial experimentation by deCurators, within the realm of cryptoart. For this first drop — hybrid, collective, and cooperative — we propose an onboarding process, a cryptocommunist contract, and presence both online and in person.
+		</p><p>
+Inspired by the prolific history of hicetnunc and its roots in Brasília, we curated 12 artists from the capital city, spanning different generations, languages, and poetics. The goal: to map the diverse ways in which artists from the Cerrado inhabit the margins (and the center) of the intersection between art and technology.
+The collection spans video art, gifs, performance, installation, code, sound, and virtual reality painting — media that are, at once, both language and message, expressing the plurality of the tools that shape us and become poetic matter.
+		</p><p>
+Embracing the collaborative nature of the Tezos community, we bring together crypto-native artists and those transitioning into this new ecosystem, fostering exchanges between experiences and perspectives.
+		</p><p>
+From the art4artists breadfond project emerges the cryptocommunist contract: an automated, customized blockchain tool that ensures equal distribution of the funds generated by this drop. This model will remain alive in future proscrypta releases.
+		</p><p>
+PROSCRYPTA PROJECT
+ Curated by: Lídice Silveira
+ Co-curated by: Gisel Carriconde Azevedo
+		</p><p>
+deCurators is a non-commercial art space focused on curatorial experimentation. To schedule a visit outside event days, email: contato@decurators.org
+Efficiency, Love, and Wildness 🔥
+                 </p>
+
+            </div>
+
+            <div class="section section-details">
+                <h2>Event Details</h2>
+                <dl class="event-details">
+                    <dt>Digital Launch Date:</dt>
+                    <dd><span class="highlight">May 23rd</span></dd>
+
+                    <dt>Platforms:</dt>
+                    <dd>
+                         Simultaneously on <a href="https://twitter.com/TeiaCommunity" target="_blank" rel="noopener noreferrer">@TeiaCommunity</a> and <a href="https://twitter.com/objktcom" target="_blank" rel="noopener noreferrer">@objktcom</a> (Tezos)
+                    </dd>
+
+                    <dt>Physical Exhibition:</dt>
+                    <dd>
+                        Decurators Space, Brasília<br>
+                        <span class="highlight">Vernissage & DJs:</span> May 23rd<br>
+                        <span class="highlight">Artist Talk / Finissage:</span> May 29/30
+                    </dd>
+
+                    <dt>Location:</dt>
+                     <dd>
+                        Espaço de Microcuradorias<br>
+                        CLN 412 bloco C lojas 12 e 22<br>
+                        Brasília, Brazil
+                    </dd>
+                </dl>
+
+                 <div class="connect-links">
+                    <h2>Connect</h2>
+                    <ul>
+                        <li><strong>Instagram:</strong> <a href="https://www.instagram.com/decurators/" target="_blank" rel="noopener noreferrer">@decurators</a></li>
+                        <li><strong>Twitter:</strong> <a href="https://x.com/de_curators" target="_blank" rel="noopener noreferrer">@decurators_</a></li>
+                        <li><strong>Website:</strong> <a href="https://decurators.org/" target="_blank" rel="noopener noreferrer">decurators.org</a></li>
+                    </ul>
+                 </div>
+
+            </div>
+        </div>
+
+        <div class="nft-gallery-section">
+            <h2>Featured Artworks</h2>
+            <div class="nft-grid">
+                <a href="https://teia.art/objkt/868905/" target="_blank" rel="noopener noreferrer" class="nft-item">
+                    <div class="nft-image-container">
+                        <img src="https://imgproxy.teia.rocks/VJhj5552GZ9Xkds73uOIclDlzkPxwVN0MSWAitdPT5Y/rs:fit:640:0:false/format:webp/plain/http://168.119.141.125:8080/ipfs/QmQQ3PmhaA5KELP7nHAcZrFZJ8FpuLpaJY2Tb4hCbd1JtX" alt="Artwork by alexandre">
+                    </div>
+                    <div class="nft-info">
+                        <p class="artist-name">alexandre</p>
+                        <p class="nft-link-prompt">View on Teia</p>
+                    </div>
+                </a>
+                <a href="https://teia.art/objkt/868918" target="_blank" rel="noopener noreferrer" class="nft-item">
+                    <div class="nft-image-container">
+                        <img src="https://imgproxy.teia.rocks/3J5Zb3QpeWv3X3Jvo4uL-ObGlj_2aiFYQzdw8-eNLBc/rs:fit:320:0:false/format:gif/plain/QmNrmALe9vq83oE9sJsogtVg7Z4thaHBPkq8NDaLWFZ7jh" alt="Artwork by bruca">
+                    </div>
+                    <div class="nft-info">
+                        <p class="artist-name">bruca</p>
+                        <p class="nft-link-prompt">View on Teia</p>
+                    </div>
+                </a>
+                <a href="https://teia.art/objkt/868958" target="_blank" rel="noopener noreferrer" class="nft-item">
+                    <div class="nft-image-container">
+                        <img src="https://imgproxy.teia.rocks/_UMGZzs_LsgfrtHoqGn_UWatZcD5gPqE0RqvNcHfAWY/rs:fit:320:0:false/format:gif/plain/QmW53yQfuirzHHvBDEYTFEtiSCMFDtnqQJcNgw43AQfxiG" alt="Artwork by gisel">
+                    </div>
+                    <div class="nft-info">
+                        <p class="artist-name">gisel</p>
+                        <p class="nft-link-prompt">View on Teia</p>
+                    </div>
+                </a>
+                <a href="https://teia.art/objkt/868917" target="_blank" rel="noopener noreferrer" class="nft-item">
+                    <div class="nft-image-container">
+                        <img src="https://imgproxy.teia.rocks/_p7rsgOFcp7vlpLEhUTsfMnftjDkTUpiKc3iW1x3n6E/rs:fit:640:0:false/format:webp/plain/http://168.119.141.125:8080/ipfs/QmUTG1HpmfjsaB7GAJ2pexEc93q7CqJyJXYSMT2X7XMtr8" alt="Artwork by ivan">
+                    </div>
+                    <div class="nft-info">
+                        <p class="artist-name">ivan</p>
+                        <p class="nft-link-prompt">View on Teia</p>
+                    </div>
+                </a>
+                <a href="https://teia.art/objkt/868943" target="_blank" rel="noopener noreferrer" class="nft-item">
+                    <div class="nft-image-container">
+                        <img src="https://imgproxy.teia.rocks/wd2t9TU9wRbrit5hZfSl0h1ZhfWO9KJm612PP15MnU0/rs:fit:320:0:false/format:gif/plain/QmUALhPgAu3h4TtUfbYYHWNPu2Nvyw8k2RGFpUn45DdDZJ" alt="Artwork by kosha">
+                    </div>
+                    <div class="nft-info">
+                        <p class="artist-name">kosha</p>
+                        <p class="nft-link-prompt">View on Teia</p>
+                    </div>
+                </a>
+                <a href="https://teia.art/objkt/868966" target="_blank" rel="noopener noreferrer" class="nft-item">
+                    <div class="nft-image-container">
+                        <img src="https://imgproxy.teia.rocks/9tceTBND8KmD8hnkKUCx7vv3Hj7oWMNL2c2EWpET1xc/rs:fit:320:0:false/format:gif/plain/QmafLr2L9cWq5pWj3CfehhGF7oQ3ycMTZKoY9RygGknLvV" alt="Artwork by lidice">
+                    </div>
+                    <div class="nft-info">
+                        <p class="artist-name">lidice</p>
+                        <p class="nft-link-prompt">View on Teia</p>
+                    </div>
+                </a>
+                <a href="https://teia.art/objkt/868910" target="_blank" rel="noopener noreferrer" class="nft-item">
+                    <div class="nft-image-container">
+                         <img src="https://imgproxy.teia.rocks/eW5_98nC-KvXDZTgdnOp3fK0QUzuSuhtMtOEDbQevOo/rs:fit:320:0:false/format:gif/plain/QmbQP8X3GNaZegYVGmuXzr8FF9WpF1kZQku5MkVtU4FFzQ" alt="Artwork by maiara">
+                    </div>
+                    <div class="nft-info">
+                        <p class="artist-name">maiara</p>
+                        <p class="nft-link-prompt">View on Teia</p>
+                    </div>
+                </a>
+                <a href="https://teia.art/objkt/868936/" target="_blank" rel="noopener noreferrer" class="nft-item">
+                    <div class="nft-image-container">
+                        <img src="https://imgproxy.teia.rocks/fkbg3JdTSsYWU7fzRSOdyJVedEwWo8bBXNAfMFOZ1mM/rs:fit:640:0:false/format:webp/plain/http://168.119.141.125:8080/ipfs/QmWTywtRKBgQ2mi22eon89syogNHA1DMJ4CesU88zwYWA6" alt="Artwork by mariana">
+                    </div>
+                    <div class="nft-info">
+                        <p class="artist-name">mariana</p>
+                        <p class="nft-link-prompt">View on Teia</p>
+                    </div>
+                </a>
+                <a href="https://teia.art/objkt/868935" target="_blank" rel="noopener noreferrer" class="nft-item">
+                    <div class="nft-image-container">
+                        <img src="https://imgproxy.teia.rocks/hYUr5KtlRFlL_HiGcI_kzVaFOqTheeoCotvGKg-jovM/rs:fit:320:0:false/format:gif/plain/QmWngHeVxyDw94ENEbooiCKnBtXwykqjJSGQWXhuivdmhM" alt="Artwork by pea">
+                    </div>
+                    <div class="nft-info">
+                        <p class="artist-name">pea</p>
+                        <p class="nft-link-prompt">View on Teia</p>
+                    </div>
+                </a>
+                <a href="https://teia.art/objkt/868915" target="_blank" rel="noopener noreferrer" class="nft-item">
+                    <div class="nft-image-container">
+                        <img src="https://imgproxy.teia.rocks/9zjj5sRt159Qv6czuJ4v-RIP7YsFEdlRGo975FElAMw/rs:fit:640:0:false/format:webp/plain/http://168.119.141.125:8080/ipfs/QmXg29kvnJPD93KB8ierUAf9SVCbpNWnwusN43fZDHemLT" alt="Artwork by phil">
+                    </div>
+                    <div class="nft-info">
+                        <p class="artist-name">phil</p>
+                        <p class="nft-link-prompt">View on Teia</p>
+                    </div>
+                </a>
+                 <a href="https://teia.art/objkt/868942" target="_blank" rel="noopener noreferrer" class="nft-item">
+                    <div class="nft-image-container">
+                        <img src="https://imgproxy.teia.rocks/vOPLGKhnXYHtIzmz45TIM5GAIybkt0c6n-sgbFBLUlw/rs:fit:320:0:false/format:gif/plain/QmSupv7LntM27FPLagx424jr5YHuSHNhqDMSEEavnbA4g9" alt="Artwork by raisa">
+                    </div>
+                    <div class="nft-info">
+                        <p class="artist-name">raisa</p>
+                        <p class="nft-link-prompt">View on Teia</p>
+                    </div>
+                </a>
+                <a href="https://teia.art/objkt/869024" target="_blank" rel="noopener noreferrer" class="nft-item">
+                    <div class="nft-image-container">
+                        <img src="https://imgproxy.teia.rocks/Pb2L2nFUHN8phqBsi1WqQJh9nbdQFCFwgMHjxJ1OHGY/rs:fit:320:0:false/format:gif/plain/QmNeE6uLYTYie1XbVFwDTfBXx42PgiCnmKzgWgP7UqnMk8" alt="Artwork by shajara">
+                    </div>
+                    <div class="nft-info">
+                        <p class="artist-name">shajara</p>
+                        <p class="nft-link-prompt">View on Teia</p>
+                    </div>
+                </a>
+                <a href="https://teia.art/objkt/869022" target="_blank" rel="noopener noreferrer" class="nft-item">
+                    <div class="nft-image-container">
+                        <img src="https://imgproxy.teia.rocks/56wBNZg12XJuSMfwQViYXvJSjmLx2JuOYfrv8GwPXGQ/rs:fit:640:0:false/format:webp/plain/http://168.119.141.125:8080/ipfs/QmTx4ZXT5vPECzKQcZKAm98iahwePb3TR7vP6hqqHofg3V" alt="Artwork by decu">
+                    </div>
+                    <div class="nft-info">
+                        <p class="artist-name">decu</p>
+                        <p class="nft-link-prompt">View on Teia</p>
+                    </div>
+                </a>
+                </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Proscrypta - A Decurators Initiative.</p>
+    </footer>
+
+</body>
+</html>

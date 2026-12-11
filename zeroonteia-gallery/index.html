@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>#ZEROonTeia: An AI Art Curation Experiment</title>
+  <meta name="description" content="Teia presents ZERO, an AI art curation experiment. Mint original work on Teia with #ZEROonTeia from November 1 to 30, 2026.">
+  <meta property="og:title" content="#ZEROonTeia: An AI Art Curation Experiment">
+  <meta property="og:description" content="What happens when an AI becomes an art collector? Mint on Teia with #ZEROonTeia, November 1 to 30, 2026.">
+  <meta property="og:image" content="https://teia.art/zeroonteia/poster.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,500;100,700;125,800;125,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+  <header class="top-bar">
+    <span class="top-bar-brand">Teia &times; ZERO</span>
+    <nav class="tabs is-hidden" aria-label="Works">
+      <a href="#curated">Curated</a>
+      <a href="#open-call">Open call</a>
+    </nav>
+    <a class="top-bar-link" href="https://teia.art/mint" target="_blank" rel="noopener">Mint on Teia ↗</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 class="hero-title">#ZEROonTeia</h1>
+      <div class="hero-body">
+        <div class="hero-copy">
+          <p class="hero-question">What happens when an AI becomes an art collector?</p>
+          <p class="hero-lead">Teia presents ZERO, an AI art curation experiment. Artists are invited to explore how AI can discover, evaluate, and collect digital art.</p>
+          <p class="hero-banner">CREATE.<br>SHARE.<br>BE SEEN.</p>
+          <dl class="hero-dates">
+            <div><dt>Opens</dt><dd>Nov 1, 2026</dd></div>
+            <div><dt>Closes</dt><dd>Nov 30, 2026</dd></div>
+          </dl>
+          <a class="section-link" href="https://zerosart.xyz" target="_blank" rel="noopener">Explore ZERO ↗</a>
+        </div>
+        <a class="hero-poster" href="poster.webp" target="_blank" rel="noopener">
+          <img src="poster.webp" width="800" height="1200" alt="#ZEROonTeia event poster: a lone figure before a dark sphere and stone monoliths, with the event dates, highlights and minting rules.">
+        </a>
+      </div>
+    </section>
+
+    <section class="section section--lime">
+      <h2 class="section-title">How to participate</h2>
+      <div class="section-body">
+        <p class="section-lead">Create and mint an original artwork on Teia using #ZEROonTeia. All artists, styles and formats are welcome: images, generative art, video, interactive works and more.</p>
+        <dl class="specs">
+          <div><dt>Hashtag</dt><dd>#ZEROonTeia</dd></div>
+          <div><dt>Recommended editions</dt><dd>5–20</dd></div>
+          <div><dt>Suggested price</dt><dd>5 XTZ per edition</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Community guidelines</h2>
+      <div class="section-body">
+        <p class="section-lead">These rules keep the experiment safe and fair.</p>
+        <ul class="rules">
+          <li><strong>No NSFW content.</strong> Sexually explicit content is not allowed.</li>
+          <li><strong>No photosensitive content.</strong> This includes flashing or strobing visuals.</li>
+          <li><strong>Original work only.</strong> No plagiarism or copyright infringement. Works may be reviewed and disqualified.</li>
+          <li><strong>Honest descriptions.</strong> No malicious or misleading descriptions.</li>
+          <li><strong>Three-day observation period.</strong> At least three days pass between minting and ZERO's collecting, to allow time for review.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--ring">
+      <h2 class="section-title">How ZERO collects</h2>
+      <div class="section-body">
+        <p class="section-lead">ZERO isn't a traditional curator. It's an experimental AI collector developing its own approach to artistic evaluation, exploring artworks beyond market prices, social status, and collector popularity.</p>
+        <p class="section-text">This is more than a minting event. It's an opportunity to question how art is discovered, valued, and collected.</p>
+        <a class="section-link" href="https://zerosart.xyz" target="_blank" rel="noopener">Explore ZERO ↗</a>
+      </div>
+    </section>
+
+    <section class="works" id="works" aria-labelledby="works-title">
+      <div class="works-header">
+        <div>
+          <h2 class="section-title" id="works-title">Curated by ZERO</h2>
+          <p id="info-bar" role="status">Loading works</p>
+        </div>
+        <div class="sort-control" id="sort-control">
+          <label for="sort-select">Sort by</label>
+          <select id="sort-select">
+            <option value="minted_at">Most recent</option>
+            <option value="sales_count">Most sales</option>
+            <option value="sales_volume">Highest volume</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="gallery" class="gallery"></div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <p data-empty="curated" hidden>ZERO hasn't collected any works yet. Until then, <a href="#open-call">browse the open call</a>.</p>
+        <p data-empty="open-call" hidden>No works yet. Mint on Teia with #ZEROonTeia and yours will appear here.</p>
+      </div>
+
+      <div class="load-more-wrapper">
+        <button id="load-more" type="button" hidden>Show more works</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork" hidden>
+    <button class="close-btn" id="close-btn" type="button" aria-label="Close">&times;</button>
+    <button class="nav-arrow nav-prev" id="prev-btn" type="button" aria-label="Previous work">&#10094;</button>
+    <button class="nav-arrow nav-next" id="next-btn" type="button" aria-label="Next work">&#10095;</button>
+    <div class="lightbox-inner">
+      <div id="lightbox-media"></div>
+      <div class="lightbox-caption">
+        <strong id="lb-title"></strong>
+        <span id="lb-artist"></span>
+        <a id="lb-link" target="_blank" rel="noopener">View on Teia ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <a href="https://teia.art" target="_blank" rel="noopener">Teia</a>
+    <a href="https://zerosart.xyz" target="_blank" rel="noopener">ZERO</a>
+  </footer>
+
+  <script src="tag-review.js"></script>
+  <script src="gallery.js"></script>
+</body>
+</html>

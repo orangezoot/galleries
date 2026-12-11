@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Art4Life · Collector Snapshot · 2026-07-13</title>
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0f0f0f;
+      color: #d0d0d0;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      padding: 40px 32px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 15px;
+      font-weight: bold;
+      color: #fff;
+      margin-bottom: 4px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      color: #555;
+      margin-bottom: 28px;
+    }
+    .subtitle span { color: #888; }
+
+    #status {
+      color: #555;
+      margin-bottom: 24px;
+      min-height: 18px;
+    }
+    .err { color: #c55; }
+
+    /* ── Stats row ── */
+    .stats {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      padding: 16px 20px;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #555;
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    /* ── Address list ── */
+    .list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 16px;
+    }
+
+    #count {
+      color: #fff;
+      font-weight: bold;
+    }
+
+    #copy-btn {
+      background: none;
+      border: 1px solid #333;
+      color: #777;
+      padding: 5px 14px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    #copy-btn:hover { border-color: #999; color: #fff; }
+
+    #addresses {
+      width: 100%;
+      height: 460px;
+      background: #141414;
+      border: 1px solid #2a2a2a;
+      color: #aaa;
+      font-family: inherit;
+      font-size: 12px;
+      padding: 14px;
+      resize: vertical;
+      outline: none;
+      line-height: 1.8;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <h1>Art4Life · Collector Snapshot</h1>
+  <p class="subtitle">
+    Wallets holding at least 1 <span>#Art4LifeTez</span> token ·
+    minted <span>2026-06-14</span> → <span>2026-07-13</span>
+  </p>
+
+  <div id="status">Loading…</div>
+
+  <div class="stats hidden" id="stats-block">
+    <div class="stat-item">
+      <span class="stat-label">Artists</span>
+      <span class="stat-val" id="stat-artists">—</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Collectors</span>
+      <span class="stat-val" id="stat-collectors">—</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Volume</span>
+      <span class="stat-val" id="stat-volume">—</span>
+    </div>
+  </div>
+
+  <div id="list-block" class="hidden">
+    <div class="list-header">
+      <span id="count"></span>
+      <button id="copy-btn">Copy all</button>
+    </div>
+    <textarea id="addresses" readonly></textarea>
+  </div>
+
+  <script>
+    const TEZTOK = 'https://teztok.teia.rocks/v1/graphql';
+    const FA2    = 'KT1RJ6PbjHpwc3M5rw5s2Nbmefwbuwbdxton';
+    const TAGS   = ['Art4LifeTez', '#Art4LifeTez', 'art4lifetez', '#art4lifetez',
+                    'ArtLifeTez', '#ArtLifeTez', 'artlifetez', '#artlifetez'];
+    const PAGE   = 500;
+
+    const QUERY_STATS = `
+      query GetArt4LifeStats($tags: [String!]!) {
+        tokens_aggregate(
+          where: {
+            fa2_address: { _eq: "${FA2}" }
+            tags: { tag: { _in: $tags } }
+            display_uri: { _is_null: false }
+            minted_at: { _gte: "2026-06-14T00:00:00+00:00", _lt: "2026-07-13T00:00:00+00:00" }
+          }
+        ) {
+          aggregate {
+            sum { sales_volume }
+            count(columns: artist_address, distinct: true)
+          }
+        }
+        holdings_aggregate(
+          where: {
+            fa2_address: { _eq: "${FA2}" }
+            token: {
+              tags: { tag: { _in: $tags } }
+              minted_at: { _gte: "2026-06-14T00:00:00+00:00", _lt: "2026-07-13T00:00:00+00:00" }
+            }
+            amount: { _gt: 0 }
+          }
+        ) {
+          aggregate { count(columns: holder_address, distinct: true) }
+        }
+      }
+    `;
+
+    const QUERY_HOLDINGS = `
+      query GetArt4LifeHoldings($tags: [String!]!, $limit: Int!, $offset: Int!) {
+        holdings(
+          where: {
+            fa2_address: { _eq: "${FA2}" }
+            token: {
+              tags: { tag: { _in: $tags } }
+              minted_at: { _gte: "2026-06-14T00:00:00+00:00", _lt: "2026-07-13T00:00:00+00:00" }
+            }
+            amount: { _gt: 0 }
+          }
+          limit: $limit
+          offset: $offset
+          order_by: [{ holder_address: asc }]
+        ) {
+          holder_address
+          token { artist_address }
+        }
+      }
+    `;
+
+    async function gql(query, variables) {
+      const r = await fetch(TEZTOK, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query, variables }),
+      });
+      return r.json();
+    }
+
+    function formatXtz(mutez) {
+      if (!mutez) return '0 XTZ';
+      const xtz = mutez / 1_000_000;
+      return xtz % 1 === 0 ? `${xtz} XTZ` : `${xtz.toFixed(2)} XTZ`;
+    }
+
+    function setStatus(msg, isErr) {
+      const el = document.getElementById('status');
+      el.textContent = msg;
+      el.className = isErr ? 'err' : '';
+    }
+
+    async function load() {
+      try {
+        // ── Stats ──────────────────────────────────
+        const statsRes = await gql(QUERY_STATS, { tags: TAGS });
+        if (statsRes.errors && statsRes.errors.length) throw new Error(statsRes.errors[0].message);
+
+        const agg     = statsRes.data.tokens_aggregate.aggregate;
+        const holdAgg = statsRes.data.holdings_aggregate.aggregate;
+
+        document.getElementById('stat-artists').textContent =
+          agg.count ?? '—';
+        document.getElementById('stat-collectors').textContent =
+          holdAgg.count ?? '—';
+        document.getElementById('stat-volume').textContent =
+          formatXtz(agg.sum?.sales_volume);
+
+        document.getElementById('stats-block').classList.remove('hidden');
+
+        // ── Holdings (paginated) ───────────────────
+        const collectors = new Set();
+        let offset = 0;
+        let page   = 0;
+
+        while (true) {
+          page++;
+          setStatus(`Fetching page ${page}… (${collectors.size} wallets so far)`);
+
+          const res = await gql(QUERY_HOLDINGS, { tags: TAGS, limit: PAGE, offset });
+          if (res.errors && res.errors.length) throw new Error(res.errors[0].message);
+
+          const rows = res.data.holdings;
+          if (!rows || rows.length === 0) break;
+
+          for (const row of rows) {
+            const addr   = row.holder_address;
+            const artist = row.token?.artist_address;
+            if (addr && addr.startsWith('tz') && addr !== artist) {
+              collectors.add(addr);
+            }
+          }
+
+          if (rows.length < PAGE) break;
+          offset += PAGE;
+        }
+
+        const sorted = [...collectors].sort();
+        document.getElementById('addresses').value = sorted.join('\n');
+        document.getElementById('count').textContent =
+          `${sorted.length} unique wallet${sorted.length !== 1 ? 's' : ''}`;
+
+        document.getElementById('list-block').classList.remove('hidden');
+        setStatus(`Done · ${page} page${page !== 1 ? 's' : ''} fetched`);
+
+      } catch (err) {
+        setStatus(`Error: ${err.message}`, true);
+      }
+    }
+
+    document.getElementById('copy-btn').addEventListener('click', () => {
+      const ta = document.getElementById('addresses');
+      ta.select();
+      document.execCommand('copy');
+      const btn = document.getElementById('copy-btn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy all'; }, 1500);
+    });
+
+    load();
+  </script>
+</body>
+</html>

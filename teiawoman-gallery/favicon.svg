@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="32" height="64" fill="#000"/>
+  <rect x="32" width="32" height="64" fill="#1515ee"/>
+  <text x="32" y="44" font-size="40" text-anchor="middle" fill="#ff2d9b" font-family="serif" font-style="italic">♀</text>
+</svg>

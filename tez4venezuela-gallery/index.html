@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>#Tez4Venezuela · You Are Not Alone · Teia</title>
+  <meta name="description" content="#Tez4Venezuela — Join the Tezos Community for a unified Space dedicated to supporting our Venezuelan sisters and brothers. Together we amplify their voices. Tag #Tez4Venezuela on teia.art.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+  <div class="flag-stripe"><span></span><span></span><span></span></div>
+
+  <!-- ── Top bar ── -->
+  <div class="top-bar">
+    <span class="top-bar-brand">#Tez4Venezuela</span>
+    <div class="top-bar-right">
+      <a class="top-bar-link" href="https://teia.art" target="_blank" rel="noopener">teia.art ↗</a>
+    </div>
+  </div>
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1 class="hero-hashtag">#Tez4Venezuela</h1>
+      <p class="hero-tagline">You are not alone!</p>
+      <p class="hero-desc">
+        Join the Tezos Community for a unified Space dedicated to supporting our Venezuelan sisters
+        and brothers. Together we'll amplify their voices and invite the entire WEB3 Community to
+        stand in solidarity.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Event details ── -->
+  <div class="details-band">
+    <div class="detail-item">
+      <span class="detail-label">Date</span>
+      <span class="detail-val">Sunday, July 5, 2026</span>
+    </div>
+    <div class="detail-sep"></div>
+    <div class="detail-item">
+      <span class="detail-label">Pacific Time</span>
+      <span class="detail-val">11 AM PT</span>
+    </div>
+    <div class="detail-sep"></div>
+    <div class="detail-item">
+      <span class="detail-label">Venezuela</span>
+      <span class="detail-val">2 PM VEN</span>
+    </div>
+    <div class="detail-sep"></div>
+    <div class="detail-item">
+      <span class="detail-label">UTC</span>
+      <span class="detail-val">6 PM UTC</span>
+    </div>
+  </div>
+
+  <!-- ── Recordings ── -->
+  <div class="recordings-section">
+    <p class="recordings-label">Space Recording · July 5, 2026</p>
+    <div class="recordings-links">
+      <a class="recording-link" href="https://x.com/tezosartnetwork/status/2073829279717003472" target="_blank" rel="noopener">▶ Part 1</a>
+      <a class="recording-link" href="https://x.com/tezosartnetwork/status/2073839342422794450" target="_blank" rel="noopener">▶ Part 2</a>
+    </div>
+  </div>
+
+  <!-- ── About + poster ── -->
+  <div class="content-split">
+    <div class="about-body">
+      <p>
+        Venezuela is going through one of the most difficult chapters in its modern history. The
+        Tezos art community is coming together in solidarity — not just to express support, but to
+        actively amplify the voices of Venezuelan artists and creators within the WEB3 space.
+      </p>
+      <p>
+        Together, we use art and community as instruments of solidarity — making visible what
+        deserves to be seen, and standing beside those who need us most.
+      </p>
+      <p>
+        We are working on connecting with charities to send donations to and more information will
+        be provided when that is confirmed. In the meantime, you can make a
+        <strong>#Tez4friends</strong> piece in support of a Venezuelan peer directly, or you can
+        send funds directly to the wallet supporting the organization that Libertez has set up:
+        <a href="https://x.com/i/status/2070168226089095583" target="_blank" rel="noopener" style="color:var(--yellow-dim);text-decoration:underline">x.com/i/status/2070168226089095583 ↗</a>
+      </p>
+      <p>
+        A minting event is also coming once a beneficiary charity address is confirmed — stay tuned.
+      </p>
+    </div>
+    <div class="poster-col">
+      <img src="poster.webp" alt="SOS Venezuela — Apoya a los afectados por los terremotos. Dona a sosvenezuela.tez">
+    </div>
+  </div>
+
+  <!-- ── Partners ── -->
+  <div class="partners-section">
+    <p class="partners-label">Supported by</p>
+    <div class="partners-list">
+      <span class="partner-badge">Tezos</span>
+      <span class="partner-badge">Tezos Artist Network</span>
+      <span class="partner-badge">Teia</span>
+      <span class="partner-badge">objkt</span>
+      <span class="partner-badge">Tezos Commons</span>
+      <span class="partner-badge">TheTezosCommunity</span>
+      <span class="partner-badge">ZeroUnbound</span>
+      <span class="partner-badge">NFTBiker</span>
+    </div>
+  </div>
+
+  <!-- ── Gallery zone ── -->
+  <div class="gallery-zone">
+
+    <div class="gallery-zone-header">
+      <span class="gallery-zone-title">Tagged Works</span>
+      <span class="gallery-zone-sub">#Tez4Venezuela on Teia</span>
+    </div>
+
+    <div class="gallery-controls">
+      <div id="info-bar">Loading&hellip;</div>
+      <div class="sort-control">
+        <label for="sort-select">Sort</label>
+        <select id="sort-select">
+          <option value="minted_at">Recent</option>
+          <option value="sales_count">Sales</option>
+          <option value="sales_volume">Volume</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="gallery" class="gallery"></div>
+    <div id="empty-state" class="empty-state" style="display:none">
+      <p class="empty-title">No works yet</p>
+      <p class="empty-sub">Works tagged <strong>#Tez4Venezuela</strong> on Tezos will appear here.</p>
+    </div>
+
+    <div class="load-more-wrapper">
+      <button id="load-more" style="display:none">Load more</button>
+    </div>
+
+    <!-- ── Lightbox ── -->
+    <div class="lightbox" id="lightbox">
+      <button class="close-btn" id="close-btn">&times;</button>
+      <button class="nav-arrow nav-prev" id="prev-btn">&#10094;</button>
+      <button class="nav-arrow nav-next" id="next-btn">&#10095;</button>
+      <div class="lightbox-inner">
+        <div id="lightbox-media"></div>
+        <div id="lightbox-caption"></div>
+      </div>
+    </div>
+
+    <!-- ── Footer ── -->
+    <footer>
+      <span>#Tez4Venezuela</span>
+      <span class="footer-sep">&middot;</span>
+      <a href="https://teia.art" target="_blank" rel="noopener">Teia Community</a>
+      <span class="footer-sep">&middot;</span>
+      Powered by <a href="https://teztok.com" target="_blank" rel="noopener">TezTok</a>
+    </footer>
+
+  </div><!-- /.gallery-zone -->
+
+  <script src="gallery.js"></script>
+</body>
+</html>

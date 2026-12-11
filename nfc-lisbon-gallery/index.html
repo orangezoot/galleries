@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cycles · NFC Lisbon 2026 · Teia</title>
+  <meta name="description" content="Teia presents Cycles — a community exhibition at NFC Summit 2026, Lisbon. Works displayed on LED screen at Unicorn Factory Lisboa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wght@0,100..900;1,100..900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body data-gallery-mode="curated">
+
+  <nav>
+    <a href="index.html" class="nav-brand">Teia &times; NFC Lisbon</a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Curated</a>
+      <a href="salon.html">Salon</a>
+      <a href="open-call.html">Open Call</a>
+    </div>
+  </nav>
+
+  <header>
+    <div class="header-left">
+      <h1>Cycles</h1>
+      <p class="header-sub">NFC Summit &middot; Lisbon &middot; June 4&ndash;6, 2026</p>
+    </div>
+    <img
+      src="https://unique-ingredients-berlin.teia.art/teia_logo.webp"
+      alt="Teia"
+      class="teia-logo"
+      onerror="this.style.display='none'"
+    >
+  </header>
+
+  <div class="content-wrapper">
+    <div class="info-panel">
+
+      <div class="details">
+        <p><strong>Exhibition</strong><br>NFC Summit 2026<br>Unicorn Factory Lisboa</p>
+        <p><strong>Display</strong><br>LED Screen, Central Plaza</p>
+        <p><strong>Online</strong><br><a href="https://cycles.teia.art" target="_blank">cycles.teia.art</a></p>
+        <p>
+          <strong>Curators</strong><br>
+          Malicious Sheep<br>
+          Den Scalemodal<br>
+          scottx<br>
+          Ivana<br>
+          ktorn<br>
+          AliaK
+        </p>
+        <p>
+          <strong>Thanks</strong><br>
+          <a href="https://x.com/artontezos_/" target="_blank" rel="noopener">Art on Tezos</a>,
+          <a href="https://x.com/vinciane_j" target="_blank" rel="noopener">Vinciane</a>,
+          <a href="https://x.com/aljaparis" target="_blank" rel="noopener">Aleksandra</a>
+          and <a href="https://x.com/UnknownCo123" target="_blank" rel="noopener">Unknown Collector</a>
+        </p>
+        <div class="links">
+          <strong>Links</strong><br>
+          <a href="https://teia.art" target="_blank">Teia</a>
+          <a href="https://x.com/teiacommunity" target="_blank">Twitter</a>
+        </div>
+      </div>
+
+      <div class="essay-section">
+        <div class="essay-text">
+          <p>Teia presents <em>Cycles</em> &mdash; a curated selection of community artwork displayed on a large LED screen at NFC Summit 2026 in Lisbon, Portugal.</p>
+          <p>Artists were invited to mint and list work on <a href="https://teia.art" target="_blank">teia.art</a> under the theme of cycles: the recurring rhythms and transformations found in nature, technology, and human experience.</p>
+          <p>The works are on display in the Central Plaza of Unicorn Factory Lisboa, 5 June 2026 between 9am&ndash;2pm.</p>
+        </div>
+        <div id="stats" class="stats"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="gallery-controls">
+    <div id="info-bar">Loading&hellip;</div>
+    <div class="controls-right">
+      <button id="ps-toggle" class="ps-toggle" aria-label="Toggle photosensitive content warnings">⚠ Photosensitive</button>
+      <div class="sort-control">
+        <label for="sort-select">Sort</label>
+        <select id="sort-select">
+          <option value="running_order">Running order</option>
+          <option value="minted_at">Minted</option>
+          <option value="sales_count">Sales</option>
+          <option value="sales_volume">Volume</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div id="gallery" class="gallery"></div>
+
+  <div class="load-more-wrapper">
+    <button id="load-more" style="display:none">Load more</button>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <button class="close-btn" id="close-btn">&times;</button>
+    <button class="nav-arrow nav-prev" id="prev-btn">&#10094;</button>
+    <button class="nav-arrow nav-next" id="next-btn">&#10095;</button>
+    <div class="lightbox-inner">
+      <div id="lightbox-media"></div>
+      <div id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <footer>
+    <a href="https://teia.art" target="_blank" rel="noopener">Teia Community</a>
+    &nbsp;&middot;&nbsp;
+    <a href="https://www.nonfungibleconference.com" target="_blank" rel="noopener">NFC Summit 2026</a>
+    &nbsp;&middot;&nbsp;
+    Powered by <a href="https://teztok.com" target="_blank" rel="noopener">TezTok</a>
+  </footer>
+
+  <script src="gallery.js"></script>
+</body>
+</html>

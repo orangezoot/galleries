@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/art4artists/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#000000"/><link rel="manifest" href="/art4artists/manifest.json"/><title>#Art4Artists &middot; TezTok.com Tech Demo</title><script src="/art4artists/teia-names.js"></script><script defer="defer" src="/art4artists/static/js/main.366071e4.js"></script><link href="/art4artists/static/css/main.21d78462.css" rel="stylesheet"><link href="/art4artists/breadfond.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><dialog class="bf" id="breadfond-101" aria-labelledby="bf-title" onclick="if(event.target===this)this.close()"><div class="bf-inner"><div class="bf-head"><h2 id="bf-title">Breadfond 101</h2><form method="dialog"><button class="bf-close" aria-label="Close">×</button></form></div><div class="bf-body">
+<h3>What is a breadfond?</h3>
+<p>A breadfond is a group of artists who each give up a small share of their sales so the group can support every member. The name comes from the Dutch <a href="https://en.wikipedia.org/wiki/Broodfonds" target="_blank" rel="noreferrer">broodfonds</a> ("bread fund"), where people band together to support each other through hard times.</p>
+<p>On Tezos the idea started in March 2022: <a href="https://twitter.com/micalnoelson/status/1502562539699376131" target="_blank" rel="noreferrer">Mical Noelson</a> suggested splitting royalties among a group of artists, and aebrer showed that Teia collab contracts can do it.</p>
+<h3>How it works</h3>
+<p>It uses two Teia collab contracts. A collab contract splits any tez it receives between its beneficiaries by their shares.</p>
+<figure class="bf-diagram"><svg viewBox="0 0 760 380" role="img" aria-label="Money flow: you mint an NFT from your Nest Contract. When a collector buys it, the tez goes to that collab, which sends for example 1 share to your wallet and 99 shares to the breadfond collab. The breadfond collab splits its 99 shares equally among its N members.">
+<defs>
+<marker id="bf-a-money" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f88dff"/></marker>
+<marker id="bf-a-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9ca3af"/></marker>
+</defs>
+<g class="bf-line">
+<path d="M70 170V284" marker-end="url(#bf-a-line)"/>
+<path d="M125 322H294" marker-end="url(#bf-a-line)"/>
+</g>
+<g class="bf-money">
+<path d="M190 130H240V62H294" marker-end="url(#bf-a-money)"/>
+<path d="M190 150H240V204H294" marker-end="url(#bf-a-money)"/>
+<path d="M480 204C525 204 525 133 560 133" marker-end="url(#bf-a-money)"/>
+<path d="M390 298V262H150V176" marker-end="url(#bf-a-money)"/>
+</g>
+<rect class="bf-collab" x="20" y="110" width="170" height="60" rx="10"/>
+<text class="bf-t" x="105" y="135">Nest Contract</text><text class="bf-s" x="105" y="153">you mint from this</text>
+<rect class="bf-wallet" x="300" y="40" width="180" height="44" rx="4"/>
+<text class="bf-t" x="390" y="67">Your wallet</text>
+<rect class="bf-collab" x="300" y="176" width="180" height="56" rx="10"/>
+<text class="bf-t" x="390" y="200">Breadfond collab</text><text class="bf-s" x="390" y="218">99 shares ÷ N</text>
+<rect class="bf-wallet" x="590" y="30" width="150" height="40" rx="4"/><text class="bf-t" x="665" y="55">Member #1</text>
+<rect class="bf-wallet" x="590" y="84" width="150" height="40" rx="4"/><text class="bf-t" x="665" y="109">Member #2</text>
+<text class="bf-dots" x="665" y="160">⋮</text>
+<rect class="bf-wallet" x="590" y="196" width="150" height="40" rx="4"/><text class="bf-t" x="665" y="221">Member #N</text>
+<path class="bf-brace" d="M578 30C568 30 570 36 570 46V120C570 128 566 133 562 133C566 133 570 138 570 146V220C570 230 568 236 578 236"/>
+<path class="bf-nft" d="M45 290H107L125 308V360H45Z"/><path class="bf-nft" d="M107 290V308H125"/>
+<text class="bf-t" x="85" y="330">NFT</text>
+<rect class="bf-wallet" x="300" y="300" width="180" height="44" rx="4"/><text class="bf-t" x="390" y="327">Collector</text>
+<text class="bf-l" x="78" y="232" style="text-anchor:start">mints</text>
+<text class="bf-l" x="210" y="314">collected</text>
+<text class="bf-m" x="268" y="54">1 share</text>
+<text class="bf-m" x="292" y="222" style="text-anchor:end">99 shares</text>
+<text class="bf-m" x="270" y="254">tez from the sale</text>
+</svg><figcaption>Example split in your Nest Contract: 1 share to you, 99 shares to the breadfond. You pick the split when you create your collab.</figcaption></figure>
+<ul>
+<li><b>Breadfond contract:</b> lists the members, usually with 1 share each so everyone gets the same amount.</li>
+<li><b>Your minting contract:</b> a collab with you as core collaborator and the breadfond contract as a beneficiary. The group decides how big a share goes to the breadfond; it can be small.</li>
+<li><b>Payouts:</b> The admin creates the contract, but the funds are automatically distributed from each sale.</li>
+</ul>
+<h3>The #Art4Artists breadfond</h3>
+<p>The Art4Artists breadfond is the collab contract <a href="/kt/KT1LgnHXu8NVa674xJhSFhnKjrn7v2ZMsu2a"><code>KT1LgnHXu8NVa674xJhSFhnKjrn7v2ZMsu2a</code></a>, with an equal share for each member. For preselected artists, they are added to the collab contract and use that collab contract as beneficiary in their own collab. New breadfonds can be created at any time, participating artists need to be selected in advance. The artists that have been added originally, can continue to mint work at any time for that breadfond.</p><img class="bf-img" src="/art4artists/images/breadfond-network.jpg" width="1600" height="900" loading="lazy" alt="#Art4Artists breadfond: 40 artists, nesting collab contract, shared profits, auto-distributed, November 23/24 2024. A network of 40 circles all connected to one central circle."><img class="bf-img" src="/art4artists/images/breadfond-artists.jpg" width="1600" height="900" loading="lazy" alt="#Art4Artists breadfond, November 23/24 2024. Members: acquisitive-eye, aebrer, AliaK, Anna Malina, B, celadoor, candy harmony, DDO__, dreamsresurrect, doubleIPA_tez, Edmarola, Eggs of Unknow Fox, Ernesto Asch, First Rain, FFMEC, Gabriel Nebular, Jean Saucisse, Kira, koshino, LibroBlock, Lídice Silveira, Malicious Sheep, mariuswatz, MørkNingen, M_PF, _neuromancer, P1x3lboy, PapaBearded, Plektani Art, ruralidyll, sabatobox, scottx, Salawaki, Santiago Itzcoatl, Shilly Preston, TOCA ME, ttiimmees, UDntKnwWhoWeAre, _xpqzl, Yuri_jjjj_jjjj.">
+<h3>Set up your own on Teia</h3>
+<p><b>1. Create the breadfond contract</b></p>
+<ol>
+<li>Sync any of your wallets. You can use your main wallet or one you keep for collabs.</li>
+<li>Open <a href="/collaborate/create">Collaborate → Create</a>. Skip core collaborators; a breadfond has none.</li>
+<li>Add each member's wallet address as a beneficiary with <b>1</b> share.</li>
+<li>Check the percentages on the review screen, then create the contract and confirm in your wallet.</li>
+<li>Open the new contract under Collaborate, edit its profile if you like, and copy its <code>KT1…</code> address.</li>
+</ol>
+<p><b>2. Create your minting contract</b></p>
+<ol>
+<li>Sync the wallet you mint from.</li>
+<li>Create another collab, this time with yourself as core collaborator.</li>
+<li>Add the breadfond's <code>KT1…</code> address as a beneficiary and pick your split.</li>
+<li>Mint from this collab as usual. As a core collaborator you must sign each new token.</li>
+</ol>
+<h3>Good to know</h3>
+<ul>
+<li>Members can't be changed once a contract exists. To add or remove anyone, create a new contract.</li>
+<li>Each contract costs a gas fee, and you create two.</li>
+<li>Tokens minted from a collab appear on the collab's profile, not your own.</li>
+</ul>
+<p class="bf-source">Adapted from <a href="https://www.gorillasun.de/blog/how-to-set-up-a-breadfond/" target="_blank" rel="noreferrer">How to set up a Breadfond</a> by Ahmad Moussa (Gorilla Sun, 2022, updated 2023). Teia's screens may have changed since it was written.</p>
+</div></div></dialog><div id="root"></div></body></html>

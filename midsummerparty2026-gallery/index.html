@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teia Minting Party · Midsummer 2026</title>
+  <meta name="description" content="Teia Minting Party — Midsummer 2026. Tag your work #MidsummerParty2026 or #Teiamintingparty2026 on teia.art.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+  <!-- ── Nav ── -->
+  <nav>
+    <span class="nav-brand">Teia Minting Party</span>
+    <div class="nav-links">
+      <a href="https://teia.art" target="_blank" rel="noopener" class="nav-cta">Mint on teia.art ↗</a>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Midsummer 2026 · Open Call</p>
+      <h1 class="hero-title">
+        <em class="hero-title-teia">Teia</em>
+        <span class="hero-title-party">Minting Party</span>
+      </h1>
+      <p class="hero-desc">
+        Mint anything. Share everything. A midsummer celebration of creativity on Teia —
+        open to all artists, all styles, all vibes.
+      </p>
+      <div class="hero-tags">
+        <span class="hero-tag hero-tag--cyan">#MidsummerParty2026</span>
+        <span class="hero-tag hero-tag--green">#Teiamintingparty2026</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="poster.webp" alt="Teia Minting Party — Midsummer 2026">
+    </div>
+  </section>
+
+  <!-- ── Details band ── -->
+  <div class="details-band">
+    <div class="detail-item">
+      <span class="detail-label">Platform</span>
+      <span class="detail-val"><a href="https://teia.art" target="_blank" rel="noopener">teia.art</a> · Tezos</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Tags</span>
+      <span class="detail-val">#MidsummerParty2026 · #Teiamintingparty2026</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Supported by</span>
+      <span class="detail-val">Teia Community</span>
+    </div>
+  </div>
+
+  <!-- ── Gallery zone ── -->
+  <div class="gallery-zone">
+    <div class="gallery-zone-header">
+      <span class="gallery-zone-title">Works</span>
+      <span class="gallery-zone-sub">#MidsummerParty2026 · #Teiamintingparty2026</span>
+    </div>
+
+    <div class="gallery-controls">
+      <div id="info-bar">Loading&hellip;</div>
+      <div class="sort-control">
+        <label for="sort-select">Sort</label>
+        <select id="sort-select">
+          <option value="minted_at">Recent</option>
+          <option value="sales_count">Sales</option>
+          <option value="sales_volume">Volume</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="gallery" class="gallery"></div>
+    <div id="empty-state" class="empty-state" style="display:none">
+      <p class="empty-title">No works yet</p>
+      <p class="empty-sub">Works tagged <strong>#MidsummerParty2026</strong> or <strong>#Teiamintingparty2026</strong> on Teia will appear here.</p>
+    </div>
+
+    <div class="load-more-wrapper">
+      <button id="load-more" style="display:none">Load more</button>
+    </div>
+  </div>
+
+  <!-- ── Lightbox ── -->
+  <div class="lightbox" id="lightbox">
+    <button class="close-btn" id="close-btn">&times;</button>
+    <button class="nav-arrow nav-prev" id="prev-btn">&#10094;</button>
+    <button class="nav-arrow nav-next" id="next-btn">&#10095;</button>
+    <div class="lightbox-inner">
+      <div id="lightbox-media"></div>
+      <div id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <span style="font-family:'Exo 2',sans-serif;font-weight:800;color:#00e5ff;text-shadow:0 0 8px rgba(0,229,255,0.5)">#MidsummerParty2026</span>
+    <span class="footer-sep">&middot;</span>
+    <a href="https://teia.art" target="_blank" rel="noopener">Teia Community</a>
+    <span class="footer-sep">&middot;</span>
+    Powered by <a href="https://teztok.com" target="_blank" rel="noopener">TezTok</a>
+  </footer>
+
+  <script src="gallery.js"></script>
+</body>
+</html>

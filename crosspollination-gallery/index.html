@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>#CrossPollination on Teia</title>
+  <meta name="description" content="Unstoppable. Borderless. Butterflies. Exceptional artworks imbued with new life through The5thForce's generative algorithm. A sponsored event on Teia, November 6.">
+  <meta property="og:title" content="#CrossPollination on Teia">
+  <meta property="og:description" content="Unstoppable. Borderless. Butterflies. A sponsored event on Teia, November 6.">
+  <meta property="og:image" content="https://teia.art/crosspollination/poster.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+  <main>
+    <section class="hero">
+      <!-- The poster's dashed flight path, with one glowing dot travelling it.
+           Wide screens get a trail across the page; narrow ones a trail up the side. -->
+      <svg class="flight flight--wide" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="spectrum" x1="0" x2="1">
+            <stop offset="0" stop-color="#f2b33d"/>
+            <stop offset="0.35" stop-color="#7cc85a"/>
+            <stop offset="0.7" stop-color="#ef6f8e"/>
+            <stop offset="1" stop-color="#b76de0"/>
+          </linearGradient>
+        </defs>
+        <path class="flight-path" id="flight-path" d="M-20 650 C 60 630, 120 690, 210 662 S 330 580, 400 612 S 480 700, 560 640 S 600 520, 680 540 S 790 620, 850 556 S 860 430, 930 420 S 1030 450, 1040 380 S 980 270, 1050 240 S 1150 250, 1170 180 S 1150 90, 1230 70"/>
+        <circle class="flight-glow" r="5">
+          <animateMotion dur="14s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#flight-path"/>
+          </animateMotion>
+        </circle>
+      </svg>
+      <svg class="flight flight--tall" viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="spectrum-tall" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#f2b33d"/>
+            <stop offset="0.35" stop-color="#7cc85a"/>
+            <stop offset="0.7" stop-color="#ef6f8e"/>
+            <stop offset="1" stop-color="#b76de0"/>
+          </linearGradient>
+        </defs>
+        <path class="flight-path" id="flight-path-tall" d="M-10 790 C 60 760, 110 820, 190 790 S 300 700, 360 720 S 410 640, 370 590 S 330 500, 375 450 S 400 360, 360 310 S 320 230, 360 190 S 410 120, 330 90 S 280 40, 300 -10"/>
+        <circle class="flight-glow" r="5">
+          <animateMotion dur="12s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#flight-path-tall"/>
+          </animateMotion>
+        </circle>
+      </svg>
+
+      <!-- Constellation butterflies in the poster's style. Each copy below
+           is a <use> of one drawing; every node blinks on its own clock. -->
+      <svg width="0" height="0" aria-hidden="true">
+        <g class="bf" id="bf-1">
+          <path class="mesh" d="M178.5 176.2L180.3 189.1M178.5 176.2L190.3 182.9M180.3 189.1L190.3 182.9M180.3 189.1L187.7 201.3M190.3 182.9L199.4 194.1M187.7 201.3L199.4 194.1M187.7 201.3L198.6 216.9M199.4 194.1L210.3 209.7M198.6 216.9L210.3 209.7M198.6 216.9L206.3 226.2M210.3 209.7L216.3 220M206.3 226.2L216.3 220M206.3 226.2L218.6 243.8M216.3 220L228.6 237.6M218.6 243.8L228.6 237.6M218.6 243.8L232.2 260.6M228.6 237.6L239.7 256M232.2 260.6L239.7 256M232.2 260.6L245.7 277.4M239.7 256L250.8 274.3M245.7 277.4L250.8 274.3M245.7 277.4L260.6 293.5M250.8 274.3L260.6 293.5M199.4 194.1L200.7 138.5M200.7 138.5L233.1 154M199.4 194.1L233.1 154M210.3 209.7L277.3 175.9M210.3 209.7L233.1 154M277.3 175.9L233.1 154M225.5 81.4L259.8 37.9M259.8 37.9L262 102.7M225.5 81.4L262 102.7M200.7 138.5L225.5 81.4M200.7 138.5L262 102.7M233.1 154L262 102.7M259.8 37.9L292.8 21.3M292.8 21.3L292.7 70.4M259.8 37.9L292.7 70.4M292.8 21.3L318.6 49.9M318.6 49.9L292.7 70.4M262 102.7L292.7 70.4M318.6 49.9L330.2 91.1M330.2 91.1L292.7 70.4M330.2 91.1L321.4 140.2M321.4 140.2L297.2 122.1M330.2 91.1L297.2 122.1M292.7 70.4L297.2 122.1M262 102.7L297.2 122.1M321.4 140.2L277.3 175.9M277.3 175.9L268.5 153.1M321.4 140.2L268.5 153.1M297.2 122.1L268.5 153.1M233.1 154L268.5 153.1M262 102.7L268.5 153.1M375.4 270.8L357.8 311.5M357.8 311.5L324.6 305.2M375.4 270.8L324.6 305.2M210.3 209.7L260.5 193M216.3 220L260.5 193M216.3 220L281.4 268.2M216.3 220L276.2 225.6M281.4 268.2L276.2 225.6M260.5 193L276.2 225.6M314.8 167.8L358.5 172.7M358.5 172.7L325.6 203.7M314.8 167.8L325.6 203.7M358.5 172.7L382 214.4M382 214.4L325.6 203.7M260.5 193L314.8 167.8M260.5 193L325.6 203.7M276.2 225.6L325.6 203.7M324.6 305.2L343.2 249.4M375.4 270.8L343.2 249.4M382 214.4L375.4 270.8M382 214.4L343.2 249.4M325.6 203.7L343.2 249.4M324.6 305.2L281.4 268.2M281.4 268.2L304.9 266.7M324.6 305.2L304.9 266.7M343.2 249.4L304.9 266.7M276.2 225.6L304.9 266.7M325.6 203.7L304.9 266.7M187.7 201.3L139.5 177.4M139.5 177.4L145.5 209.8M187.7 201.3L145.5 209.8M198.6 216.9L154.3 254.4M198.6 216.9L145.5 209.8M154.3 254.4L145.5 209.8M84.9 171.2L39.7 178.7M39.7 178.7L94.9 209.5M84.9 171.2L94.9 209.5M139.5 177.4L84.9 171.2M139.5 177.4L94.9 209.5M145.5 209.8L94.9 209.5M39.7 178.7L18 197.3M18 197.3L60.2 219.2M39.7 178.7L60.2 219.2M18 197.3L36.7 230.4M36.7 230.4L60.2 219.2M94.9 209.5L60.2 219.2M36.7 230.4L69.5 258M69.5 258L60.2 219.2M69.5 258L113.7 273.1M113.7 273.1L103.6 245.9M69.5 258L103.6 245.9M60.2 219.2L103.6 245.9M94.9 209.5L103.6 245.9M113.7 273.1L154.3 254.4M154.3 254.4L136.7 237.2M113.7 273.1L136.7 237.2M103.6 245.9L136.7 237.2M145.5 209.8L136.7 237.2M94.9 209.5L136.7 237.2M213.6 374.2L252.5 378.7M252.5 378.7L254.6 349.7M213.6 374.2L254.6 349.7M198.6 216.9L172.9 248.9M206.3 226.2L172.9 248.9M206.3 226.2L232.6 299.1M206.3 226.2L197.3 275.9M232.6 299.1L197.3 275.9M172.9 248.9L197.3 275.9M138.8 280.3L133.1 316.9M133.1 316.9L167.3 304.9M138.8 280.3L167.3 304.9M133.1 316.9L163.7 354.1M163.7 354.1L167.3 304.9M172.9 248.9L138.8 280.3M172.9 248.9L167.3 304.9M197.3 275.9L167.3 304.9M254.6 349.7L202.5 339.3M213.6 374.2L202.5 339.3M163.7 354.1L213.6 374.2M163.7 354.1L202.5 339.3M167.3 304.9L202.5 339.3M254.6 349.7L232.6 299.1M232.6 299.1L226.1 316.9M254.6 349.7L226.1 316.9M202.5 339.3L226.1 316.9M197.3 275.9L226.1 316.9M167.3 304.9L226.1 316.9"/>
+          <path class="antennae" d="M180.3 189.1Q149.3 151.3 115.9 143.3M190.3 182.9Q172.8 136.9 182.9 102.2"/>
+          <circle class="star" cx="178.5" cy="176.2" r="2.6" style="animation-delay:-0.00s;animation-duration:3.00s"/>
+          <circle cx="180.3" cy="189.1" r="1.7" style="animation-delay:-1.62s;animation-duration:3.73s"/>
+          <circle cx="190.3" cy="182.9" r="1.7" style="animation-delay:-3.24s;animation-duration:4.46s"/>
+          <circle cx="187.7" cy="201.3" r="1.7" style="animation-delay:-4.85s;animation-duration:5.19s"/>
+          <circle cx="199.4" cy="194.1" r="1.7" style="animation-delay:-1.47s;animation-duration:3.42s"/>
+          <circle cx="198.6" cy="216.9" r="1.7" style="animation-delay:-3.09s;animation-duration:4.15s"/>
+          <circle cx="210.3" cy="209.7" r="1.7" style="animation-delay:-4.71s;animation-duration:4.89s"/>
+          <circle cx="206.3" cy="226.2" r="1.7" style="animation-delay:-1.33s;animation-duration:3.12s"/>
+          <circle cx="216.3" cy="220" r="1.7" style="animation-delay:-2.94s;animation-duration:3.85s"/>
+          <circle cx="218.6" cy="243.8" r="1.7" style="animation-delay:-4.56s;animation-duration:4.58s"/>
+          <circle cx="228.6" cy="237.6" r="1.7" style="animation-delay:-1.18s;animation-duration:5.31s"/>
+          <circle cx="232.2" cy="260.6" r="1.7" style="animation-delay:-2.80s;animation-duration:3.54s"/>
+          <circle cx="239.7" cy="256" r="1.7" style="animation-delay:-4.42s;animation-duration:4.27s"/>
+          <circle cx="245.7" cy="277.4" r="1.7" style="animation-delay:-1.03s;animation-duration:5.00s"/>
+          <circle cx="250.8" cy="274.3" r="1.7" style="animation-delay:-2.65s;animation-duration:3.23s"/>
+          <circle class="star" cx="260.6" cy="293.5" r="2.6" style="animation-delay:-4.27s;animation-duration:3.96s"/>
+          <circle cx="200.7" cy="138.5" r="1.7" style="animation-delay:-0.89s;animation-duration:4.70s"/>
+          <circle cx="225.5" cy="81.4" r="1.7" style="animation-delay:-2.51s;animation-duration:5.43s"/>
+          <circle cx="259.8" cy="37.9" r="1.7" style="animation-delay:-4.12s;animation-duration:3.66s"/>
+          <circle class="star" cx="292.8" cy="21.3" r="2.6" style="animation-delay:-0.74s;animation-duration:4.39s"/>
+          <circle cx="318.6" cy="49.9" r="1.7" style="animation-delay:-2.36s;animation-duration:5.12s"/>
+          <circle class="star" cx="330.2" cy="91.1" r="2.6" style="animation-delay:-3.98s;animation-duration:3.35s"/>
+          <circle cx="321.4" cy="140.2" r="1.7" style="animation-delay:-0.60s;animation-duration:4.08s"/>
+          <circle cx="277.3" cy="175.9" r="1.7" style="animation-delay:-2.21s;animation-duration:4.81s"/>
+          <circle cx="233.1" cy="154" r="1.7" style="animation-delay:-3.83s;animation-duration:3.04s"/>
+          <circle cx="262" cy="102.7" r="1.7" style="animation-delay:-0.45s;animation-duration:3.77s"/>
+          <circle cx="292.7" cy="70.4" r="1.7" style="animation-delay:-2.07s;animation-duration:4.51s"/>
+          <circle cx="297.2" cy="122.1" r="1.7" style="animation-delay:-3.69s;animation-duration:5.24s"/>
+          <circle cx="268.5" cy="153.1" r="1.7" style="animation-delay:-0.30s;animation-duration:3.47s"/>
+          <circle cx="260.5" cy="193" r="1.7" style="animation-delay:-1.92s;animation-duration:4.20s"/>
+          <circle cx="314.8" cy="167.8" r="1.7" style="animation-delay:-3.54s;animation-duration:4.93s"/>
+          <circle class="star" cx="358.5" cy="172.7" r="2.6" style="animation-delay:-0.16s;animation-duration:3.16s"/>
+          <circle cx="382" cy="214.4" r="1.7" style="animation-delay:-1.78s;animation-duration:3.89s"/>
+          <circle cx="375.4" cy="270.8" r="1.7" style="animation-delay:-3.39s;animation-duration:4.62s"/>
+          <circle class="star" cx="357.8" cy="311.5" r="2.6" style="animation-delay:-0.01s;animation-duration:5.35s"/>
+          <circle cx="324.6" cy="305.2" r="1.7" style="animation-delay:-1.63s;animation-duration:3.59s"/>
+          <circle cx="281.4" cy="268.2" r="1.7" style="animation-delay:-3.25s;animation-duration:4.32s"/>
+          <circle cx="276.2" cy="225.6" r="1.7" style="animation-delay:-4.87s;animation-duration:5.05s"/>
+          <circle cx="325.6" cy="203.7" r="1.7" style="animation-delay:-1.48s;animation-duration:3.28s"/>
+          <circle cx="343.2" cy="249.4" r="1.7" style="animation-delay:-3.10s;animation-duration:4.01s"/>
+          <circle cx="304.9" cy="266.7" r="1.7" style="animation-delay:-4.72s;animation-duration:4.74s"/>
+          <circle cx="139.5" cy="177.4" r="1.7" style="animation-delay:-1.34s;animation-duration:5.47s"/>
+          <circle cx="84.9" cy="171.2" r="1.7" style="animation-delay:-2.96s;animation-duration:3.70s"/>
+          <circle cx="39.7" cy="178.7" r="1.7" style="animation-delay:-4.57s;animation-duration:4.43s"/>
+          <circle class="star" cx="18" cy="197.3" r="2.6" style="animation-delay:-1.19s;animation-duration:5.16s"/>
+          <circle cx="36.7" cy="230.4" r="1.7" style="animation-delay:-2.81s;animation-duration:3.39s"/>
+          <circle class="star" cx="69.5" cy="258" r="2.6" style="animation-delay:-4.43s;animation-duration:4.13s"/>
+          <circle cx="113.7" cy="273.1" r="1.7" style="animation-delay:-1.05s;animation-duration:4.86s"/>
+          <circle cx="154.3" cy="254.4" r="1.7" style="animation-delay:-2.66s;animation-duration:3.09s"/>
+          <circle cx="145.5" cy="209.8" r="1.7" style="animation-delay:-4.28s;animation-duration:3.82s"/>
+          <circle cx="94.9" cy="209.5" r="1.7" style="animation-delay:-0.90s;animation-duration:4.55s"/>
+          <circle cx="60.2" cy="219.2" r="1.7" style="animation-delay:-2.52s;animation-duration:5.28s"/>
+          <circle cx="103.6" cy="245.9" r="1.7" style="animation-delay:-4.14s;animation-duration:3.51s"/>
+          <circle cx="136.7" cy="237.2" r="1.7" style="animation-delay:-0.75s;animation-duration:4.24s"/>
+          <circle cx="172.9" cy="248.9" r="1.7" style="animation-delay:-2.37s;animation-duration:4.97s"/>
+          <circle cx="138.8" cy="280.3" r="1.7" style="animation-delay:-3.99s;animation-duration:3.20s"/>
+          <circle class="star" cx="133.1" cy="316.9" r="2.6" style="animation-delay:-0.61s;animation-duration:3.94s"/>
+          <circle cx="163.7" cy="354.1" r="1.7" style="animation-delay:-2.23s;animation-duration:4.67s"/>
+          <circle cx="213.6" cy="374.2" r="1.7" style="animation-delay:-3.84s;animation-duration:5.40s"/>
+          <circle class="star" cx="252.5" cy="378.7" r="2.6" style="animation-delay:-0.46s;animation-duration:3.63s"/>
+          <circle cx="254.6" cy="349.7" r="1.7" style="animation-delay:-2.08s;animation-duration:4.36s"/>
+          <circle cx="232.6" cy="299.1" r="1.7" style="animation-delay:-3.70s;animation-duration:5.09s"/>
+          <circle cx="197.3" cy="275.9" r="1.7" style="animation-delay:-0.32s;animation-duration:3.32s"/>
+          <circle cx="167.3" cy="304.9" r="1.7" style="animation-delay:-1.93s;animation-duration:4.05s"/>
+          <circle cx="202.5" cy="339.3" r="1.7" style="animation-delay:-3.55s;animation-duration:4.78s"/>
+          <circle cx="226.1" cy="316.9" r="1.7" style="animation-delay:-0.17s;animation-duration:3.02s"/>
+          <circle class="star" cx="115.9" cy="143.3" r="2.6" style="animation-delay:-1.79s;animation-duration:3.75s"/>
+          <circle class="star" cx="182.9" cy="102.2" r="2.6" style="animation-delay:-3.41s;animation-duration:4.48s"/>
+        </g>
+        <g class="bf" id="bf-2">
+          <path class="mesh" d="M200 131.2L193 142.8M200 131.2L207 142.8M193 142.8L207 142.8M193 142.8L191.8 156.8M207 142.8L208.2 156.8M191.8 156.8L208.2 156.8M191.8 156.8L191.8 175.5M208.2 156.8L208.2 175.5M191.8 175.5L208.2 175.5M191.8 175.5L193 187.2M208.2 175.5L207 187.2M193 187.2L207 187.2M193 187.2L193 208.2M207 187.2L207 208.2M193 208.2L207 208.2M193 208.2L194.8 229.2M207 208.2L205.3 229.2M194.8 229.2L205.3 229.2M194.8 229.2L196.5 250.2M205.3 229.2L203.5 250.2M196.5 250.2L203.5 250.2M196.5 250.2L200 271.2M203.5 250.2L200 271.2M208.2 156.8L258.3 182.5M208.2 175.5L258.3 182.5M246.7 107.8L310.8 75.2M310.8 75.2L264.2 137M246.7 107.8L264.2 137M208.2 156.8L246.7 107.8M208.2 156.8L264.2 137M258.3 182.5L264.2 137M310.8 75.2L372.7 68.2M372.7 68.2L322.5 119.5M310.8 75.2L322.5 119.5M372.7 68.2L382 107.8M382 107.8L322.5 119.5M382 107.8L361 154.5M361 154.5L322.5 119.5M264.2 137L322.5 119.5M316.7 182.5L258.3 182.5M258.3 182.5L310.8 154.5M316.7 182.5L310.8 154.5M264.2 137L310.8 154.5M361 154.5L316.7 182.5M361 154.5L310.8 154.5M322.5 119.5L310.8 154.5M208.2 175.5L264.2 191.8M207 187.2L264.2 191.8M207 187.2L214 247.8M207 187.2L258.3 224.5M214 247.8L258.3 224.5M264.2 191.8L258.3 224.5M264.2 191.8L328.3 205.8M328.3 205.8L305 242M264.2 191.8L305 242M258.3 224.5L305 242M328.3 205.8L345.8 245.5M345.8 245.5L305 242M345.8 245.5L316.7 296.8M316.7 296.8L305 242M316.7 296.8L272.3 331.8M272.3 331.8L264.2 273.5M316.7 296.8L264.2 273.5M272.3 331.8L235 306.2M235 306.2L264.2 273.5M235 306.2L214 247.8M214 247.8L264.2 273.5M258.3 224.5L264.2 273.5M305 242L264.2 273.5M191.8 156.8L141.7 182.5M191.8 175.5L141.7 182.5M153.3 107.8L89.2 75.2M89.2 75.2L135.8 137M153.3 107.8L135.8 137M191.8 156.8L153.3 107.8M191.8 156.8L135.8 137M141.7 182.5L135.8 137M89.2 75.2L27.3 68.2M27.3 68.2L77.5 119.5M89.2 75.2L77.5 119.5M27.3 68.2L18 107.8M18 107.8L77.5 119.5M18 107.8L39 154.5M39 154.5L77.5 119.5M135.8 137L77.5 119.5M83.3 182.5L141.7 182.5M141.7 182.5L89.2 154.5M83.3 182.5L89.2 154.5M135.8 137L89.2 154.5M39 154.5L83.3 182.5M39 154.5L89.2 154.5M77.5 119.5L89.2 154.5M191.8 175.5L135.8 191.8M193 187.2L135.8 191.8M193 187.2L186 247.8M193 187.2L141.7 224.5M186 247.8L141.7 224.5M135.8 191.8L141.7 224.5M135.8 191.8L71.7 205.8M71.7 205.8L95 242M135.8 191.8L95 242M141.7 224.5L95 242M71.7 205.8L54.2 245.5M54.2 245.5L95 242M54.2 245.5L83.3 296.8M83.3 296.8L95 242M83.3 296.8L127.7 331.8M127.7 331.8L135.8 273.5M83.3 296.8L135.8 273.5M127.7 331.8L165 306.2M165 306.2L135.8 273.5M165 306.2L186 247.8M186 247.8L135.8 273.5M141.7 224.5L135.8 273.5M95 242L135.8 273.5"/>
+          <path class="antennae" d="M193 142.8Q188.3 98.5 160.3 75.2M207 142.8Q211.7 98.5 239.7 75.2"/>
+          <circle class="star" cx="200" cy="131.2" r="2.6" style="animation-delay:-0.02s;animation-duration:5.21s"/>
+          <circle cx="193" cy="142.8" r="1.7" style="animation-delay:-1.64s;animation-duration:3.44s"/>
+          <circle cx="207" cy="142.8" r="1.7" style="animation-delay:-3.26s;animation-duration:4.17s"/>
+          <circle cx="191.8" cy="156.8" r="1.7" style="animation-delay:-4.88s;animation-duration:4.90s"/>
+          <circle cx="208.2" cy="156.8" r="1.7" style="animation-delay:-1.50s;animation-duration:3.13s"/>
+          <circle cx="191.8" cy="175.5" r="1.7" style="animation-delay:-3.11s;animation-duration:3.86s"/>
+          <circle cx="208.2" cy="175.5" r="1.7" style="animation-delay:-4.73s;animation-duration:4.59s"/>
+          <circle cx="193" cy="187.2" r="1.7" style="animation-delay:-1.35s;animation-duration:5.32s"/>
+          <circle cx="207" cy="187.2" r="1.7" style="animation-delay:-2.97s;animation-duration:3.56s"/>
+          <circle cx="193" cy="208.2" r="1.7" style="animation-delay:-4.59s;animation-duration:4.29s"/>
+          <circle cx="207" cy="208.2" r="1.7" style="animation-delay:-1.20s;animation-duration:5.02s"/>
+          <circle cx="194.8" cy="229.2" r="1.7" style="animation-delay:-2.82s;animation-duration:3.25s"/>
+          <circle cx="205.3" cy="229.2" r="1.7" style="animation-delay:-4.44s;animation-duration:3.98s"/>
+          <circle cx="196.5" cy="250.2" r="1.7" style="animation-delay:-1.06s;animation-duration:4.71s"/>
+          <circle cx="203.5" cy="250.2" r="1.7" style="animation-delay:-2.68s;animation-duration:5.44s"/>
+          <circle class="star" cx="200" cy="271.2" r="2.6" style="animation-delay:-4.29s;animation-duration:3.67s"/>
+          <circle cx="246.7" cy="107.8" r="1.7" style="animation-delay:-0.91s;animation-duration:4.40s"/>
+          <circle cx="310.8" cy="75.2" r="1.7" style="animation-delay:-2.53s;animation-duration:5.13s"/>
+          <circle class="star" cx="372.7" cy="68.2" r="2.6" style="animation-delay:-4.15s;animation-duration:3.37s"/>
+          <circle cx="382" cy="107.8" r="1.7" style="animation-delay:-0.77s;animation-duration:4.10s"/>
+          <circle class="star" cx="361" cy="154.5" r="2.6" style="animation-delay:-2.38s;animation-duration:4.83s"/>
+          <circle cx="316.7" cy="182.5" r="1.7" style="animation-delay:-4.00s;animation-duration:3.06s"/>
+          <circle cx="258.3" cy="182.5" r="1.7" style="animation-delay:-0.62s;animation-duration:3.79s"/>
+          <circle cx="264.2" cy="137" r="1.7" style="animation-delay:-2.24s;animation-duration:4.52s"/>
+          <circle cx="322.5" cy="119.5" r="1.7" style="animation-delay:-3.86s;animation-duration:5.25s"/>
+          <circle cx="310.8" cy="154.5" r="1.7" style="animation-delay:-0.47s;animation-duration:3.48s"/>
+          <circle cx="264.2" cy="191.8" r="1.7" style="animation-delay:-2.09s;animation-duration:4.21s"/>
+          <circle cx="328.3" cy="205.8" r="1.7" style="animation-delay:-3.71s;animation-duration:4.94s"/>
+          <circle class="star" cx="345.8" cy="245.5" r="2.6" style="animation-delay:-0.33s;animation-duration:3.18s"/>
+          <circle cx="316.7" cy="296.8" r="1.7" style="animation-delay:-1.95s;animation-duration:3.91s"/>
+          <circle class="star" cx="272.3" cy="331.8" r="2.6" style="animation-delay:-3.56s;animation-duration:4.64s"/>
+          <circle cx="235" cy="306.2" r="1.7" style="animation-delay:-0.18s;animation-duration:5.37s"/>
+          <circle cx="214" cy="247.8" r="1.7" style="animation-delay:-1.80s;animation-duration:3.60s"/>
+          <circle cx="258.3" cy="224.5" r="1.7" style="animation-delay:-3.42s;animation-duration:4.33s"/>
+          <circle cx="305" cy="242" r="1.7" style="animation-delay:-0.04s;animation-duration:5.06s"/>
+          <circle cx="264.2" cy="273.5" r="1.7" style="animation-delay:-1.65s;animation-duration:3.29s"/>
+          <circle cx="153.3" cy="107.8" r="1.7" style="animation-delay:-3.27s;animation-duration:4.02s"/>
+          <circle cx="89.2" cy="75.2" r="1.7" style="animation-delay:-4.89s;animation-duration:4.75s"/>
+          <circle class="star" cx="27.3" cy="68.2" r="2.6" style="animation-delay:-1.51s;animation-duration:5.49s"/>
+          <circle cx="18" cy="107.8" r="1.7" style="animation-delay:-3.13s;animation-duration:3.72s"/>
+          <circle class="star" cx="39" cy="154.5" r="2.6" style="animation-delay:-4.74s;animation-duration:4.45s"/>
+          <circle cx="83.3" cy="182.5" r="1.7" style="animation-delay:-1.36s;animation-duration:5.18s"/>
+          <circle cx="141.7" cy="182.5" r="1.7" style="animation-delay:-2.98s;animation-duration:3.41s"/>
+          <circle cx="135.8" cy="137" r="1.7" style="animation-delay:-4.60s;animation-duration:4.14s"/>
+          <circle cx="77.5" cy="119.5" r="1.7" style="animation-delay:-1.22s;animation-duration:4.87s"/>
+          <circle cx="89.2" cy="154.5" r="1.7" style="animation-delay:-2.83s;animation-duration:3.10s"/>
+          <circle cx="135.8" cy="191.8" r="1.7" style="animation-delay:-4.45s;animation-duration:3.83s"/>
+          <circle cx="71.7" cy="205.8" r="1.7" style="animation-delay:-1.07s;animation-duration:4.56s"/>
+          <circle class="star" cx="54.2" cy="245.5" r="2.6" style="animation-delay:-2.69s;animation-duration:5.30s"/>
+          <circle cx="83.3" cy="296.8" r="1.7" style="animation-delay:-4.31s;animation-duration:3.53s"/>
+          <circle class="star" cx="127.7" cy="331.8" r="2.6" style="animation-delay:-0.92s;animation-duration:4.26s"/>
+          <circle cx="165" cy="306.2" r="1.7" style="animation-delay:-2.54s;animation-duration:4.99s"/>
+          <circle cx="186" cy="247.8" r="1.7" style="animation-delay:-4.16s;animation-duration:3.22s"/>
+          <circle cx="141.7" cy="224.5" r="1.7" style="animation-delay:-0.78s;animation-duration:3.95s"/>
+          <circle cx="95" cy="242" r="1.7" style="animation-delay:-2.40s;animation-duration:4.68s"/>
+          <circle cx="135.8" cy="273.5" r="1.7" style="animation-delay:-4.01s;animation-duration:5.41s"/>
+          <circle class="star" cx="160.3" cy="75.2" r="2.6" style="animation-delay:-0.63s;animation-duration:3.64s"/>
+          <circle class="star" cx="239.7" cy="75.2" r="2.6" style="animation-delay:-2.25s;animation-duration:4.38s"/>
+        </g>
+        <g class="bf" id="bf-3">
+          <path class="mesh" d="M91 303.3L123 303.3M91 303.3L126.9 326.4M123 303.3L126.9 326.4M123 303.3L161.5 311M126.9 326.4L159 332.8M161.5 311L159 332.8M161.5 311L206.4 346.9M159 332.8L206.4 346.9M206.4 346.9L257.7 363.6M257.7 363.6L311.6 381.5M123 303.3L142.3 210.9M161.5 311L142.3 210.9M142.3 210.9L244.9 243M161.5 311L244.9 243M142.3 210.9L193.6 89M193.6 89L212.8 172.4M142.3 210.9L212.8 172.4M244.9 243L212.8 172.4M296.2 159.6L244.9 243M296.2 159.6L212.8 172.4M193.6 89L270.6 18.5M270.6 18.5L264.1 101.9M193.6 89L264.1 101.9M270.6 18.5L315.4 57M315.4 57L264.1 101.9M315.4 57L296.2 159.6M296.2 159.6L264.1 101.9M212.8 172.4L264.1 101.9M334.7 230.1L386 259.6M386 259.6L353.9 303.3M334.7 230.1L353.9 303.3M244.9 243L212.8 328.9M161.5 311L212.8 328.9M244.9 243L334.7 230.1M334.7 230.1L285.9 281.5M244.9 243L285.9 281.5M353.9 303.3L285.9 281.5M353.9 303.3L277 323.8M277 323.8L285.9 281.5M277 323.8L212.8 328.9M212.8 328.9L285.9 281.5M123 303.3L97.4 204.5M97.4 204.5L114.1 108.3M114.1 108.3L161.5 44.1M193.6 89L161.5 44.1"/>
+          <path class="antennae" d="M91 303.3Q83.3 223.7 34.5 208.3M91 303.3Q67.9 257.1 14 252"/>
+          <circle class="star" cx="91" cy="303.3" r="2.6" style="animation-delay:-3.87s;animation-duration:5.11s"/>
+          <circle cx="123" cy="303.3" r="1.7" style="animation-delay:-0.49s;animation-duration:3.34s"/>
+          <circle cx="126.9" cy="326.4" r="1.7" style="animation-delay:-2.10s;animation-duration:4.07s"/>
+          <circle cx="161.5" cy="311" r="1.7" style="animation-delay:-3.72s;animation-duration:4.80s"/>
+          <circle cx="159" cy="332.8" r="1.7" style="animation-delay:-0.34s;animation-duration:3.03s"/>
+          <circle cx="206.4" cy="346.9" r="1.7" style="animation-delay:-1.96s;animation-duration:3.76s"/>
+          <circle cx="257.7" cy="363.6" r="1.7" style="animation-delay:-3.58s;animation-duration:4.49s"/>
+          <circle class="star" cx="311.6" cy="381.5" r="2.6" style="animation-delay:-0.19s;animation-duration:5.22s"/>
+          <circle cx="142.3" cy="210.9" r="1.7" style="animation-delay:-1.81s;animation-duration:3.45s"/>
+          <circle cx="193.6" cy="89" r="1.7" style="animation-delay:-3.43s;animation-duration:4.19s"/>
+          <circle class="star" cx="270.6" cy="18.5" r="2.6" style="animation-delay:-0.05s;animation-duration:4.92s"/>
+          <circle cx="315.4" cy="57" r="1.7" style="animation-delay:-1.67s;animation-duration:3.15s"/>
+          <circle class="star" cx="296.2" cy="159.6" r="2.6" style="animation-delay:-3.28s;animation-duration:3.88s"/>
+          <circle cx="244.9" cy="243" r="1.7" style="animation-delay:-4.90s;animation-duration:4.61s"/>
+          <circle cx="212.8" cy="172.4" r="1.7" style="animation-delay:-1.52s;animation-duration:5.34s"/>
+          <circle cx="264.1" cy="101.9" r="1.7" style="animation-delay:-3.14s;animation-duration:3.57s"/>
+          <circle class="star" cx="334.7" cy="230.1" r="2.6" style="animation-delay:-4.76s;animation-duration:4.30s"/>
+          <circle class="star" cx="386" cy="259.6" r="2.6" style="animation-delay:-1.37s;animation-duration:5.03s"/>
+          <circle cx="353.9" cy="303.3" r="1.7" style="animation-delay:-2.99s;animation-duration:3.26s"/>
+          <circle cx="277" cy="323.8" r="1.7" style="animation-delay:-4.61s;animation-duration:4.00s"/>
+          <circle cx="212.8" cy="328.9" r="1.7" style="animation-delay:-1.23s;animation-duration:4.73s"/>
+          <circle cx="285.9" cy="281.5" r="1.7" style="animation-delay:-2.85s;animation-duration:5.46s"/>
+          <circle cx="97.4" cy="204.5" r="1.7" style="animation-delay:-4.46s;animation-duration:3.69s"/>
+          <circle cx="114.1" cy="108.3" r="1.7" style="animation-delay:-1.08s;animation-duration:4.42s"/>
+          <circle class="star" cx="161.5" cy="44.1" r="2.6" style="animation-delay:-2.70s;animation-duration:5.15s"/>
+          <circle class="star" cx="34.5" cy="208.3" r="2.6" style="animation-delay:-4.32s;animation-duration:3.38s"/>
+          <circle class="star" cx="14" cy="252" r="2.6" style="animation-delay:-0.94s;animation-duration:4.11s"/>
+        </g>
+        <g class="bf" id="bf-4">
+          <path class="mesh" d="M200 118L193.3 129.2M200 118L206.7 129.2M193.3 129.2L206.7 129.2M193.3 129.2L192.1 142.7M206.7 129.2L207.9 142.7M192.1 142.7L207.9 142.7M192.1 142.7L192.1 160.7M207.9 142.7L207.9 160.7M192.1 160.7L207.9 160.7M192.1 160.7L193.3 171.9M207.9 160.7L206.7 171.9M193.3 171.9L206.7 171.9M193.3 171.9L193.3 192.1M206.7 171.9L206.7 192.1M193.3 192.1L206.7 192.1M193.3 192.1L194.9 212.4M206.7 192.1L205.1 212.4M194.9 212.4L205.1 212.4M194.9 212.4L196.6 232.6M205.1 212.4L203.4 232.6M196.6 232.6L203.4 232.6M196.6 232.6L200 252.8M203.4 232.6L200 252.8M312.3 61.8L382 48.3M382 48.3L368.5 97.8M312.3 61.8L368.5 97.8M207.9 142.7L250.6 167.4M207.9 160.7L250.6 167.4M250.6 93.3L312.3 61.8M312.3 61.8L269.7 123.6M250.6 93.3L269.7 123.6M339.3 142.7L298.9 167.4M298.9 167.4L269.7 123.6M339.3 142.7L269.7 123.6M207.9 142.7L250.6 93.3M207.9 142.7L269.7 123.6M250.6 167.4L269.7 123.6M298.9 167.4L250.6 167.4M368.5 97.8L325.8 97.8M312.3 61.8L325.8 97.8M368.5 97.8L339.3 142.7M339.3 142.7L325.8 97.8M269.7 123.6L325.8 97.8M289.9 277.5L285.4 351.7M285.4 351.7L271.9 344.9M289.9 277.5L271.9 344.9M271.9 344.9L265.2 286.5M289.9 277.5L265.2 286.5M207.9 160.7L261.8 174.2M206.7 171.9L261.8 174.2M261.8 174.2L316.8 187.6M316.8 187.6L258.4 207.9M261.8 174.2L258.4 207.9M206.7 171.9L215.7 228.1M206.7 171.9L258.4 207.9M215.7 228.1L258.4 207.9M316.8 187.6L330.3 225.8M330.3 225.8L296.6 223.6M316.8 187.6L296.6 223.6M258.4 207.9L296.6 223.6M330.3 225.8L307.9 264M307.9 264L296.6 223.6M307.9 264L289.9 277.5M289.9 277.5L296.6 223.6M265.2 286.5L236 277.5M236 277.5L247.2 246.1M265.2 286.5L247.2 246.1M236 277.5L215.7 228.1M215.7 228.1L247.2 246.1M258.4 207.9L247.2 246.1M289.9 277.5L247.2 246.1M296.6 223.6L247.2 246.1M87.7 61.8L18 48.3M18 48.3L31.5 97.8M87.7 61.8L31.5 97.8M192.1 142.7L149.4 167.4M192.1 160.7L149.4 167.4M149.4 93.3L87.7 61.8M87.7 61.8L130.3 123.6M149.4 93.3L130.3 123.6M60.7 142.7L101.1 167.4M101.1 167.4L130.3 123.6M60.7 142.7L130.3 123.6M192.1 142.7L149.4 93.3M192.1 142.7L130.3 123.6M149.4 167.4L130.3 123.6M101.1 167.4L149.4 167.4M31.5 97.8L74.2 97.8M87.7 61.8L74.2 97.8M31.5 97.8L60.7 142.7M60.7 142.7L74.2 97.8M130.3 123.6L74.2 97.8M110.1 277.5L114.6 351.7M114.6 351.7L128.1 344.9M110.1 277.5L128.1 344.9M128.1 344.9L134.8 286.5M110.1 277.5L134.8 286.5M192.1 160.7L138.2 174.2M193.3 171.9L138.2 174.2M138.2 174.2L83.2 187.6M83.2 187.6L141.6 207.9M138.2 174.2L141.6 207.9M193.3 171.9L184.3 228.1M193.3 171.9L141.6 207.9M184.3 228.1L141.6 207.9M83.2 187.6L69.7 225.8M69.7 225.8L103.4 223.6M83.2 187.6L103.4 223.6M141.6 207.9L103.4 223.6M69.7 225.8L92.1 264M92.1 264L103.4 223.6M92.1 264L110.1 277.5M110.1 277.5L103.4 223.6M134.8 286.5L164 277.5M164 277.5L152.8 246.1M134.8 286.5L152.8 246.1M164 277.5L184.3 228.1M184.3 228.1L152.8 246.1M141.6 207.9L152.8 246.1M110.1 277.5L152.8 246.1M103.4 223.6L152.8 246.1"/>
+          <path class="antennae" d="M193.3 129.2Q186.5 84.3 159.6 61.8M206.7 129.2Q213.5 84.3 240.4 61.8"/>
+          <circle class="star" cx="200" cy="118" r="2.6" style="animation-delay:-2.55s;animation-duration:4.84s"/>
+          <circle cx="193.3" cy="129.2" r="1.7" style="animation-delay:-4.17s;animation-duration:3.07s"/>
+          <circle cx="206.7" cy="129.2" r="1.7" style="animation-delay:-0.79s;animation-duration:3.80s"/>
+          <circle cx="192.1" cy="142.7" r="1.7" style="animation-delay:-2.41s;animation-duration:4.54s"/>
+          <circle cx="207.9" cy="142.7" r="1.7" style="animation-delay:-4.03s;animation-duration:5.27s"/>
+          <circle cx="192.1" cy="160.7" r="1.7" style="animation-delay:-0.64s;animation-duration:3.50s"/>
+          <circle cx="207.9" cy="160.7" r="1.7" style="animation-delay:-2.26s;animation-duration:4.23s"/>
+          <circle cx="193.3" cy="171.9" r="1.7" style="animation-delay:-3.88s;animation-duration:4.96s"/>
+          <circle cx="206.7" cy="171.9" r="1.7" style="animation-delay:-0.50s;animation-duration:3.19s"/>
+          <circle cx="193.3" cy="192.1" r="1.7" style="animation-delay:-2.12s;animation-duration:3.92s"/>
+          <circle cx="206.7" cy="192.1" r="1.7" style="animation-delay:-3.73s;animation-duration:4.65s"/>
+          <circle cx="194.9" cy="212.4" r="1.7" style="animation-delay:-0.35s;animation-duration:5.38s"/>
+          <circle cx="205.1" cy="212.4" r="1.7" style="animation-delay:-1.97s;animation-duration:3.61s"/>
+          <circle cx="196.6" cy="232.6" r="1.7" style="animation-delay:-3.59s;animation-duration:4.35s"/>
+          <circle cx="203.4" cy="232.6" r="1.7" style="animation-delay:-0.21s;animation-duration:5.08s"/>
+          <circle class="star" cx="200" cy="252.8" r="2.6" style="animation-delay:-1.82s;animation-duration:3.31s"/>
+          <circle cx="250.6" cy="93.3" r="1.7" style="animation-delay:-3.44s;animation-duration:4.04s"/>
+          <circle cx="312.3" cy="61.8" r="1.7" style="animation-delay:-0.06s;animation-duration:4.77s"/>
+          <circle class="star" cx="382" cy="48.3" r="2.6" style="animation-delay:-1.68s;animation-duration:3.00s"/>
+          <circle cx="368.5" cy="97.8" r="1.7" style="animation-delay:-3.30s;animation-duration:3.73s"/>
+          <circle cx="339.3" cy="142.7" r="1.7" style="animation-delay:-4.91s;animation-duration:4.46s"/>
+          <circle cx="298.9" cy="167.4" r="1.7" style="animation-delay:-1.53s;animation-duration:5.19s"/>
+          <circle cx="250.6" cy="167.4" r="1.7" style="animation-delay:-3.15s;animation-duration:3.42s"/>
+          <circle cx="269.7" cy="123.6" r="1.7" style="animation-delay:-4.77s;animation-duration:4.16s"/>
+          <circle cx="325.8" cy="97.8" r="1.7" style="animation-delay:-1.39s;animation-duration:4.89s"/>
+          <circle cx="261.8" cy="174.2" r="1.7" style="animation-delay:-3.00s;animation-duration:3.12s"/>
+          <circle cx="316.8" cy="187.6" r="1.7" style="animation-delay:-4.62s;animation-duration:3.85s"/>
+          <circle class="star" cx="330.3" cy="225.8" r="2.6" style="animation-delay:-1.24s;animation-duration:4.58s"/>
+          <circle cx="307.9" cy="264" r="1.7" style="animation-delay:-2.86s;animation-duration:5.31s"/>
+          <circle cx="289.9" cy="277.5" r="1.7" style="animation-delay:-4.48s;animation-duration:3.54s"/>
+          <circle class="star" cx="285.4" cy="351.7" r="2.6" style="animation-delay:-1.09s;animation-duration:4.27s"/>
+          <circle cx="271.9" cy="344.9" r="1.7" style="animation-delay:-2.71s;animation-duration:5.00s"/>
+          <circle cx="265.2" cy="286.5" r="1.7" style="animation-delay:-4.33s;animation-duration:3.23s"/>
+          <circle cx="236" cy="277.5" r="1.7" style="animation-delay:-0.95s;animation-duration:3.97s"/>
+          <circle cx="215.7" cy="228.1" r="1.7" style="animation-delay:-2.57s;animation-duration:4.70s"/>
+          <circle cx="258.4" cy="207.9" r="1.7" style="animation-delay:-4.18s;animation-duration:5.43s"/>
+          <circle cx="296.6" cy="223.6" r="1.7" style="animation-delay:-0.80s;animation-duration:3.66s"/>
+          <circle cx="247.2" cy="246.1" r="1.7" style="animation-delay:-2.42s;animation-duration:4.39s"/>
+          <circle cx="149.4" cy="93.3" r="1.7" style="animation-delay:-4.04s;animation-duration:5.12s"/>
+          <circle cx="87.7" cy="61.8" r="1.7" style="animation-delay:-0.66s;animation-duration:3.35s"/>
+          <circle class="star" cx="18" cy="48.3" r="2.6" style="animation-delay:-2.27s;animation-duration:4.08s"/>
+          <circle cx="31.5" cy="97.8" r="1.7" style="animation-delay:-3.89s;animation-duration:4.81s"/>
+          <circle cx="60.7" cy="142.7" r="1.7" style="animation-delay:-0.51s;animation-duration:3.04s"/>
+          <circle cx="101.1" cy="167.4" r="1.7" style="animation-delay:-2.13s;animation-duration:3.78s"/>
+          <circle cx="149.4" cy="167.4" r="1.7" style="animation-delay:-3.75s;animation-duration:4.51s"/>
+          <circle cx="130.3" cy="123.6" r="1.7" style="animation-delay:-0.36s;animation-duration:5.24s"/>
+          <circle cx="74.2" cy="97.8" r="1.7" style="animation-delay:-1.98s;animation-duration:3.47s"/>
+          <circle cx="138.2" cy="174.2" r="1.7" style="animation-delay:-3.60s;animation-duration:4.20s"/>
+          <circle cx="83.2" cy="187.6" r="1.7" style="animation-delay:-0.22s;animation-duration:4.93s"/>
+          <circle class="star" cx="69.7" cy="225.8" r="2.6" style="animation-delay:-1.84s;animation-duration:3.16s"/>
+          <circle cx="92.1" cy="264" r="1.7" style="animation-delay:-3.45s;animation-duration:3.89s"/>
+          <circle cx="110.1" cy="277.5" r="1.7" style="animation-delay:-0.07s;animation-duration:4.62s"/>
+          <circle class="star" cx="114.6" cy="351.7" r="2.6" style="animation-delay:-1.69s;animation-duration:5.35s"/>
+          <circle cx="128.1" cy="344.9" r="1.7" style="animation-delay:-3.31s;animation-duration:3.59s"/>
+          <circle cx="134.8" cy="286.5" r="1.7" style="animation-delay:-4.93s;animation-duration:4.32s"/>
+          <circle cx="164" cy="277.5" r="1.7" style="animation-delay:-1.54s;animation-duration:5.05s"/>
+          <circle cx="184.3" cy="228.1" r="1.7" style="animation-delay:-3.16s;animation-duration:3.28s"/>
+          <circle cx="141.6" cy="207.9" r="1.7" style="animation-delay:-4.78s;animation-duration:4.01s"/>
+          <circle cx="103.4" cy="223.6" r="1.7" style="animation-delay:-1.40s;animation-duration:4.74s"/>
+          <circle cx="152.8" cy="246.1" r="1.7" style="animation-delay:-3.02s;animation-duration:5.47s"/>
+          <circle class="star" cx="159.6" cy="61.8" r="2.6" style="animation-delay:-4.63s;animation-duration:3.70s"/>
+          <circle class="star" cx="240.4" cy="61.8" r="2.6" style="animation-delay:-1.25s;animation-duration:4.43s"/>
+        </g>
+        <g class="bf" id="bf-5">
+          <path class="mesh" d="M120.2 226.6L139.4 222.3M120.2 226.6L144.7 244.7M139.4 222.3L144.7 244.7M139.4 222.3L171.3 228.7M144.7 244.7L169.2 247.9M171.3 228.7L169.2 247.9M171.3 228.7L203.2 260.6M169.2 247.9L203.2 260.6M203.2 260.6L240.4 275.5M240.4 275.5L273.4 289.3M77.7 384L116 335.1M116 335.1L150 290.4M150 290.4L175.5 273.4M144.7 244.7L150 290.4M169.2 247.9L175.5 273.4M169.2 69.2L197.9 16M197.9 16L235.1 56.4M169.2 69.2L235.1 56.4M139.4 222.3L147.9 143.6M171.3 228.7L147.9 143.6M147.9 143.6L169.2 69.2M169.2 69.2L192.6 138.3M147.9 143.6L192.6 138.3M262.8 120.2L258.5 164.9M258.5 164.9L192.6 138.3M262.8 120.2L192.6 138.3M171.3 228.7L258.5 164.9M171.3 228.7L192.6 138.3M235.1 56.4L216 88.3M169.2 69.2L216 88.3M192.6 138.3L216 88.3M235.1 56.4L262.8 120.2M262.8 120.2L216 88.3M258.5 164.9L230.8 235.1M171.3 228.7L230.8 235.1M258.5 164.9L298.9 120.2M298.9 120.2L286.2 179.8M258.5 164.9L286.2 179.8M298.9 120.2L337.2 143.6M337.2 143.6L286.2 179.8M337.2 143.6L332.9 190.4M332.9 190.4L286.2 179.8M332.9 190.4L294.7 222.3M294.7 222.3L286.2 179.8M294.7 222.3L230.8 235.1M230.8 235.1L286.2 179.8"/>
+          <path class="antennae" d="M120.2 226.6Q105.3 164.9 84.1 139.4M120.2 226.6Q92.6 190.4 62.8 175.5"/>
+          <circle class="star" cx="120.2" cy="226.6" r="2.6" style="animation-delay:-2.87s;animation-duration:5.16s"/>
+          <circle cx="139.4" cy="222.3" r="1.7" style="animation-delay:-4.49s;animation-duration:3.40s"/>
+          <circle cx="144.7" cy="244.7" r="1.7" style="animation-delay:-1.11s;animation-duration:4.13s"/>
+          <circle cx="171.3" cy="228.7" r="1.7" style="animation-delay:-2.72s;animation-duration:4.86s"/>
+          <circle cx="169.2" cy="247.9" r="1.7" style="animation-delay:-4.34s;animation-duration:3.09s"/>
+          <circle cx="203.2" cy="260.6" r="1.7" style="animation-delay:-0.96s;animation-duration:3.82s"/>
+          <circle cx="240.4" cy="275.5" r="1.7" style="animation-delay:-2.58s;animation-duration:4.55s"/>
+          <circle class="star" cx="273.4" cy="289.3" r="2.6" style="animation-delay:-4.20s;animation-duration:5.28s"/>
+          <circle class="star" cx="77.7" cy="384" r="2.6" style="animation-delay:-0.81s;animation-duration:3.51s"/>
+          <circle cx="116" cy="335.1" r="1.7" style="animation-delay:-2.43s;animation-duration:4.24s"/>
+          <circle cx="150" cy="290.4" r="1.7" style="animation-delay:-4.05s;animation-duration:4.97s"/>
+          <circle cx="175.5" cy="273.4" r="1.7" style="animation-delay:-0.67s;animation-duration:3.21s"/>
+          <circle cx="147.9" cy="143.6" r="1.7" style="animation-delay:-2.29s;animation-duration:3.94s"/>
+          <circle cx="169.2" cy="69.2" r="1.7" style="animation-delay:-3.90s;animation-duration:4.67s"/>
+          <circle class="star" cx="197.9" cy="16" r="2.6" style="animation-delay:-0.52s;animation-duration:5.40s"/>
+          <circle cx="235.1" cy="56.4" r="1.7" style="animation-delay:-2.14s;animation-duration:3.63s"/>
+          <circle class="star" cx="262.8" cy="120.2" r="2.6" style="animation-delay:-3.76s;animation-duration:4.36s"/>
+          <circle class="star" cx="258.5" cy="164.9" r="2.6" style="animation-delay:-0.38s;animation-duration:5.09s"/>
+          <circle cx="192.6" cy="138.3" r="1.7" style="animation-delay:-1.99s;animation-duration:3.32s"/>
+          <circle cx="216" cy="88.3" r="1.7" style="animation-delay:-3.61s;animation-duration:4.05s"/>
+          <circle cx="298.9" cy="120.2" r="1.7" style="animation-delay:-0.23s;animation-duration:4.78s"/>
+          <circle class="star" cx="337.2" cy="143.6" r="2.6" style="animation-delay:-1.85s;animation-duration:3.02s"/>
+          <circle cx="332.9" cy="190.4" r="1.7" style="animation-delay:-3.47s;animation-duration:3.75s"/>
+          <circle cx="294.7" cy="222.3" r="1.7" style="animation-delay:-0.08s;animation-duration:4.48s"/>
+          <circle cx="230.8" cy="235.1" r="1.7" style="animation-delay:-1.70s;animation-duration:5.21s"/>
+          <circle cx="286.2" cy="179.8" r="1.7" style="animation-delay:-3.32s;animation-duration:3.44s"/>
+          <circle class="star" cx="84.1" cy="139.4" r="2.6" style="animation-delay:-4.94s;animation-duration:4.17s"/>
+          <circle class="star" cx="62.8" cy="175.5" r="2.6" style="animation-delay:-1.56s;animation-duration:4.90s"/>
+        </g>
+        <g class="bf" id="bf-6">
+          <path class="mesh" d="M200 180.7L190.6 193.5M200 180.7L209.4 193.5M190.6 193.5L209.4 193.5M190.6 193.5L189.1 208.8M209.4 193.5L210.9 208.8M189.1 208.8L210.9 208.8M189.1 208.8L189.1 229.3M210.9 208.8L210.9 229.3M189.1 229.3L210.9 229.3M189.1 229.3L190.6 242.1M210.9 229.3L209.4 242.1M190.6 242.1L209.4 242.1M190.6 242.1L190.6 265.1M209.4 242.1L209.4 265.1M190.6 265.1L209.4 265.1M190.6 265.1L193 288.1M209.4 265.1L207 288.1M193 288.1L207 288.1M193 288.1L195.3 311.2M207 288.1L204.7 311.2M195.3 311.2L204.7 311.2M195.3 311.2L200 334.2M204.7 311.2L200 334.2M210.9 208.8L298.3 194.9M210.9 229.3L298.3 194.9M210.9 208.8L262.4 117.6M262.4 117.6L286.3 144.4M210.9 208.8L286.3 144.4M298.3 194.9L286.3 144.4M346.1 46.6L382 60M382 60L340.1 103.2M346.1 46.6L340.1 103.2M382 60L360.5 134.3M360.5 134.3L340.1 103.2M262.4 117.6L346.1 46.6M262.4 117.6L340.1 103.2M286.3 144.4L340.1 103.2M360.5 134.3L298.3 194.9M298.3 194.9L340.1 103.2M210.9 229.3L286.3 210.9M209.4 242.1L286.3 210.9M286.3 210.9L336.5 222.6M336.5 222.6L264.8 269.9M286.3 210.9L264.8 269.9M336.5 222.6L322.2 293.4M322.2 293.4L264.8 269.9M322.2 293.4L271.9 353.4M271.9 353.4L264.8 269.9M271.9 353.4L231.3 337.2M231.3 337.2L264.8 269.9M209.4 242.1L231.3 337.2M209.4 242.1L264.8 269.9M189.1 208.8L101.7 194.9M189.1 229.3L101.7 194.9M189.1 208.8L137.6 117.6M137.6 117.6L113.7 144.4M189.1 208.8L113.7 144.4M101.7 194.9L113.7 144.4M53.9 46.6L18 60M18 60L59.9 103.2M53.9 46.6L59.9 103.2M18 60L39.5 134.3M39.5 134.3L59.9 103.2M137.6 117.6L53.9 46.6M137.6 117.6L59.9 103.2M113.7 144.4L59.9 103.2M39.5 134.3L101.7 194.9M101.7 194.9L59.9 103.2M189.1 229.3L113.7 210.9M190.6 242.1L113.7 210.9M113.7 210.9L63.5 222.6M63.5 222.6L135.2 269.9M113.7 210.9L135.2 269.9M63.5 222.6L77.8 293.4M77.8 293.4L135.2 269.9M77.8 293.4L128.1 353.4M128.1 353.4L135.2 269.9M128.1 353.4L168.7 337.2M168.7 337.2L135.2 269.9M190.6 242.1L168.7 337.2M190.6 242.1L135.2 269.9"/>
+          <path class="antennae" d="M190.6 193.5Q181.3 135.2 143.8 104.2M209.4 193.5Q218.7 135.2 256.2 104.2"/>
+          <circle class="star" cx="200" cy="180.7" r="2.6" style="animation-delay:-3.17s;animation-duration:3.13s"/>
+          <circle cx="190.6" cy="193.5" r="1.7" style="animation-delay:-4.79s;animation-duration:3.86s"/>
+          <circle cx="209.4" cy="193.5" r="1.7" style="animation-delay:-1.41s;animation-duration:4.59s"/>
+          <circle cx="189.1" cy="208.8" r="1.7" style="animation-delay:-3.03s;animation-duration:5.33s"/>
+          <circle cx="210.9" cy="208.8" r="1.7" style="animation-delay:-4.65s;animation-duration:3.56s"/>
+          <circle cx="189.1" cy="229.3" r="1.7" style="animation-delay:-1.26s;animation-duration:4.29s"/>
+          <circle cx="210.9" cy="229.3" r="1.7" style="animation-delay:-2.88s;animation-duration:5.02s"/>
+          <circle cx="190.6" cy="242.1" r="1.7" style="animation-delay:-4.50s;animation-duration:3.25s"/>
+          <circle cx="209.4" cy="242.1" r="1.7" style="animation-delay:-1.12s;animation-duration:3.98s"/>
+          <circle cx="190.6" cy="265.1" r="1.7" style="animation-delay:-2.74s;animation-duration:4.71s"/>
+          <circle cx="209.4" cy="265.1" r="1.7" style="animation-delay:-4.35s;animation-duration:5.44s"/>
+          <circle cx="193" cy="288.1" r="1.7" style="animation-delay:-0.97s;animation-duration:3.67s"/>
+          <circle cx="207" cy="288.1" r="1.7" style="animation-delay:-2.59s;animation-duration:4.41s"/>
+          <circle cx="195.3" cy="311.2" r="1.7" style="animation-delay:-4.21s;animation-duration:5.14s"/>
+          <circle cx="204.7" cy="311.2" r="1.7" style="animation-delay:-0.83s;animation-duration:3.37s"/>
+          <circle class="star" cx="200" cy="334.2" r="2.6" style="animation-delay:-2.44s;animation-duration:4.10s"/>
+          <circle class="star" cx="262.4" cy="117.6" r="2.6" style="animation-delay:-4.06s;animation-duration:4.83s"/>
+          <circle cx="346.1" cy="46.6" r="1.7" style="animation-delay:-0.68s;animation-duration:3.06s"/>
+          <circle class="star" cx="382" cy="60" r="2.6" style="animation-delay:-2.30s;animation-duration:3.79s"/>
+          <circle cx="360.5" cy="134.3" r="1.7" style="animation-delay:-3.92s;animation-duration:4.52s"/>
+          <circle cx="298.3" cy="194.9" r="1.7" style="animation-delay:-0.53s;animation-duration:5.25s"/>
+          <circle cx="286.3" cy="144.4" r="1.7" style="animation-delay:-2.15s;animation-duration:3.48s"/>
+          <circle cx="340.1" cy="103.2" r="1.7" style="animation-delay:-3.77s;animation-duration:4.22s"/>
+          <circle cx="286.3" cy="210.9" r="1.7" style="animation-delay:-0.39s;animation-duration:4.95s"/>
+          <circle class="star" cx="336.5" cy="222.6" r="2.6" style="animation-delay:-2.01s;animation-duration:3.18s"/>
+          <circle cx="322.2" cy="293.4" r="1.7" style="animation-delay:-3.62s;animation-duration:3.91s"/>
+          <circle class="star" cx="271.9" cy="353.4" r="2.6" style="animation-delay:-0.24s;animation-duration:4.64s"/>
+          <circle cx="231.3" cy="337.2" r="1.7" style="animation-delay:-1.86s;animation-duration:5.37s"/>
+          <circle cx="264.8" cy="269.9" r="1.7" style="animation-delay:-3.48s;animation-duration:3.60s"/>
+          <circle class="star" cx="137.6" cy="117.6" r="2.6" style="animation-delay:-0.10s;animation-duration:4.33s"/>
+          <circle cx="53.9" cy="46.6" r="1.7" style="animation-delay:-1.71s;animation-duration:5.06s"/>
+          <circle class="star" cx="18" cy="60" r="2.6" style="animation-delay:-3.33s;animation-duration:3.29s"/>
+          <circle cx="39.5" cy="134.3" r="1.7" style="animation-delay:-4.95s;animation-duration:4.03s"/>
+          <circle cx="101.7" cy="194.9" r="1.7" style="animation-delay:-1.57s;animation-duration:4.76s"/>
+          <circle cx="113.7" cy="144.4" r="1.7" style="animation-delay:-3.19s;animation-duration:5.49s"/>
+          <circle cx="59.9" cy="103.2" r="1.7" style="animation-delay:-4.80s;animation-duration:3.72s"/>
+          <circle cx="113.7" cy="210.9" r="1.7" style="animation-delay:-1.42s;animation-duration:4.45s"/>
+          <circle class="star" cx="63.5" cy="222.6" r="2.6" style="animation-delay:-3.04s;animation-duration:5.18s"/>
+          <circle cx="77.8" cy="293.4" r="1.7" style="animation-delay:-4.66s;animation-duration:3.41s"/>
+          <circle class="star" cx="128.1" cy="353.4" r="2.6" style="animation-delay:-1.28s;animation-duration:4.14s"/>
+          <circle cx="168.7" cy="337.2" r="1.7" style="animation-delay:-2.89s;animation-duration:4.87s"/>
+          <circle cx="135.2" cy="269.9" r="1.7" style="animation-delay:-4.51s;animation-duration:3.10s"/>
+          <circle class="star" cx="143.8" cy="104.2" r="2.6" style="animation-delay:-1.13s;animation-duration:3.84s"/>
+          <circle class="star" cx="256.2" cy="104.2" r="2.6" style="animation-delay:-2.75s;animation-duration:4.57s"/>
+        </g>
+        <g class="bf" id="bf-7">
+          <path class="mesh" d="M206.8 168.7L208.3 189.7M206.8 168.7L219.1 185.7M208.3 189.7L219.1 185.7M208.3 189.7L217.2 214.1M219.1 185.7L228 210.1M217.2 214.1L228 210.1M217.2 214.1L232.5 239.2M228 210.1L232.5 239.2M232.5 239.2L248.3 282.7M247.7 95.4L338.3 31.7M338.3 31.7L370.1 93.9M247.7 95.4L370.1 93.9M219.1 185.7L247.7 95.4M247.7 95.4L346.9 148.4M219.1 185.7L346.9 148.4M370.1 93.9L346.9 148.4M228 210.1L346.9 148.4M228 210.1L331.4 181.7M331.4 181.7L274.7 279.2M228 210.1L274.7 279.2M331.4 181.7L382 227.8M382 227.8L274.7 279.2M382 227.8L347.7 311M347.7 311L274.7 279.2M128.3 138.8L18 148.3M18 148.3L33.6 216.4M128.3 138.8L33.6 216.4M208.3 189.7L128.3 138.8M128.3 138.8L86.4 243.2M208.3 189.7L86.4 243.2M33.6 216.4L86.4 243.2M217.2 214.1L86.4 243.2M217.2 214.1L119.7 258.8M119.7 258.8L225.8 297M217.2 214.1L225.8 297M119.7 258.8L110.6 326.6M110.6 326.6L225.8 297M110.6 326.6L190.3 368.3M190.3 368.3L225.8 297"/>
+          <path class="antennae" d="M206.8 168.7Q178.1 123.8 139.4 110.2M206.8 168.7Q199.9 115.9 220.8 80.6"/>
+          <circle class="star" cx="206.8" cy="168.7" r="2.6" style="animation-delay:-4.37s;animation-duration:5.30s"/>
+          <circle cx="208.3" cy="189.7" r="1.7" style="animation-delay:-0.98s;animation-duration:3.53s"/>
+          <circle cx="219.1" cy="185.7" r="1.7" style="animation-delay:-2.60s;animation-duration:4.26s"/>
+          <circle cx="217.2" cy="214.1" r="1.7" style="animation-delay:-4.22s;animation-duration:4.99s"/>
+          <circle cx="228" cy="210.1" r="1.7" style="animation-delay:-0.84s;animation-duration:3.22s"/>
+          <circle cx="232.5" cy="239.2" r="1.7" style="animation-delay:-2.46s;animation-duration:3.95s"/>
+          <circle class="star" cx="248.3" cy="282.7" r="2.6" style="animation-delay:-4.07s;animation-duration:4.68s"/>
+          <circle cx="247.7" cy="95.4" r="1.7" style="animation-delay:-0.69s;animation-duration:5.41s"/>
+          <circle class="star" cx="338.3" cy="31.7" r="2.6" style="animation-delay:-2.31s;animation-duration:3.64s"/>
+          <circle cx="370.1" cy="93.9" r="1.7" style="animation-delay:-3.93s;animation-duration:4.38s"/>
+          <circle cx="346.9" cy="148.4" r="1.7" style="animation-delay:-0.55s;animation-duration:5.11s"/>
+          <circle cx="331.4" cy="181.7" r="1.7" style="animation-delay:-2.16s;animation-duration:3.34s"/>
+          <circle cx="382" cy="227.8" r="1.7" style="animation-delay:-3.78s;animation-duration:4.07s"/>
+          <circle class="star" cx="347.7" cy="311" r="2.6" style="animation-delay:-0.40s;animation-duration:4.80s"/>
+          <circle cx="274.7" cy="279.2" r="1.7" style="animation-delay:-2.02s;animation-duration:3.03s"/>
+          <circle cx="128.3" cy="138.8" r="1.7" style="animation-delay:-3.64s;animation-duration:3.76s"/>
+          <circle class="star" cx="18" cy="148.3" r="2.6" style="animation-delay:-0.25s;animation-duration:4.49s"/>
+          <circle cx="33.6" cy="216.4" r="1.7" style="animation-delay:-1.87s;animation-duration:5.22s"/>
+          <circle cx="86.4" cy="243.2" r="1.7" style="animation-delay:-3.49s;animation-duration:3.45s"/>
+          <circle cx="119.7" cy="258.8" r="1.7" style="animation-delay:-0.11s;animation-duration:4.19s"/>
+          <circle cx="110.6" cy="326.6" r="1.7" style="animation-delay:-1.73s;animation-duration:4.92s"/>
+          <circle class="star" cx="190.3" cy="368.3" r="2.6" style="animation-delay:-3.34s;animation-duration:3.15s"/>
+          <circle cx="225.8" cy="297" r="1.7" style="animation-delay:-4.96s;animation-duration:3.88s"/>
+          <circle class="star" cx="139.4" cy="110.2" r="2.6" style="animation-delay:-1.58s;animation-duration:4.61s"/>
+          <circle class="star" cx="220.8" cy="80.6" r="2.6" style="animation-delay:-3.20s;animation-duration:5.34s"/>
+        </g>
+        <g class="bf" id="bf-8">
+          <path class="mesh" d="M238.7 160.1L227 163.3M238.7 160.1L236.2 173.8M227 163.3L236.2 173.8M227 163.3L217.7 172.6M236.2 173.8L228.5 184.8M217.7 172.6L228.5 184.8M217.7 172.6L206.4 186.2M228.5 184.8L217.1 198.4M206.4 186.2L217.1 198.4M206.4 186.2L200 195.5M217.1 198.4L209.2 206M200 195.5L209.2 206M200 195.5L187.2 210.8M209.2 206L196.4 221.3M187.2 210.8L196.4 221.3M187.2 210.8L175.5 227.4M196.4 221.3L182.4 235.2M175.5 227.4L182.4 235.2M175.5 227.4L163.9 243.9M182.4 235.2L168.5 249.2M163.9 243.9L168.5 249.2M163.9 243.9L153.4 261.8M168.5 249.2L153.4 261.8M228.5 184.8L246.9 251.8M217.1 198.4L246.9 251.8M228.5 184.8L272.3 171.1M272.3 171.1L270.6 215.2M228.5 184.8L270.6 215.2M246.9 251.8L270.6 215.2M272.3 171.1L327.3 186.2M327.3 186.2L270.6 215.2M327.3 186.2L367.9 221.6M367.9 221.6L317.8 234.3M327.3 186.2L317.8 234.3M270.6 215.2L317.8 234.3M367.9 221.6L376.5 265M376.5 265L332.2 270.9M367.9 221.6L332.2 270.9M317.8 234.3L332.2 270.9M376.5 265L355 300.8M355 300.8L332.2 270.9M355 300.8L318.7 313.8M318.7 313.8L332.2 270.9M280.4 295.7L246.9 251.8M246.9 251.8L292.2 264.9M280.4 295.7L292.2 264.9M270.6 215.2L292.2 264.9M317.8 234.3L292.2 264.9M318.7 313.8L280.4 295.7M318.7 313.8L292.2 264.9M332.2 270.9L292.2 264.9M217.1 198.4L237.3 249.8M209.2 206L237.3 249.8M237.3 249.8L263.8 298.8M263.8 298.8L211.7 276.9M237.3 249.8L211.7 276.9M209.2 206L178.7 269.2M209.2 206L211.7 276.9M178.7 269.2L211.7 276.9M263.8 298.8L266.7 348.9M266.7 348.9L232.8 322.3M263.8 298.8L232.8 322.3M266.7 348.9L238.3 379.4M238.3 379.4L232.8 322.3M211.7 276.9L232.8 322.3M238.3 379.4L199.6 382M199.6 382L232.8 322.3M156.8 318.9L178.7 269.2M178.7 269.2L192.4 333.5M156.8 318.9L192.4 333.5M211.7 276.9L192.4 333.5M199.6 382L164.1 360.5M164.1 360.5L192.4 333.5M199.6 382L192.4 333.5M232.8 322.3L192.4 333.5M164.1 360.5L156.8 318.9M217.7 172.6L148.2 158.2M206.4 186.2L148.2 158.2M217.7 172.6L223.4 123.6M223.4 123.6L180.2 129.3M217.7 172.6L180.2 129.3M148.2 158.2L180.2 129.3M223.4 123.6L198.7 65M198.7 65L180.2 129.3M198.7 65L156.3 23.7M156.3 23.7L152.7 79.4M198.7 65L152.7 79.4M180.2 129.3L152.7 79.4M156.3 23.7L111.9 18M111.9 18L114 66.9M156.3 23.7L114 66.9M152.7 79.4L114 66.9M111.9 18L80.3 44.6M80.3 44.6L114 66.9M80.3 44.6L73.9 85.2M73.9 85.2L114 66.9M98.7 125.4L148.2 158.2M148.2 158.2L127.1 109.9M98.7 125.4L127.1 109.9M180.2 129.3L127.1 109.9M152.7 79.4L127.1 109.9M73.9 85.2L98.7 125.4M73.9 85.2L127.1 109.9M114 66.9L127.1 109.9M206.4 186.2L151.9 168.5M200 195.5L151.9 168.5M151.9 168.5L98.7 143.8M98.7 143.8L129.7 198.7M151.9 168.5L129.7 198.7M200 195.5L143.1 234M200 195.5L129.7 198.7M143.1 234L129.7 198.7M98.7 143.8L48.5 144.9M48.5 144.9L81 179.6M98.7 143.8L81 179.6M48.5 144.9L23.5 178.4M23.5 178.4L81 179.6M129.7 198.7L81 179.6M23.5 178.4L27.8 220.9M27.8 220.9L81 179.6M98 262.1L143.1 234M143.1 234L77.1 224.6M98 262.1L77.1 224.6M129.7 198.7L77.1 224.6M27.8 220.9L55.5 257.7M55.5 257.7L77.1 224.6M27.8 220.9L77.1 224.6M81 179.6L77.1 224.6M55.5 257.7L98 262.1"/>
+          <path class="antennae" d="M227 163.3Q246.7 119.4 237 83.3M236.2 173.8Q271.2 147.3 302.6 151.5"/>
+          <circle class="star" cx="238.7" cy="160.1" r="2.6" style="animation-delay:-4.82s;animation-duration:3.57s"/>
+          <circle cx="227" cy="163.3" r="1.7" style="animation-delay:-1.43s;animation-duration:4.30s"/>
+          <circle cx="236.2" cy="173.8" r="1.7" style="animation-delay:-3.05s;animation-duration:5.03s"/>
+          <circle cx="217.7" cy="172.6" r="1.7" style="animation-delay:-4.67s;animation-duration:3.26s"/>
+          <circle cx="228.5" cy="184.8" r="1.7" style="animation-delay:-1.29s;animation-duration:4.00s"/>
+          <circle cx="206.4" cy="186.2" r="1.7" style="animation-delay:-2.91s;animation-duration:4.73s"/>
+          <circle cx="217.1" cy="198.4" r="1.7" style="animation-delay:-4.52s;animation-duration:5.46s"/>
+          <circle cx="200" cy="195.5" r="1.7" style="animation-delay:-1.14s;animation-duration:3.69s"/>
+          <circle cx="209.2" cy="206" r="1.7" style="animation-delay:-2.76s;animation-duration:4.42s"/>
+          <circle cx="187.2" cy="210.8" r="1.7" style="animation-delay:-4.38s;animation-duration:5.15s"/>
+          <circle cx="196.4" cy="221.3" r="1.7" style="animation-delay:-1.00s;animation-duration:3.38s"/>
+          <circle cx="175.5" cy="227.4" r="1.7" style="animation-delay:-2.61s;animation-duration:4.11s"/>
+          <circle cx="182.4" cy="235.2" r="1.7" style="animation-delay:-4.23s;animation-duration:4.84s"/>
+          <circle cx="163.9" cy="243.9" r="1.7" style="animation-delay:-0.85s;animation-duration:3.07s"/>
+          <circle cx="168.5" cy="249.2" r="1.7" style="animation-delay:-2.47s;animation-duration:3.81s"/>
+          <circle class="star" cx="153.4" cy="261.8" r="2.6" style="animation-delay:-4.09s;animation-duration:4.54s"/>
+          <circle cx="272.3" cy="171.1" r="1.7" style="animation-delay:-0.70s;animation-duration:5.27s"/>
+          <circle cx="327.3" cy="186.2" r="1.7" style="animation-delay:-2.32s;animation-duration:3.50s"/>
+          <circle cx="367.9" cy="221.6" r="1.7" style="animation-delay:-3.94s;animation-duration:4.23s"/>
+          <circle class="star" cx="376.5" cy="265" r="2.6" style="animation-delay:-0.56s;animation-duration:4.96s"/>
+          <circle cx="355" cy="300.8" r="1.7" style="animation-delay:-2.18s;animation-duration:3.19s"/>
+          <circle class="star" cx="318.7" cy="313.8" r="2.6" style="animation-delay:-3.79s;animation-duration:3.92s"/>
+          <circle cx="280.4" cy="295.7" r="1.7" style="animation-delay:-0.41s;animation-duration:4.65s"/>
+          <circle cx="246.9" cy="251.8" r="1.7" style="animation-delay:-2.03s;animation-duration:5.38s"/>
+          <circle cx="270.6" cy="215.2" r="1.7" style="animation-delay:-3.65s;animation-duration:3.62s"/>
+          <circle cx="317.8" cy="234.3" r="1.7" style="animation-delay:-0.27s;animation-duration:4.35s"/>
+          <circle cx="332.2" cy="270.9" r="1.7" style="animation-delay:-1.88s;animation-duration:5.08s"/>
+          <circle cx="292.2" cy="264.9" r="1.7" style="animation-delay:-3.50s;animation-duration:3.31s"/>
+          <circle cx="237.3" cy="249.8" r="1.7" style="animation-delay:-0.12s;animation-duration:4.04s"/>
+          <circle cx="263.8" cy="298.8" r="1.7" style="animation-delay:-1.74s;animation-duration:4.77s"/>
+          <circle class="star" cx="266.7" cy="348.9" r="2.6" style="animation-delay:-3.36s;animation-duration:3.00s"/>
+          <circle cx="238.3" cy="379.4" r="1.7" style="animation-delay:-4.97s;animation-duration:3.73s"/>
+          <circle cx="199.6" cy="382" r="1.7" style="animation-delay:-1.59s;animation-duration:4.46s"/>
+          <circle class="star" cx="164.1" cy="360.5" r="2.6" style="animation-delay:-3.21s;animation-duration:5.19s"/>
+          <circle cx="156.8" cy="318.9" r="1.7" style="animation-delay:-4.83s;animation-duration:3.43s"/>
+          <circle cx="178.7" cy="269.2" r="1.7" style="animation-delay:-1.45s;animation-duration:4.16s"/>
+          <circle cx="211.7" cy="276.9" r="1.7" style="animation-delay:-3.06s;animation-duration:4.89s"/>
+          <circle cx="232.8" cy="322.3" r="1.7" style="animation-delay:-4.68s;animation-duration:3.12s"/>
+          <circle cx="192.4" cy="333.5" r="1.7" style="animation-delay:-1.30s;animation-duration:3.85s"/>
+          <circle cx="223.4" cy="123.6" r="1.7" style="animation-delay:-2.92s;animation-duration:4.58s"/>
+          <circle cx="198.7" cy="65" r="1.7" style="animation-delay:-4.54s;animation-duration:5.31s"/>
+          <circle cx="156.3" cy="23.7" r="1.7" style="animation-delay:-1.15s;animation-duration:3.54s"/>
+          <circle class="star" cx="111.9" cy="18" r="2.6" style="animation-delay:-2.77s;animation-duration:4.27s"/>
+          <circle cx="80.3" cy="44.6" r="1.7" style="animation-delay:-4.39s;animation-duration:5.00s"/>
+          <circle class="star" cx="73.9" cy="85.2" r="2.6" style="animation-delay:-1.01s;animation-duration:3.24s"/>
+          <circle cx="98.7" cy="125.4" r="1.7" style="animation-delay:-2.63s;animation-duration:3.97s"/>
+          <circle cx="148.2" cy="158.2" r="1.7" style="animation-delay:-4.24s;animation-duration:4.70s"/>
+          <circle cx="180.2" cy="129.3" r="1.7" style="animation-delay:-0.86s;animation-duration:5.43s"/>
+          <circle cx="152.7" cy="79.4" r="1.7" style="animation-delay:-2.48s;animation-duration:3.66s"/>
+          <circle cx="114" cy="66.9" r="1.7" style="animation-delay:-4.10s;animation-duration:4.39s"/>
+          <circle cx="127.1" cy="109.9" r="1.7" style="animation-delay:-0.72s;animation-duration:5.12s"/>
+          <circle cx="151.9" cy="168.5" r="1.7" style="animation-delay:-2.33s;animation-duration:3.35s"/>
+          <circle cx="98.7" cy="143.8" r="1.7" style="animation-delay:-3.95s;animation-duration:4.08s"/>
+          <circle class="star" cx="48.5" cy="144.9" r="2.6" style="animation-delay:-0.57s;animation-duration:4.81s"/>
+          <circle cx="23.5" cy="178.4" r="1.7" style="animation-delay:-2.19s;animation-duration:3.05s"/>
+          <circle cx="27.8" cy="220.9" r="1.7" style="animation-delay:-3.81s;animation-duration:3.78s"/>
+          <circle class="star" cx="55.5" cy="257.7" r="2.6" style="animation-delay:-0.42s;animation-duration:4.51s"/>
+          <circle cx="98" cy="262.1" r="1.7" style="animation-delay:-2.04s;animation-duration:5.24s"/>
+          <circle cx="143.1" cy="234" r="1.7" style="animation-delay:-3.66s;animation-duration:3.47s"/>
+          <circle cx="129.7" cy="198.7" r="1.7" style="animation-delay:-0.28s;animation-duration:4.20s"/>
+          <circle cx="81" cy="179.6" r="1.7" style="animation-delay:-1.90s;animation-duration:4.93s"/>
+          <circle cx="77.1" cy="224.6" r="1.7" style="animation-delay:-3.51s;animation-duration:3.16s"/>
+          <circle class="star" cx="237" cy="83.3" r="2.6" style="animation-delay:-0.13s;animation-duration:3.89s"/>
+          <circle class="star" cx="302.6" cy="151.5" r="2.6" style="animation-delay:-1.75s;animation-duration:4.62s"/>
+        </g>
+      </svg>
+      <svg class="butterfly butterfly--corner" viewBox="0 0 400 400" aria-hidden="true"><use href="#bf-1"/></svg>
+      <svg class="butterfly butterfly--left" viewBox="0 0 400 400" aria-hidden="true"><use href="#bf-2"/></svg>
+      <svg class="butterfly butterfly--low" viewBox="0 0 400 400" aria-hidden="true"><use href="#bf-3"/></svg>
+      <svg class="butterfly butterfly--high" viewBox="0 0 400 400" aria-hidden="true"><use href="#bf-4"/></svg>
+
+      <div class="hero-inner">
+        <h1 class="hero-title">#<span class="hero-word">CrossPollination</span></h1>
+        <p class="hero-tagline">Unstoppable. Borderless. Butterflies.</p>
+        <p class="hero-lead">Exceptional artworks imbued with new life through The5thForce's generative algorithm.</p>
+        <p class="hero-date"><time datetime="2026-11-06">Friday, Nov 6</time> on Teia</p>
+        <div class="live-stats" id="live-stats" hidden>
+          <span class="live-stat"><strong id="stat-artists"></strong><span>artists</span></span>
+          <a class="live-stat" href="collectors.html"><strong id="stat-collectors"></strong><span>collectors</span></a>
+          <span class="live-stat"><strong id="stat-volume"></strong><span>volume</span></span>
+        </div>
+        <a class="hero-link" href="#works">See the First Butterflies</a>
+      </div>
+    </section>
+
+    <section class="about" aria-labelledby="about-title">
+      <svg class="butterfly butterfly--about" viewBox="0 0 400 400" aria-hidden="true"><use href="#bf-8"/></svg>
+      <h2 class="about-title" id="about-title">About the collection</h2>
+      <div class="about-body">
+        <p class="about-lead">The5thForce invited artists from across the globe to explore Metamorphosis, The5thForce's first collection, which built algorithmic transformations on The5thForce's own butterfly photography.</p>
+        <hr class="about-rule">
+        <p class="about-lead">Each CrossPollination piece becomes its full self through two pillars.</p>
+        <ol class="pillars">
+          <li><strong>A base image</strong> made by the collaborating artist, inspired by any dimension of Metamorphosis.</li>
+          <li><strong>A generative algorithm</strong>, customized for each piece, that gives the original work an entirely new dimension.</li>
+        </ol>
+        <h3 class="about-subtitle">Before November 6</h3>
+        <ul class="next-steps">
+          <li><a href="https://x.com/The5thForce0_0" target="_blank" rel="noopener">Follow The5thForce</a> for updates</li>
+          <li><a href="https://teia.art/tz/tz1LpGGTVx9yNZx2yJzT26gyKknuKogBUZ4k/collabs" target="_blank" rel="noopener">Follow every artist</a> in #CrossPollination</li>
+          <li>Start saving up your XTZ</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="works" id="works" aria-labelledby="works-title">
+      <svg class="butterfly butterfly--w1" viewBox="0 0 400 400" aria-hidden="true"><use href="#bf-7"/></svg>
+      <svg class="butterfly butterfly--w2" viewBox="0 0 400 400" aria-hidden="true"><use href="#bf-4"/></svg>
+      <svg class="butterfly butterfly--w3" viewBox="0 0 400 400" aria-hidden="true"><use href="#bf-6"/></svg>
+      <svg class="butterfly butterfly--w4" viewBox="0 0 400 400" aria-hidden="true"><use href="#bf-7"/></svg>
+      <svg class="butterfly butterfly--w5" viewBox="0 0 400 400" aria-hidden="true"><use href="#bf-2"/></svg>
+      <div class="works-header">
+        <div>
+          <h2 class="works-title" id="works-title">First Butterflies</h2>
+          <p id="info-bar" role="status">Loading works</p>
+        </div>
+        <a class="works-link" href="https://teia.art/tz/tz1LpGGTVx9yNZx2yJzT26gyKknuKogBUZ4k/collabs" target="_blank" rel="noopener">All collabs on Teia ↗</a>
+      </div>
+
+      <div id="gallery" class="gallery"></div>
+      <p id="empty-state" class="empty-state" hidden>The first butterflies land on November 6. Check back then.</p>
+
+      <div class="load-more-wrapper">
+        <button id="load-more" type="button" hidden>Show more works</button>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork" hidden>
+    <button class="close-btn" id="close-btn" type="button" aria-label="Close">&times;</button>
+    <button class="nav-arrow nav-prev" id="prev-btn" type="button" aria-label="Previous work">&#10094;</button>
+    <button class="nav-arrow nav-next" id="next-btn" type="button" aria-label="Next work">&#10095;</button>
+    <div class="lightbox-inner">
+      <div id="lightbox-media"></div>
+      <div class="lightbox-caption">
+        <strong id="lb-title"></strong>
+        <span id="lb-artist"></span>
+        <a id="lb-link" target="_blank" rel="noopener">View on Teia ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <svg class="butterfly butterfly--footer" viewBox="0 0 400 400" aria-hidden="true"><use href="#bf-5"/></svg>
+    <a href="https://teia.art" target="_blank" rel="noopener">Teia</a>
+    <a href="https://teia.art/tz/tz1LpGGTVx9yNZx2yJzT26gyKknuKogBUZ4k/collabs" target="_blank" rel="noopener">Collabs</a>
+  </footer>
+
+  <script src="gallery.js"></script>
+</body>
+</html>

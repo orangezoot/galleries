@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>#TeiaOnboarder: Mint Your First NFT on Teia, Bengaluru</title>
+  <meta name="description" content="A Teia onboarding workshop at the Bangalore Creative Circus, Saturday 28 November 2026, 1 to 6 PM: local artists learn to mint and list their digital art on Teia.">
+  <meta property="og:title" content="#TeiaOnboarder: Bengaluru, 28 Nov 2026">
+  <meta property="og:description" content="Connecting local artists with the international digital arts community. A workshop by MatNova at the Bangalore Creative Circus.">
+  <meta property="og:image" content="assets/poster.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne+Mono&family=Roboto:wght@700&family=Roboto+Condensed:wght@400;700&family=Roboto+Slab:wght@700&family=Oswald:wght@700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="gallery.css">
+  <!-- Torn-paper edges. url(#…) filters have to resolve against this document, so these two rules stay inline. -->
+  <style>
+    .paper::before { filter: url(#torn) drop-shadow(0 8px 12px rgba(40, 30, 10, 0.18)); }
+  </style>
+  <script src="vines.js" defer></script>
+</head>
+<body>
+
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="torn" x="-5%" y="-15%" width="110%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="4" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <header class="top-bar">
+    <span class="top-bar-brand">Teia Onboarder</span>
+    <nav class="top-bar-nav" aria-label="Quick links">
+      <a class="top-bar-link" href="#editions">Editions</a>
+      <a class="top-bar-link" href="#register">Register</a>
+      <a class="top-bar-link top-bar-link--open-call" href="https://forms.gle/Scqqd4FRPoQYZgCH8" target="_blank" rel="noopener">Open call</a>
+    </nav>
+  </header>
+
+  <main data-vines="page">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="paper paper--title" data-vines="hug">
+          <span class="sparkle sparkle--a" aria-hidden="true"></span>
+          <span class="sparkle sparkle--b" aria-hidden="true"></span>
+          <span class="sparkle sparkle--c" aria-hidden="true"></span>
+          <h1 class="hero-title">Teia Onboarder</h1>
+          <p class="hero-sub">A <a href="https://teia.art" target="_blank" rel="noopener">Teia.art</a> onboarding event in Bangalore, India</p>
+          <p class="hero-tagline">Connecting Local Artists<br><span>with</span><br>The International Digital Arts Community</p>
+        </div>
+        <p class="hero-lead">A hands-on workshop where local artists learn to mint and list their digital art as NFTs on the Teia marketplace. Hosted by <a href="https://x.com/mat__nova" target="_blank" rel="noopener">MatNova</a>.</p>
+        <ul class="labels">
+          <li class="label label--orange"><a href="#open-call">Open Call for Genesis Artwork</a></li>
+          <li class="label label--yellow">Dec 20th</li>
+          <li class="label label--yellow"><a class="tag-link" href="https://teia.art/tags/teiaonboarder" target="_blank" rel="noopener">#TeiaOnboarder</a></li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn--ghost" href="#curriculum">What you'll learn</a>
+        </div>
+      </div>
+
+      <figure class="hero-photo" data-vines="frame">
+        <img src="assets/wise-man.jpg" width="1536" height="2048" alt="The Wise Man at the venue: a giant white sculpted face with closed eyes and a long beard, set into a tree of driftwood branches and trailing money plant vines.">
+        <figcaption>The Wise Man, at the venue</figcaption>
+        <span class="sparkle sparkle--d" aria-hidden="true"></span>
+        <span class="sparkle sparkle--e" aria-hidden="true"></span>
+      </figure>
+    </section>
+
+    <section class="section section--editions" id="editions" aria-labelledby="editions-title">
+      <h2 class="section-title" id="editions-title">Editions</h2>
+      <ol class="editions">
+        <li class="edition paper edition--done">
+          <p class="edition-num">Edition 1</p>
+          <h3 class="edition-name">Bengaluru</h3>
+          <p class="edition-when">Sat, 28 Nov 2026 · Bangalore Creative Circus</p>
+          <p>Local artists minted and listed their first works on Teia.</p>
+          <span class="edition-stamp">Complete</span>
+        </li>
+        <li class="edition paper edition--next">
+          <p class="edition-num">Exhibition</p>
+          <h3 class="edition-name">Decentraland</h3>
+          <p class="edition-when">End of December 2026 · Parcel 10,68</p>
+          <p>Genesis works will be on display. Come share your stories of your start on Hic et Nunc and Teia.</p>
+          <a class="btn" href="https://decentraland.org/events?position=10%2C68" target="_blank" rel="noopener">See it on Decentraland ↗</a>
+        </li>
+        <li class="edition paper edition--soon">
+          <p class="edition-num">Edition 2</p>
+          <h3 class="edition-name">January 2027</h3>
+          <p class="edition-when">Date and venue to be announced</p>
+          <p>The next onboarding workshop. Follow <a href="https://x.com/mat__nova" target="_blank" rel="noopener">@mat__nova</a> for details.</p>
+          <span class="edition-stamp">Coming soon</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="curriculum" aria-labelledby="curriculum-title">
+      <h2 class="section-title" id="curriculum-title">What you'll learn</h2>
+      <ol class="stops">
+        <li class="paper" data-vines="hug">
+          <h3>Make a Tezos wallet and get funds</h3>
+          <p>Set up a wallet and apply for a starter 1.5 XTZ from the <a href="#fountain">Teia Fountain</a>.</p>
+        </li>
+        <li class="paper" data-vines="hug">
+          <h3>Protect your work</h3>
+          <p>The copyright protections you can put on your art.</p>
+        </li>
+        <li class="paper" data-vines="hug">
+          <h3>Mint and list</h3>
+          <p>Mint your art as an NFT and list (swap) it for sale.</p>
+        </li>
+        <li class="paper" data-vines="hug">
+          <h3>Collections and curations</h3>
+          <p>Group your work into collections and curate others'.</p>
+        </li>
+        <li class="paper" data-vines="hug">
+          <h3>Tax under Indian law</h3>
+          <p>Your tax obligations, and how to convert your earnings to rupees.</p>
+        </li>
+        <li class="paper" data-vines="hug">
+          <h3>Art across borders</h3>
+          <p>Join a conversation about art that crosses borders and boundaries.</p>
+        </li>
+      </ol>
+      <div class="notes">
+        <div class="paper paper--bring" data-vines="sprig">
+          <h3>Bring</h3>
+          <ul>
+            <li>A digital media file of your artwork</li>
+            <li>Creative spirit and readiness to learn</li>
+          </ul>
+          <p class="note">Accessible event. More details on Luma.</p>
+        </div>
+        <svg class="notes-arrow" viewBox="0 0 120 90" aria-hidden="true" focusable="false">
+          <path d="M36 6C82 14 62 50 60 82"/>
+          <path d="M47 69l13 14 12-15"/>
+        </svg>
+        <div class="paper paper--access">
+          <h3>Accessibility Access</h3>
+          <p>For attendees with Accessibility needs as related to transportation, please bring Disability documentation with you to be reimbursed for additional transportation costs to and from the event.</p>
+          <p class="label label--lilac">Removing Barriers To Access</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--venue" aria-labelledby="venue-title">
+      <h2 class="section-title" id="venue-title">The venue</h2>
+      <div class="venue-frame" data-vines="garland">
+        <img class="venue-photo" src="assets/venue.jpg" width="1920" height="1080" alt="Inside the Bangalore Creative Circus: a long hall under red and orange steel roof trusses, with a painted floor and a mezzanine counter.">
+        <div class="venue-copy">
+          <p class="label label--yellow label--big">Bangalore Creative Circus</p>
+          <p class="label label--yellow venue-where">Yeshwantpur Industrial Suburb, Bengaluru</p>
+          <div class="label label--lilac label--guest">
+            <p>Special guest: photographer Lekha Rathnam</p>
+            <p class="venue-note">One attendee will receive a portrait session on location.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--register" id="register" aria-labelledby="register-title">
+      <h2 class="section-title" id="register-title">Register</h2>
+      <p class="section-lead">In Bengaluru, or visiting on 28 November? Save your seat with <strong>one</strong> of these links, not both.</p>
+      <div class="tickets" data-vines="hug">
+        <a class="ticket" href="https://luma.com/ydpt66yh" target="_blank" rel="noopener">
+          <span class="ticket-label">Register on</span>
+          <span class="ticket-name">Luma ↗</span>
+          <span class="ticket-url">luma.com/ydpt66yh</span>
+        </a>
+        <span class="tickets-or">or</span>
+        <a class="ticket" href="https://offlyn.life/e/teia" target="_blank" rel="noopener">
+          <span class="ticket-label">Register on</span>
+          <span class="ticket-name">Offlyn ↗</span>
+          <span class="ticket-url">offlyn.life/e/teia</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section section--open-call" id="open-call" aria-labelledby="open-call-title">
+      <h2 class="section-title" id="open-call-title">Open call</h2>
+      <div class="actions actions--top">
+        <a class="btn" href="https://forms.gle/Scqqd4FRPoQYZgCH8" target="_blank" rel="noopener">Submit to the open call ↗</a>
+      </div>
+      <p class="section-lead paper paper--lead">Submit your <strong>Genesis mint</strong> (your first mint, from Hic et Nunc or Teia) for consideration for the <a href="https://decentraland.org/events?position=10%2C68" target="_blank" rel="noopener"><strong>Decentraland exhibition</strong></a> at the end of December, part of TeiaOnboarder in collaboration with Teia. Don't have one yet? You can apply for seed funding from the <a href="#fountain">Teia Fountain</a> to get started.</p>
+      <ul class="labels">
+        <li class="label label--orange">Deadline: Dec 20th, 12 PM ET</li>
+        <li class="label label--yellow">One artwork per artist</li>
+        <li class="label label--lilac">Decentraland · December</li>
+      </ul>
+      <div class="paper paper--rules">
+        <ul>
+          <li>Minted works of any edition size or file type, primary, secondary or unlisted.</li>
+          <li>For some file types you may be asked for a display version (e.g. mp4) so the work can be shown in Decentraland.</li>
+          <li>This is a public event, so NSFW and photosensitive work is limited for community and visitor safety. If your Genesis work is in one of these categories, contact the team and they may consider alternatives for your participation.</li>
+          <li>Works may be included in a PDF catalogue of the event, minted on Teia and sold for a small fee that goes to the Teia Treasury.</li>
+          <li>Use <a class="tag-link" href="https://teia.art/tags/teiaonboarder" target="_blank" rel="noopener">#TeiaOnboarder</a> to connect with new community members and post about the event. First time minting? Remember to mint and list, AKA #SwapOnTeia!</li>
+        </ul>
+        <p class="note">Submitting does not guarantee selection.</p>
+      </div>
+    </section>
+
+    <section class="section section--fountain" id="fountain" aria-labelledby="fountain-title" data-vines="drape" data-opart>
+      <div class="fountain-head">
+        <h2 class="section-title" id="fountain-title">Teia Fountain</h2>
+        <p class="fountain-sub">Funding for new artists</p>
+      </div>
+      <div class="fountain-copy">
+        <p>The Teia Fountain is a place for new artists to receive a drop of <strong>1.5 XTZ</strong> to begin their minting journey on Tezos to cover the fees of creating!</p>
+        <p><strong>To apply</strong>, fill out the Teia Fountain form at <a href="https://fountain.teia.art/" target="_blank" rel="noopener">https://fountain.teia.art/</a> and follow the instructions provided to be approved to receive funds. <strong>These funds are donated</strong> to the Teia Fountain directly and through fundraising events to give those with barriers to accessing XTZ the opportunity to create!</p>
+        <p>Donate here:</p>
+        <p class="address"><a href="https://tzkt.io/KT1EsvmkijLKPQmcJMbjDeKRXdwky1LWvwpG" target="_blank" rel="noopener" aria-label="KT1EsvmkijLKPQmcJMbjDeKRXdwky1LWvwpG, view the Fountain contract on TzKT"><span>KT1EsvmkijLKPQmcJMbjDeKRXdwky1LWvwpG</span><svg class="address-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></p>
+        <h3>Teia Fountain also has a Bounty Program!</h3>
+        <p>Those who onboard by providing <strong>1.5 XTZ</strong> for seed funding for new artists can be <strong>reimbursed</strong> by reporting to the Fountain channel in the Discord and providing <strong>transaction evidence</strong> of XTZ sent to new wallets along with the <strong>social media and Teia profile</strong> of the new artist who has joined us in our ecosystem!</p>
+        <a class="btn" href="https://fountain.teia.art" target="_blank" rel="noopener">Apply to the Fountain ↗</a>
+      </div>
+      <a class="fountain-poster" href="assets/fountain.jpg" target="_blank" rel="noopener" data-vines="corner">
+        <img src="assets/fountain.jpg" width="1920" height="1080" alt="Teia Fountain flyer: funding for new artists, a 1.5 XTZ drop to begin minting on Tezos, with the bounty program details.">
+      </a>
+    </section>
+
+    <section class="section section--remote" aria-labelledby="remote-title">
+      <h2 class="section-title" id="remote-title">Not in Bengaluru?</h2>
+      <p class="section-lead paper paper--lead">Never minted on Teia? Join in from anywhere, in the Tezos community and beyond. Mint your first work with <a class="tag-link" href="https://teia.art/tags/teiaonboarder" target="_blank" rel="noopener">#TeiaOnboarder</a>. A Space is coming (date and time to be announced) where you can talk about your art and your first steps on Teia with the community.</p>
+      <div class="actions">
+        <a class="btn" href="https://teia.art/mint" target="_blank" rel="noopener">Mint on Teia ↗</a>
+        <a class="btn btn--ghost" href="https://x.com/mat__nova" target="_blank" rel="noopener">Follow @mat__nova ↗</a>
+      </div>
+    </section>
+
+    <!-- Hidden until the first #TeiaOnboarder mints land. -->
+    <section class="section section--works" id="works" aria-labelledby="works-title" hidden>
+      <div class="works-header">
+        <h2 class="section-title" id="works-title">First mints</h2>
+        <p id="info-bar" role="status">Loading works</p>
+        <a class="btn works-apply" href="https://forms.gle/Scqqd4FRPoQYZgCH8" target="_blank" rel="noopener">Submit to the open call ↗</a>
+        <a class="works-link" href="https://teia.art/tags/teiaonboarder" target="_blank" rel="noopener">All #TeiaOnboarder on Teia ↗</a>
+      </div>
+      <div class="gallery-frame" data-vines="hug">
+        <div id="gallery" class="gallery"></div>
+      </div>
+      <p id="empty-state" class="empty-state" hidden>No works yet. Mint on Teia with <a class="tag-link" href="https://teia.art/tags/teiaonboarder" target="_blank" rel="noopener">#TeiaOnboarder</a> and yours will be the first here.</p>
+      <div class="load-more-wrapper">
+        <button id="load-more" class="btn" type="button" hidden>Show more works</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork" hidden>
+    <button class="close-btn" id="close-btn" type="button" aria-label="Close">&times;</button>
+    <button class="nav-arrow nav-prev" id="prev-btn" type="button" aria-label="Previous work">&#10094;</button>
+    <button class="nav-arrow nav-next" id="next-btn" type="button" aria-label="Next work">&#10095;</button>
+    <div class="lightbox-inner">
+      <div id="lightbox-media"></div>
+      <div class="lightbox-caption">
+        <strong id="lb-title"></strong>
+        <span id="lb-artist"></span>
+        <a id="lb-link" target="_blank" rel="noopener">View on Teia ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer" data-vines="garland">
+    <span>Hosted by <a href="https://x.com/mat__nova" target="_blank" rel="noopener">MatNova</a> with <a href="https://x.com/TeiaCommunity" target="_blank" rel="noopener">Teia</a></span>
+    <a href="assets/poster.jpg" target="_blank" rel="noopener">Event poster ↗</a>
+    <a href="https://teia.art" target="_blank" rel="noopener">teia.art ↗</a>
+    <a href="https://fountain.teia.art" target="_blank" rel="noopener">fountain.teia.art ↗</a>
+  </footer>
+
+  <script src="gallery.js"></script>
+</body>
+</html>

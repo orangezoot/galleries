@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photos · BYOB mx TEIA · Mexico City · June 25 2026</title>
+  <meta name="description" content="Event photos from BYOB mx TEIA — Bring Your Own Beamer. Mexico City, June 25 2026.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="gallery.css">
+  <style>
+    /* ── Photos page header ────────────────────────── */
+    .photos-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 28px 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .photos-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .photos-meta {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ── Photo grid ─────────────────────────────────── */
+    .photos-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .photo-item {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--surface);
+    }
+
+    .photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease, opacity 0.2s ease;
+    }
+
+    .photo-item:hover img {
+      transform: scale(1.04);
+      opacity: 0.8;
+    }
+
+    /* ── Lightbox ────────────────────────────────────── */
+    .photo-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.97);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 60px 80px;
+      overflow-y: auto;
+    }
+    .photo-lightbox.active { display: flex; }
+
+    .photo-lightbox-inner {
+      width: min(90vw, 960px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .photo-lightbox img {
+      max-width: 100%;
+      max-height: 80vh;
+      width: auto;
+      height: auto;
+      display: block;
+    }
+
+    .photo-lightbox-counter {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .photo-close {
+      position: fixed;
+      top: 18px; right: 22px;
+      font-size: 28px;
+      line-height: 1;
+      color: rgba(255,255,255,0.25);
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: color 0.15s;
+      z-index: 1001;
+      padding: 12px;
+    }
+    .photo-close:hover { color: #fff; }
+
+    .photo-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 24px;
+      color: rgba(255,255,255,0.2);
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 20px 14px;
+      min-height: 60px;
+      transition: color 0.15s;
+      user-select: none;
+      z-index: 1001;
+    }
+    .photo-nav:hover { color: #fff; }
+    .photo-prev { left: 4px; }
+    .photo-next { right: 4px; }
+
+    /* ── Responsive ──────────────────────────────────── */
+    @media (max-width: 900px) {
+      .photos-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .photos-header { padding: 20px 16px; }
+      .photos-grid { grid-template-columns: repeat(2, 1fr); }
+      .photo-lightbox { padding: 56px 0 20px; }
+      .photo-lightbox-inner { width: 100%; padding: 0 12px; }
+      .photo-lightbox img { max-height: 60vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Top bar ── -->
+  <div class="top-bar">
+    <span class="top-bar-left">BYOB &times; TEIA</span>
+    <nav class="top-bar-nav">
+      <a href="index.html" class="top-bar-nav-link">Exhibition</a>
+      <a href="photos.html" class="top-bar-nav-link active">Photos</a>
+    </nav>
+    <a class="top-bar-rsvp" href="index.html">Exhibition ↗</a>
+  </div>
+
+  <!-- ── Header ── -->
+  <div class="photos-header">
+    <span class="photos-title">Event Photos</span>
+    <span class="photos-meta">Mexico City &nbsp;&middot;&nbsp; June 25, 2026 &nbsp;&middot;&nbsp; 24 photos</span>
+  </div>
+
+  <!-- ── Grid ── -->
+  <div class="photos-grid" id="photos-grid"></div>
+
+  <!-- ── Lightbox ── -->
+  <div class="photo-lightbox" id="lightbox">
+    <button class="photo-close" id="lb-close">&times;</button>
+    <button class="photo-nav photo-prev" id="lb-prev">&#10094;</button>
+    <button class="photo-nav photo-next" id="lb-next">&#10095;</button>
+    <div class="photo-lightbox-inner">
+      <img id="lb-img" src="" alt="">
+      <span class="photo-lightbox-counter" id="lb-counter"></span>
+    </div>
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <a href="https://teia.art" target="_blank" rel="noopener">Teia</a>
+    &nbsp;&middot;&nbsp;
+    <a href="https://lu.ma/bui0vhc0" target="_blank" rel="noopener">BYOB mx TEIA</a>
+  </footer>
+
+  <script>
+    const TOTAL = 24;
+    const PHOTOS = Array.from({ length: TOTAL }, (_, i) =>
+      `photos/photo_${String(i + 1).padStart(2, '0')}.webp`
+    );
+
+    let current = 0;
+
+    // ── Build grid ──────────────────────────────────
+    const grid = document.getElementById('photos-grid');
+    PHOTOS.forEach((src, idx) => {
+      const item = document.createElement('div');
+      item.className = 'photo-item';
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = `Event photo ${idx + 1}`;
+      img.loading = 'lazy';
+      item.appendChild(img);
+      item.addEventListener('click', () => open(idx));
+      grid.appendChild(item);
+    });
+
+    // ── Lightbox ────────────────────────────────────
+    const lb      = document.getElementById('lightbox');
+    const lbImg   = document.getElementById('lb-img');
+    const lbCount = document.getElementById('lb-counter');
+
+    function open(idx) {
+      current = idx;
+      lbImg.src = PHOTOS[current];
+      lbImg.alt = `Event photo ${current + 1}`;
+      lbCount.textContent = `${current + 1} / ${TOTAL}`;
+      lb.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function close() {
+      lb.classList.remove('active');
+      document.body.style.overflow = '';
+      lbImg.src = '';
+    }
+
+    function navigate(dir) {
+      current = (current + dir + TOTAL) % TOTAL;
+      lbImg.src = PHOTOS[current];
+      lbImg.alt = `Event photo ${current + 1}`;
+      lbCount.textContent = `${current + 1} / ${TOTAL}`;
+    }
+
+    document.getElementById('lb-close').addEventListener('click', close);
+    document.getElementById('lb-prev').addEventListener('click', e => { e.stopPropagation(); navigate(-1); });
+    document.getElementById('lb-next').addEventListener('click', e => { e.stopPropagation(); navigate(1); });
+    lb.addEventListener('click', e => { if (e.target === lb) close(); });
+
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('active')) return;
+      if (e.key === 'ArrowLeft')  navigate(-1);
+      if (e.key === 'ArrowRight') navigate(1);
+      if (e.key === 'Escape')     close();
+    });
+
+    let touchX = 0;
+    lb.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) navigate(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  </script>
+</body>
+</html>

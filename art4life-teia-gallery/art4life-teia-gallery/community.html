@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Vote · Art for Life · #Art4LifeTez · Teia</title>
+  <meta name="description" content="Art for Life — a blood donation awareness initiative on Teia Community. Artists around the world mint works under #Art4LifeTez to raise awareness for World Blood Donor Day.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body data-gallery-mode="community">
+
+  <nav>
+    <a href="index.html" class="nav-brand">Art for Life &times; Teia</a>
+    <div class="nav-links">
+      <a href="index.html">Curated/Juried</a>
+      <a href="community.html" class="active">Community Vote</a>
+      <a href="opencall.html">Open Call</a>
+      <a href="https://teia.art" target="_blank" rel="noopener" class="nav-cta">Collect on teia.art ↗</a>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <div class="hero-left">
+      <img class="hero-logo" src="logo.jpeg" alt="Art for Life — Together, we make it matter">
+    </div>
+    <div class="hero-right">
+      <p class="hero-tagline">Blood Connects Us All</p>
+      <p class="hero-desc">One donation can help save multiple lives. <em>Art for Life</em> is a blood donation awareness initiative organised by <a href="https://x.com/paraxenod" target="_blank" rel="noopener">@paraxenod</a> &amp; <a href="https://x.com/cinziagabrielPH" target="_blank" rel="noopener">@cinziagabrielPH</a> on Teia Community. Open call: June 14 – July 13, 2026.</p>
+      <div class="hero-facts">
+        <div class="hero-fact">
+          <span class="hero-fact-text">Cancer treatment</span>
+        </div>
+        <div class="hero-fact">
+          <span class="hero-fact-text">Surgeries</span>
+        </div>
+        <div class="hero-fact">
+          <span class="hero-fact-text">Childbirth emergencies</span>
+        </div>
+        <div class="hero-fact">
+          <span class="hero-fact-text">Trauma &amp; accidents</span>
+        </div>
+      </div>
+      <p class="hero-blood-note">Blood cannot be made. No factory. No laboratory. No substitute. Only human generosity.</p>
+      <p class="hero-cta-text">Give Blood. Give Hope.</p>
+    </div>
+  </section>
+
+  <!-- ── How to participate ── -->
+  <section class="info-section">
+
+    <div class="info-block">
+      <h2 class="info-block-title">The Initiative</h2>
+      <p class="info-block-lead">Artists on <a href="https://teia.art" target="_blank" rel="noopener">teia.art</a> are invited to mint works raising awareness for blood donation. Theme, price, and number of editions are entirely up to the artist.</p>
+      <ul class="info-list">
+        <li>
+          <span class="info-list-label">Tag</span>
+          <span class="info-list-val"><strong>#Art4LifeTez</strong> — required for the work to appear in this gallery</span>
+        </li>
+        <li>
+          <span class="info-list-label">Open call</span>
+          <span class="info-list-val">June 14 – July 13, 2026 — launches on World Blood Donor Day</span>
+        </li>
+        <li>
+          <span class="info-list-label">Licence</span>
+          <span class="info-list-val">CC BY-NC 4.0 or CC BY-NC-SA 4.0 required</span>
+        </li>
+        <li>
+          <span class="info-list-label">Content</span>
+          <span class="info-list-val">No photosensitive or NSFW content. High-resolution artwork required.</span>
+        </li>
+        <li>
+          <span class="info-list-label">Organised by</span>
+          <span class="info-list-val"><a href="https://x.com/paraxenod" target="_blank" rel="noopener">@paraxenod</a> &amp; <a href="https://x.com/cinziagabrielPH" target="_blank" rel="noopener">@cinziagabrielPH</a></span>
+        </li>
+        <li>
+          <span class="info-list-label">Sponsored by</span>
+          <span class="info-list-val">Teia Representative <a href="https://x.com/spike_0124" target="_blank" rel="noopener">@spike_0124</a></span>
+        </li>
+        <li>
+          <span class="info-list-label">Platform</span>
+          <span class="info-list-val"><a href="https://teia.art" target="_blank" rel="noopener">teia.art</a> — Tezos</span>
+        </li>
+        <li id="stat-artists" style="display:none">
+          <span class="info-list-label">Artists</span>
+          <span class="info-list-val" id="stat-artists-val">—</span>
+        </li>
+        <li id="stat-collectors" style="display:none">
+          <span class="info-list-label">Collectors</span>
+          <span class="info-list-val" id="stat-collectors-val">—</span>
+        </li>
+        <li id="stat-volume" style="display:none">
+          <span class="info-list-label">Volume</span>
+          <span class="info-list-val" id="stat-volume-val">—</span>
+        </li>
+      </ul>
+      <a class="info-submit-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfmUGKvUurl1ji1WIEXO-WVv-wwVUcKp4troJWh4DJYUDWpew/viewform" target="_blank" rel="noopener">Submit your work ↗</a>
+    </div>
+
+    <div class="info-block info-block--right">
+      <h2 class="info-block-title">Why It Matters</h2>
+      <p class="info-block-lead">Every day, patients depend on donated blood. It cannot be manufactured — only given by people who choose to help.</p>
+      <ul class="info-list">
+        <li>
+          <span class="info-list-label">1 donation</span>
+          <span class="info-list-val">Can save up to three lives by separating blood into red cells, platelets, and plasma.</span>
+        </li>
+        <li>
+          <span class="info-list-label">Every 2 sec</span>
+          <span class="info-list-val">Someone in the world needs a blood transfusion.</span>
+        </li>
+        <li>
+          <span class="info-list-label">Supply</span>
+          <span class="info-list-val">Blood has a limited shelf life — hospitals depend on a constant flow of voluntary donors.</span>
+        </li>
+        <li>
+          <span class="info-list-label">Donate</span>
+          <span class="info-list-val">Find your nearest donation centre at <a href="https://www.who.int/campaigns/world-blood-donor-day" target="_blank" rel="noopener">who.int</a>.</span>
+        </li>
+      </ul>
+    </div>
+
+  </section>
+
+  <!-- ── Awards ── -->
+  <section class="awards-section">
+    <div class="awards-intro">
+      <h2 class="awards-title">Awards</h2>
+      <p class="awards-total">1900 XTZ &middot; 12 recipients</p>
+    </div>
+    <div class="awards-tiers">
+      <div class="award-tier">
+        <div class="award-amounts">500 / 300 / 200 <span class="award-unit">XTZ</span></div>
+        <div class="award-label">Top 3 Curated/Juried</div>
+      </div>
+      <div class="awards-divider"></div>
+      <div class="award-tier">
+        <div class="award-amounts">9 &times; 100 <span class="award-unit">XTZ</span></div>
+        <div class="award-label">Community Voted</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Gallery controls ── -->
+  <div class="gallery-controls">
+    <div id="info-bar">Loading&hellip;</div>
+    <div class="controls-right">
+<div class="sort-control">
+        <label for="sort-select">Sort</label>
+        <select id="sort-select">
+          <option value="running_order">Order</option>
+          <option value="minted_at">Recent</option>
+          <option value="sales_count">Sales</option>
+          <option value="sales_volume">Volume</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Gallery ── -->
+  <div id="gallery" class="gallery"></div>
+  <div id="empty-state" class="empty-state" style="display:none">
+    <p class="empty-title">No works yet</p>
+    <p class="empty-sub">Community-voted works will appear here after the vote is complete. Meanwhile, browse the <a href="opencall.html">open call submissions</a>.</p>
+  </div>
+
+  <div class="load-more-wrapper">
+    <button id="load-more" style="display:none">Load more</button>
+  </div>
+
+  <!-- ── Lightbox ── -->
+  <div class="lightbox" id="lightbox">
+    <button class="close-btn" id="close-btn">&times;</button>
+    <button class="nav-arrow nav-prev" id="prev-btn">&#10094;</button>
+    <button class="nav-arrow nav-next" id="next-btn">&#10095;</button>
+    <div class="lightbox-inner">
+      <div id="lightbox-media"></div>
+      <div id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <span class="footer-tagline">Give Blood. Give Hope.</span>
+    <span class="footer-sep">&nbsp;&middot;&nbsp;</span>
+    <a href="https://teia.art" target="_blank" rel="noopener">Teia Community</a>
+    <span class="footer-sep">&nbsp;&middot;&nbsp;</span>
+    Powered by <a href="https://teztok.com" target="_blank" rel="noopener">TezTok</a>
+  </footer>
+
+  <script src="gallery.js"></script>
+</body>
+</html>

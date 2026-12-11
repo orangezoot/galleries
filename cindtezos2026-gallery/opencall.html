@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Call · CINDTezos 2026 · Teia</title>
+  <meta name="description" content="All works tagged #CINDTezos2026 on teia.art — the open submission gallery for the Third Annual CINDTezos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body data-gallery-mode="opencall">
+
+  <div class="rainbow-bar"></div>
+  <div class="page-wrap">
+
+  <nav>
+    <div class="nav-links">
+      <a href="juried.html">Juried</a>
+      <a href="index.html">Curated</a>
+      <a href="opencall.html" class="active">Open Call</a>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <p class="eyebrow">Third Annual · #CINDTezos2026</p>
+    <h1 class="page-header-title">Open Call</h1>
+    <p class="page-header-desc">All works tagged <strong>#CINDTezos2026</strong> on <a href="https://teia.art" target="_blank" rel="noopener">teia.art</a>. Submit by July 14, 2026 — <a href="https://forms.gle/2wkmLV5Q38RGtYDd6" target="_blank" rel="noopener">fill out the form</a> to be considered.</p>
+    <div class="live-stats">
+      <span id="stat-artists" class="live-stat" style="display:none">
+        <strong id="stat-artists-val"></strong>
+        <span>artists</span>
+      </span>
+      <span id="stat-collectors" class="live-stat" style="display:none">
+        <strong id="stat-collectors-val"></strong>
+        <span>collectors</span>
+      </span>
+      <span id="stat-volume" class="live-stat" style="display:none">
+        <strong id="stat-volume-val"></strong>
+        <span>volume</span>
+      </span>
+    </div>
+  </section>
+
+  <!-- ── Gallery controls ── -->
+  <div class="gallery-controls">
+    <div id="info-bar">Loading&hellip;</div>
+    <div class="controls-right">
+      <div class="sort-control">
+        <label for="sort-select">Sort</label>
+        <select id="sort-select">
+          <option value="minted_at">Recent</option>
+          <option value="sales_count">Sales</option>
+          <option value="sales_volume">Volume</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Gallery ── -->
+  <div id="gallery" class="gallery"></div>
+  <div id="empty-state" class="empty-state" style="display:none">
+    <p class="empty-title">No works yet</p>
+    <p class="empty-sub">Be the first — mint on <a href="https://teia.art" target="_blank" rel="noopener">teia.art</a> and tag it <strong>#CINDTezos2026</strong>.</p>
+  </div>
+
+  <div class="load-more-wrapper">
+    <button id="load-more" style="display:none">Load more</button>
+  </div>
+
+  <!-- ── Lightbox ── -->
+  <div class="lightbox" id="lightbox">
+    <button class="close-btn" id="close-btn">&times;</button>
+    <button class="nav-arrow nav-prev" id="prev-btn">&#10094;</button>
+    <button class="nav-arrow nav-next" id="next-btn">&#10095;</button>
+    <div class="lightbox-inner">
+      <div id="lightbox-media"></div>
+      <div id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <span class="footer-brand">#CINDTezos2026</span>
+    <span class="footer-sep">&nbsp;&middot;&nbsp;</span>
+    <a href="https://teia.art" target="_blank" rel="noopener">Teia Community</a>
+    <span class="footer-sep">&nbsp;&middot;&nbsp;</span>
+    Powered by <a href="https://teztok.com" target="_blank" rel="noopener">TezTok</a>
+  </footer>
+
+  <script src="gallery.js"></script>
+  </div><!-- /.page-wrap -->
+</body>
+</html>

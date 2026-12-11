@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unique Ingredients | Teia</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html">Curated</a>
+  <a href="gallery2.html">Open Call</a>
+  <a href="gallery3.html" class="active">Salon</a>  
+</nav>
+
+<header>
+  <h1>Unique Ingredients</h1>
+  <img src="teia_logo.webp" alt="Teia Logo">
+</header>
+
+<!-- Centered wrapper to align main text and gallery -->
+<div class="content-wrapper">
+  <div class="main">
+
+    <div class="details">
+      <p><strong>Exhibition:</strong> SCHLACHTER 151 Gallery Berlin (Physical / Digital)</p>
+      <p><strong>Online nft:</strong> uniqueingredients.teia.art</p>	
+      <p><strong>Online gallery:</strong> unique-ingredients-berlin.teia.art</p>		
+      <div><strong>Thanks to</strong> <br>Trilitech, Anika Meier, Unknown Collector <br><br></div>
+      <div class="links">
+        <strong>Links:</strong>
+        <a href="https://teia.art" target="_blank">Website</a>
+        <a href="https://instagram.com/teia.art" target="_blank">Instagram</a>
+        <a href="https://twitter.com/teiacommunity" target="_blank">Twitter</a>
+      </div>
+    </div>
+
+    <div class="essay-container"></div>
+    <div class="essay-text">
+      <p>Teia contributes a two pronged curation to the Art on Tezos: Berlin show, using the large kitchen space as a community gallery.</p>
+      <p>Firstly our curation team put forward a list of proposed artists who will present work on the walls, as AR (in-situ VR) and a large screen.</p>
+      <p>Secondly we instigated an open call for work that would cover the tiles.</p>
+      <p>Artists minted and listed works on teia.art. Curators selected 31 works to show at Berlin. The Salon link shows those that were accepted but didn't quite make the selection.</p>
+    </div> 
+    <div class="curators">
+      <p><strong>Curators:</strong></p>
+      <ul>
+        <li>Malicious Sheep</li>
+        <li>Stu Sontier</li>
+        <li>Den Scalemodal</li>
+        <li>S.c.o.t.t.</li>
+        <li>Lidice Silveira</li>
+        <li>Ruralidyll</li>
+        <li>AliaK</li>
+        <li>Merchant Coppola</li>
+      </ul>
+    </div>
+    </div>
+  </div>
+
+<div class="gallery" id="gallery"></div>
+
+<!-- Single popup -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-content">
+    <span class="close-btn" id="closeBtn">×</span>
+    <span class="nav-arrow nav-prev" id="prevBtn">❮</span>
+    <span class="nav-arrow nav-next" id="nextBtn">❯</span>
+    <a id="lightboxLink" href="#" target="_blank"></a>
+    <div class="caption" id="caption"></div>
+  </div>
+</div>
+<p></p>
+<script src="gallery_final.js"></script>
+</body>
+</html>

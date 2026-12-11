@@ -1,0 +1,371 @@
+/* THE WALL: X-Mas Clash. Colours are lifted from the event poster: a night
+   city, brick orange, and the two spray colours the artists fight in. */
+
+:root {
+  --night: #15103c;
+  --night-deep: #0c0926;
+  --brick: #f26a1b;
+  --brick-dark: #a83c0c;
+  --red: #e3202b;
+  --green: #2fd32b;
+  --yellow: #ffe030;
+  --snow: #f6f4ff;
+  --px: 6px; /* one "pixel" of the page's grid */
+  --gutter: clamp(20px, 5vw, 64px);
+  --display: 'Silkscreen', ui-monospace, monospace;
+  /* Pixel face with real lowercase for all running text. Silkscreen (the
+     display face) is capitals only. VT323 has one weight and runs small for
+     its point size, so body sizes here are larger than they look. */
+  --body: 'VT323', ui-monospace, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+body {
+  background: var(--night);
+  color: var(--snow);
+  font-family: var(--body);
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+.visually-hidden {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* ---- the painted wall behind everything ---- */
+
+/* Fixed to the screen and kept dim, so the page scrolls over it and the
+   text always wins. */
+.wall-bg {
+  height: 100%;
+  inset: 0;
+  opacity: 0.34;
+  pointer-events: none;
+  position: fixed;
+  width: 100%;
+  z-index: 0;
+}
+
+.top-bar, main, .footer { position: relative; z-index: 1; }
+
+/* ---- top bar ---- */
+
+.top-bar {
+  align-items: center;
+  background: var(--night-deep);
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  padding: 12px var(--gutter);
+}
+
+.top-bar-brand {
+  color: var(--brick);
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.top-bar-link { font-size: 21px; }
+.top-bar-link:hover { color: var(--yellow); }
+
+a.top-bar-brand { text-decoration: none; }
+a.top-bar-brand:hover { color: var(--yellow); }
+
+/* ---- hero ---- */
+
+.hero {
+  align-items: center;
+  display: grid;
+  gap: clamp(32px, 5vw, 72px);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  overflow: hidden;
+  padding: clamp(40px, 7vw, 96px) var(--gutter);
+  position: relative;
+}
+
+
+.hero-where {
+  color: var(--brick);
+  font-family: var(--display);
+  font-size: clamp(16px, 1.9vw, 24px);
+  font-weight: 700;
+}
+
+/* The two words are the two sides, in the two spray colours. A hard offset
+   shadow keeps the pixel face readable, as on the poster's lettering. */
+.hero-title {
+  font-family: var(--display);
+  font-size: clamp(52px, 9.4vw, 148px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  margin: 8px 0 28px;
+  text-shadow: var(--px) var(--px) 0 var(--night-deep);
+  text-transform: uppercase;
+}
+
+.hero-title span { display: block; }
+.hero-title-red { color: var(--red); }
+.hero-title-green { color: var(--green); }
+
+.hero-lead {
+  font-size: clamp(25px, 2.5vw, 34px);
+  line-height: 1.15;
+  max-width: 26em;
+}
+
+.hero-when {
+  background: var(--yellow);
+  color: var(--night-deep);
+  display: inline-block;
+  font-family: var(--display);
+  font-size: clamp(15px, 1.6vw, 20px);
+  font-weight: 700;
+  margin-top: 28px;
+  padding: 8px 16px;
+}
+
+/* The way to the wall itself: a brick you can press. */
+.hero-actions { margin-top: 20px; }
+
+.btn {
+  background: var(--brick);
+  box-shadow:
+    inset var(--px) var(--px) 0 rgba(255, 255, 255, 0.22),
+    inset calc(var(--px) * -1) calc(var(--px) * -1) 0 var(--brick-dark),
+    var(--px) var(--px) 0 var(--night-deep);
+  color: var(--night-deep);
+  display: inline-block;
+  font-family: var(--display);
+  font-size: clamp(16px, 1.8vw, 22px);
+  font-weight: 700;
+  padding: 16px 26px;
+  text-decoration: none;
+}
+
+.btn:hover { background: var(--yellow); }
+
+.hero-poster {
+  border: var(--px) solid var(--snow);
+  box-shadow: calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--night-deep);
+  display: block;
+  height: auto;
+  justify-self: center;
+  max-width: min(100%, 460px);
+  width: 100%;
+}
+
+/* ---- the clash: two protected spaces on a dark pixel wall ---- */
+
+.clash {
+  background-color: rgba(12, 9, 38, 0.86);
+  background-image:
+    linear-gradient(rgba(246, 244, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(246, 244, 255, 0.07) 1px, transparent 1px);
+  background-size: calc(var(--px) * 4) calc(var(--px) * 4);
+  padding: clamp(48px, 7vw, 96px) var(--gutter);
+  text-align: center;
+}
+
+.plots {
+  align-items: center;
+  display: grid;
+  gap: clamp(12px, 3vw, 40px);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  margin-inline: auto;
+  max-width: 980px;
+}
+
+/* A protected space: solid colour inside a dashed white boundary, the way
+   the poster frames each artist's plot. */
+.plot {
+  align-content: center;
+  aspect-ratio: 1;
+  background: var(--plot);
+  color: var(--snow);
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  outline: var(--px) dashed var(--snow);
+  outline-offset: calc(var(--px) * -3);
+  padding: calc(var(--px) * 5);
+}
+
+.plot--red { --plot: var(--red); }
+.plot--green { --plot: #1fae1c; }
+
+.crown { fill: currentColor; margin-bottom: 8px; width: clamp(44px, 9vw, 96px); }
+
+.plot-name {
+  font-family: var(--display);
+  font-size: clamp(22px, 3.6vw, 44px);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.plot-note { font-size: clamp(19px, 2.2vw, 26px); }
+
+.versus {
+  color: var(--yellow);
+  font-family: var(--display);
+  font-size: clamp(32px, 7vw, 88px);
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: calc(var(--px) * 0.67) calc(var(--px) * 0.67) 0 var(--night-deep);
+}
+
+.clash-line {
+  font-family: var(--display);
+  font-size: clamp(18px, 2.4vw, 30px);
+  font-weight: 400;
+  margin-top: clamp(32px, 5vw, 56px);
+}
+
+/* ---- sections ---- */
+
+.section { padding: clamp(56px, 8vw, 112px) var(--gutter); }
+.section > * { margin-inline: auto; max-width: 980px; }
+.section--night { background: rgba(12, 9, 38, 0.9); }
+
+.section-title {
+  font-family: var(--display);
+  font-size: clamp(28px, 4.2vw, 52px);
+  font-weight: 700;
+  line-height: 1.05;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+/* ---- the setup, as bricks ---- */
+
+.bricks {
+  display: grid;
+  gap: var(--px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+}
+
+.brick {
+  background: var(--brick);
+  /* Lit top-left edge, shadowed bottom-right, like a moulded brick. */
+  box-shadow:
+    inset var(--px) var(--px) 0 rgba(255, 255, 255, 0.22),
+    inset calc(var(--px) * -1) calc(var(--px) * -1) 0 var(--brick-dark);
+  color: var(--night-deep);
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: 1.05;
+  padding: clamp(20px, 3vw, 36px);
+}
+
+.brick strong {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--display);
+  font-size: clamp(56px, 8vw, 104px);
+  font-weight: 700;
+  line-height: 0.9;
+}
+
+@media (min-width: 700px) {
+  /* Running bond: five half-bricks wide. Each row is two bricks and a
+     half-brick, the half at opposite ends so the joints never line up. */
+  .bricks { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .brick { grid-column: span 2; }
+  .brick--half { grid-column: span 1; }
+}
+
+/* Blank half-bricks only make sense in the staggered layout. */
+@media (max-width: 699px) {
+  .brick--half { display: none; }
+}
+
+/* ---- how the month goes: a real sequence, so it is numbered ---- */
+
+.steps {
+  counter-reset: step;
+  display: grid;
+  gap: clamp(24px, 4vw, 48px);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  list-style: none;
+  padding: 0;
+}
+
+.steps li { border-top: var(--px) solid var(--brick); counter-increment: step; padding-top: 20px; }
+
+.steps li::before {
+  color: var(--brick);
+  content: counter(step);
+  display: block;
+  font-family: var(--display);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.steps h3 {
+  font-family: var(--display);
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 700;
+  margin: 8px 0 10px;
+}
+
+.steps p { color: rgba(246, 244, 255, 0.9); font-size: 25px; max-width: 30em; }
+
+/* A condition, not more description: set apart in the warning yellow. */
+.steps .step-note {
+  border-left: var(--px) solid var(--yellow);
+  color: var(--yellow);
+  margin-top: 14px;
+  padding-left: 12px;
+}
+
+/* ---- closing ---- */
+
+.closing { padding: clamp(64px, 10vw, 140px) var(--gutter); text-align: center; }
+
+.closing-line {
+  font-family: var(--display);
+  font-size: clamp(24px, 4.2vw, 58px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.footer {
+  background: var(--night-deep);
+  font-size: 21px;
+  padding: 24px var(--gutter);
+  text-align: center;
+}
+
+.footer a:hover { color: var(--yellow); }
+
+/* ---- small screens ---- */
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-poster { max-width: 360px; }
+}
+
+/* Side by side the spaces get too small for their labels: stack them. */
+@media (max-width: 620px) {
+  .plots { grid-template-columns: minmax(0, 300px); justify-content: center; }
+}
+
+/* Text that sits straight on the painted wall gets a dark halo, so a
+   sprite passing behind it never costs legibility. */
+.hero-where, .hero-lead, .section-title, .closing-line {
+  text-shadow: 0 0 6px var(--night), 0 0 14px var(--night), 2px 2px 0 var(--night-deep);
+}

@@ -1,0 +1,228 @@
+/* tv.css — #PostAmericana: Circus Maximus. The cabinet is one inline SVG
+   (viewBox 1000 x 890, built by tv.js); the picture, its effects and the
+   channel button are HTML layers placed over it in percentages of the same
+   box, so they line up at every size. 1em inside the set = 1% of its width. */
+
+[data-tv] {
+  container-type: inline-size;
+  position: relative;
+}
+
+/* Before tv.js mounts, reserve the set's height. */
+[data-tv]:not(.tv) { aspect-ratio: 1000 / 890; }
+
+.tv-set {
+  --tv-phosphor: #7dff6a;
+  aspect-ratio: 1000 / 890;
+  font-size: 1cqw;
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tv-svg { display: block; height: 100%; width: 100%; }
+
+.tv-svg text {
+  fill: #f3e8d4;
+  font: 500 9px 'Roboto', system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+}
+
+.tv-svg .tv-vhf-num { fill: #e8e4dc; font-size: 14px; font-weight: 700; }
+.tv-svg .tv-tuner-label { fill: #2a2420; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; }
+.tv-svg .tv-plate-text { fill: #dcdcd6; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; }
+.tv-svg .tv-name-text { fill: #dcdcd6; font: 700 18px Georgia, 'Times New Roman', serif; letter-spacing: 0.18em; }
+
+/* VHF knob group rotates per channel change; --angle is set by tv.js. */
+.tv-knob {
+  transform: rotate(var(--angle, 0deg));
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+/* Pilot lamp, lit once the set is switched on. */
+.tv-lamp { fill: #6b5a1c; transition: fill 0.4s; }
+.tv.is-on .tv-lamp { fill: #f6d33c; filter: drop-shadow(0 0 5px #f6d33c); }
+
+.tv-set:has(.tv-dial:hover) .tv-knob { filter: brightness(1.15); }
+.tv-set:has(.tv-dial:active) .tv-knob { transform: rotate(var(--angle, 0deg)) scale(0.96); }
+
+/* Invisible hit area over the drawn VHF dial: a real button. */
+.tv-dial {
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  height: 13.03%;
+  left: 72.6%;
+  padding: 0;
+  position: absolute;
+  top: 28.31%;
+  width: 11.6%;
+}
+
+/* Screen: placed over the SVG tube rect (x86 y246 w566 h465 rx70) and
+   clipped with clip-path so no transformed or filtered layer can escape. */
+
+.tv-screen {
+  background: #0e0c0a;
+  border-radius: 12.4% / 15%;
+  clip-path: inset(0 round 12.4% / 15%);
+  cursor: pointer;
+  height: 52.25%;
+  isolation: isolate;
+  left: 8.6%;
+  overflow: hidden;
+  position: absolute;
+  top: 27.64%;
+  width: 56.6%;
+}
+
+.tv-screen > *,
+.tv-tube > * { inset: 0; position: absolute; }
+
+/* The tube: the WebGL canvas (.tv-gl) or the plain picture behind the SVG
+   lens filter tv.js builds (--crt), then the blanking bar and snow. Fills
+   the screen opening exactly, with the same rounded corners. */
+.tv-tube {
+  border-radius: 12.4% / 15%;
+  clip-path: inset(0 round 12.4% / 15%);
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.tv-picture { filter: var(--crt, none); z-index: 1; }
+.tv-tube.is-flat .tv-picture { filter: none; }
+
+.tv-gl { display: none; height: 100%; width: 100%; z-index: 1; }
+.tv-tube.is-gl .tv-gl { display: block; }
+.tv-tube.is-gl .tv-picture { visibility: hidden; }
+
+.tv-picture > img,
+.tv-picture > video,
+.tv-swatch {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* Rolling blanking bar: a dark band with a bright trailing edge. */
+.tv-blank {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.75) 70%, rgba(255, 255, 255, 0.55) 92%, transparent);
+  bottom: auto;
+  height: 22%;
+  opacity: 0;
+  top: -24%;
+  z-index: 2;
+}
+
+.tv-static {
+  height: 100%;
+  image-rendering: pixelated;
+  opacity: 0;
+  transition: opacity 0.18s;
+  width: 100%;
+  z-index: 3;
+}
+
+.tv-flash { background: #fff; opacity: 0; z-index: 4; }
+
+/* Power-on for the non-WebGL path: dark glass, then a white line that grows
+   into a flash and fades to reveal the snow. Duration matches POWER_MS. */
+.tv-poweron { background: #000; pointer-events: none; z-index: 4; }
+
+.tv-poweron::after {
+  background: #fff;
+  box-shadow: 0 0 2em 0.5em rgba(255, 255, 255, 0.8);
+  content: '';
+  inset: 0;
+  position: absolute;
+  transform: scale(0.02, 0.004);
+}
+
+.tv.is-poweron .tv-poweron { animation: tv-poweron 1.4s linear forwards; }
+.tv.is-poweron .tv-poweron::after { animation: tv-beam 1.4s ease-in-out forwards; }
+.tv.is-powered .tv-poweron,
+.tv-tube.is-gl ~ .tv-poweron { display: none; }
+
+.tv.is-nosignal .tv-static { opacity: 1; transition: none; }
+
+@keyframes tv-beam {
+  0% { transform: scale(0.02, 0.004); }
+  22% { transform: scale(1, 0.006); }
+  62% { transform: scale(1, 1.06); }
+  72%, 100% { transform: scale(1, 1); }
+}
+
+@keyframes tv-poweron {
+  0%, 68% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Glass, undistorted: highlight, aperture-grille stripes, scanlines, and
+   darkened corners. */
+.tv-glass {
+  background:
+    radial-gradient(ellipse at 30% 14%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.05) 32%, transparent 55%),
+    repeating-linear-gradient(to right, rgba(255, 70, 70, 0.07) 0 1px, rgba(70, 255, 70, 0.07) 1px 2px, rgba(70, 70, 255, 0.07) 2px 3px),
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.4) 82%, rgba(0, 0, 0, 0.85) 100%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* On-screen channel number, in phosphor green with a touch of colour fringe. */
+.tv-osd {
+  color: var(--tv-phosphor);
+  font: 700 clamp(10px, 4.2em, 26px)/1 'Silkscreen', monospace;
+  inset: 8% 9% auto auto;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  text-shadow: 0 0 0.4em rgba(125, 255, 106, 0.8), 2px 0 0 rgba(255, 0, 0, 0.45), -2px 0 0 rgba(0, 255, 255, 0.45);
+  transition: opacity 0.4s;
+  z-index: 6;
+}
+
+.tv-osd.is-on { opacity: 1; transition: none; }
+
+/* Channel change: snow, roll, tear, flash, settle. Classes are set by tv.js. */
+
+.tv.is-changing .tv-static { opacity: 1; transition: none; }
+.tv.is-changing .tv-picture { animation: tv-roll 0.45s ease-in-out; }
+.tv.is-changing .tv-blank { animation: tv-blank 0.45s linear; opacity: 1; }
+.tv.is-settling .tv-picture { animation: tv-settle 0.35s ease-out; }
+.tv.is-settling .tv-flash { animation: tv-flash 0.35s ease-out; }
+
+@keyframes tv-roll {
+  0% { filter: none; transform: none; }
+  15% { filter: brightness(1.7) drop-shadow(0.8em 0 rgba(255, 0, 0, 0.7)) drop-shadow(-0.8em 0 rgba(0, 255, 255, 0.7)); transform: translateY(-6%) skewX(-4deg); }
+  35% { filter: brightness(0.7); transform: translateY(16%) skewX(3deg); }
+  55% { filter: brightness(1.3) drop-shadow(-1em 0 rgba(255, 0, 0, 0.7)) drop-shadow(1em 0 rgba(0, 255, 255, 0.7)); transform: translateY(-34%) skewX(-7deg); }
+  75% { filter: brightness(0.5); transform: translateY(40%) skewX(2deg); }
+  100% { filter: none; transform: none; }
+}
+
+@keyframes tv-blank {
+  from { transform: translateY(0); }
+  to { transform: translateY(680%); }
+}
+
+@keyframes tv-settle {
+  0% { filter: brightness(2.2) contrast(1.4) saturate(0.4) drop-shadow(0.5em 0 rgba(255, 0, 0, 0.6)) drop-shadow(-0.5em 0 rgba(0, 255, 255, 0.6)); transform: scaleY(1.06) skewX(1.5deg); }
+  40% { filter: brightness(1.15) contrast(1.1) saturate(0.9); transform: scaleY(0.99); }
+  100% { filter: none; transform: none; }
+}
+
+@keyframes tv-flash {
+  0% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tv-picture, .tv-blank, .tv-flash, .tv-static, .tv-knob, .tv-osd, .tv-poweron, .tv-poweron::after { animation: none !important; transition: none; }
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE WALL: X-Mas Clash | Urban pixel art competition</title>
+  <meta name="description" content="Two invited artists, two protected spaces on THE WALL, one Christmas theme, the whole month of December. Supported by Teia.">
+  <meta property="og:title" content="THE WALL: X-Mas Clash">
+  <meta property="og:description" content="Same Wall. Same month. Two very different ideas. An urban pixel art face-off, all December.">
+  <meta property="og:image" content="assets/poster.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- The wall being painted, pixel by pixel (wall.js). Decoration only. -->
+  <canvas class="wall-bg" aria-hidden="true"></canvas>
+
+  <header class="top-bar">
+    <a class="top-bar-brand" href="https://thewalltoday.com" target="_blank" rel="noopener">The Wall<span class="visually-hidden"> (thewalltoday.com, opens in a new tab)</span></a>
+    <a class="top-bar-link" href="https://teia.art" target="_blank" rel="noopener">Supported by Teia<span class="visually-hidden"> (opens in a new tab)</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="hero-where">The Wall presents</p>
+        <h1 class="hero-title"><span class="hero-title-red">X-Mas</span> <span class="hero-title-green">Clash</span></h1>
+        <p class="hero-lead">An urban pixel art competition. Two invited artists each get their own piece of The Wall to make an original Christmas artwork.</p>
+        <p class="hero-when">The whole month of December</p>
+        <p class="hero-actions"><a class="btn" href="https://thewalltoday.com" target="_blank" rel="noopener">Visit The Wall<span class="visually-hidden"> at thewalltoday.com (opens in a new tab)</span></a></p>
+      </div>
+      <img class="hero-poster" src="assets/poster.jpg" width="1122" height="1402" alt="Event poster: The Wall, X-Mas Clash. A brick mascot in a Santa hat stands in front of a pixel wall with two framed spaces, Artist 1 in red and Artist 2 in green.">
+    </section>
+
+    <!-- The two protected spaces, side by side as on The Wall. Names go in
+         .plot-name when the artists are announced. -->
+    <section class="clash" aria-labelledby="clash-title">
+      <h2 class="visually-hidden" id="clash-title">The two artists</h2>
+      <div class="plots">
+        <div class="plot plot--red">
+          <svg class="crown" viewBox="0 0 11 8" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h1v1h1v1h1v1h1V2h1V1h1v1h1v1h1V2h1V1h1V0h1v8H0z"/></svg>
+          <p class="plot-name">Artist 1</p>
+          <p class="plot-note">To be announced</p>
+        </div>
+        <p class="versus" aria-label="versus">VS</p>
+        <div class="plot plot--green">
+          <svg class="crown" viewBox="0 0 11 8" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h1v1h1v1h1v1h1V2h1V1h1v1h1v1h1V2h1V1h1V0h1v8H0z"/></svg>
+          <p class="plot-name">Artist 2</p>
+          <p class="plot-note">To be announced</p>
+        </div>
+      </div>
+      <p class="clash-line">Same Wall. Same month. Two very different ideas.</p>
+    </section>
+
+    <section class="section" aria-labelledby="setup-title">
+      <h2 class="section-title" id="setup-title">The setup</h2>
+      <!-- Laid like a course of bricks: the second row sits half a brick over,
+           with a blank half-brick closing each row. -->
+      <ul class="bricks">
+        <li class="brick"><strong>2</strong> invited artists</li>
+        <li class="brick"><strong>2</strong> protected spaces</li>
+        <li class="brick brick--half" aria-hidden="true"></li>
+        <li class="brick brick--half" aria-hidden="true"></li>
+        <li class="brick"><strong>1</strong> Christmas theme</li>
+        <li class="brick"><strong>31</strong> days: all of December</li>
+      </ul>
+    </section>
+
+    <section class="section section--night" aria-labelledby="how-title">
+      <h2 class="section-title" id="how-title">How the month goes</h2>
+      <ol class="steps">
+        <li>
+          <h3>They build</h3>
+          <p>Both spaces stay protected while the artists work. That gives each of them time to build, repaint and actually finish what they started.</p>
+        </li>
+        <li>
+          <h3>We follow</h3>
+          <p>The pieces evolve throughout December. We follow the process and share the transformations as they happen.</p>
+        </li>
+        <li>
+          <h3>You pick</h3>
+          <p>At the end of the month the community picks a winner.</p>
+          <p class="step-note">You need a Teia DAO token to vote.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="closing">
+      <p class="closing-line">Two Artists Compete.<br>Only one gets the bragging rights.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>X-Mas Clash happens on <a href="https://thewalltoday.com" target="_blank" rel="noopener">thewalltoday.com</a>. Supported by <a href="https://teia.art" target="_blank" rel="noopener">Teia</a>.</p>
+  </footer>
+
+  <script src="wall.js"></script>
+</body>
+</html>
