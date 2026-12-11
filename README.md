@@ -43,3 +43,9 @@ selects Teia works by hashtag:
 python3 _scripts/collector-pages.py teiateatime-gallery \
     --title '#TeiaTeatime26' --tags TeiaTeatime26 --since 2026-11-01
 ```
+
+## On the server
+
+The served folder is a plain checkout of `main`, updated with
+`git pull --ff-only`. Don't edit files there: a local change stops the
+updates until it is undone. Make every change through this repository.
