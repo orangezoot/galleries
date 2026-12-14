@@ -723,3 +723,42 @@ a:focus-visible {
 .hero-poster .hero-poster-img {
   margin-top: 28px;
 }
+
+/* Scenes from the party: photos from inside Rave N Cave, kept at their own
+   shapes in a masonry of columns. Each opens full size in a new tab. */
+.space-gallery {
+  columns: 3 260px;
+  column-gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.space-gallery li {
+  break-inside: avoid;
+  margin-bottom: 16px;
+}
+
+.space-gallery a {
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.45);
+  transition: transform 0.2s ease;
+}
+
+.space-gallery a:hover {
+  transform: translateY(-3px);
+}
+
+.space-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: rgb(255 255 255 / 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .space-gallery a { transition: none; }
+  .space-gallery a:hover { transform: none; }
+}
