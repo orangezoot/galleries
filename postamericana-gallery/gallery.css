@@ -783,3 +783,42 @@ a { color: inherit; text-underline-offset: 3px; }
 }
 
 .works-stat-val { font-variant-numeric: tabular-nums; }
+
+/* ---- inside the Decentraland gallery: one justified row of photos ---- */
+
+.space-photos {
+  display: flex;
+  gap: 18px;
+  list-style: none;
+  margin-bottom: 36px;
+  padding: 0;
+}
+
+/* Each photo grows in proportion to its width-to-height ratio, so all three
+   share one height. */
+.space-photos li { flex: var(--r) 1 0; min-width: 0; }
+
+.space-photos a {
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow);
+  display: block;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.space-photos a:hover {
+  box-shadow: 9px 9px 0 var(--ink);
+  transform: translate(-3px, -3px);
+}
+
+.space-photos a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+.space-photos img { display: block; height: auto; width: 100%; }
+
+@media (max-width: 700px) {
+  .space-photos { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .space-photos a { transition: none; }
+  .space-photos a:hover { box-shadow: var(--shadow); transform: none; }
+}
