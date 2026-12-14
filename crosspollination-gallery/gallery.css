@@ -477,3 +477,78 @@ a.live-stat:hover span { color: var(--pink); }
   .lightbox { padding: 64px 12px 24px; }
   .nav-arrow { bottom: 8px; top: auto; transform: none; }
 }
+
+/* Appreciation airdrops: the three thank-you pieces, as cards. */
+
+.airdrops {
+  border-top: 1px solid var(--line);
+  padding: 56px var(--gutter);
+  text-align: center;
+}
+
+.airdrops-title { font-size: 26px; font-weight: 700; line-height: 1.2; }
+
+.airdrops-lead {
+  font-size: 20px;
+  line-height: 1.45;
+  margin: 12px auto 0;
+  max-width: 40em;
+}
+
+.airdrops-thanks { color: var(--mute); margin: 8px auto 0; max-width: 40em; }
+.airdrops-thanks a { color: var(--white); }
+.airdrops-thanks a:hover { color: var(--pink); }
+
+.airdrop-list {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: 36px auto 0;
+  max-width: 1120px;
+}
+
+.airdrop a {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  text-align: left;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.airdrop a:hover { border-color: var(--pink); color: inherit; transform: translateY(-3px); }
+
+/* Every card the same shape; the whole art shows, letterboxed on black. */
+.airdrop img {
+  aspect-ratio: 1;
+  background: #000;
+  display: block;
+  height: auto;
+  object-fit: contain;
+  width: 100%;
+}
+
+/* The spectrum thread between art and caption, as on the poster. */
+.airdrop-name {
+  border-top: 3px solid;
+  border-image: var(--spectrum) 1;
+  font-size: 19px;
+  font-weight: 700;
+  padding: 14px 16px 2px;
+}
+
+.airdrop-meta { color: var(--mute); font-size: 15px; padding: 0 16px 16px; }
+
+@media (max-width: 760px) {
+  .airdrop-list { grid-template-columns: minmax(0, 420px); justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .airdrop a { transition: none; }
+  .airdrop a:hover { transform: none; }
+}
